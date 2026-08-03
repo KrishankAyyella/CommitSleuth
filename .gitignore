@@ -1,0 +1,23 @@
+# large data — reconstructible via REPRODUCE.sh
+linux-history/
+data/linux/
+data/chroma_db/
+data/data/
+audit/.cache/
+history/data/
+history/data_full/
+crossproject/repos/
+crossproject/data/
+*.pkl
+*.npy
+
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# os
+.DS_Store

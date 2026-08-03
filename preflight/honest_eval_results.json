@@ -1,0 +1,35 @@
+{
+  "n_bugs": 136,
+  "n_candidates": 55054,
+  "kernel_note": "single v7.0-rc3 tree; version-matched sources needed for all 250 bugs",
+  "results": [
+    {
+      "label": "FULL (report + metadata tag + boost)",
+      "R1": 12.5,
+      "R5": 20.588235294117645,
+      "R10": 27.941176470588236,
+      "MRR": 0.17843405350319838
+    },
+    {
+      "label": "  -- structural component boost removed",
+      "R1": 8.823529411764707,
+      "R5": 22.058823529411764,
+      "R10": 27.941176470588236,
+      "MRR": 0.14601716801209225
+    },
+    {
+      "label": "  -- metadata tag ALSO removed (report only)",
+      "R1": 6.61764705882353,
+      "R5": 18.38235294117647,
+      "R10": 25.735294117647058,
+      "MRR": 0.12351010347391679
+    },
+    {
+      "label": "  -- description removed (title only)",
+      "R1": 18.38235294117647,
+      "R5": 30.14705882352941,
+      "R10": 34.55882352941176,
+      "MRR": 0.24356737866674272
+    }
+  ]
+}

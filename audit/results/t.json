@@ -1,0 +1,27 @@
+{
+  "n_candidates": 55054,
+  "n_bugs": 136,
+  "kernel": "v7.0-rc3 (single tree; see limitations)",
+  "rows": [
+    {
+      "system": "bm25_content",
+      "intervention": "full",
+      "n": 136,
+      "R1": 9.558823529411764,
+      "R5": 13.970588235294118,
+      "R10": 17.647058823529413,
+      "MRR": 0.12374483264034482,
+      "delta_R1_vs_full": 0.0
+    },
+    {
+      "system": "bm25_content",
+      "intervention": "title_only",
+      "n": 136,
+      "R1": 2.941176470588235,
+      "R5": 11.76470588235294,
+      "R10": 13.970588235294118,
+      "MRR": 0.0709381575377841,
+      "delta_R1_vs_full": -6.617647058823529
+    }
+  ]
+}

@@ -1,0 +1,6472 @@
+[
+  {
+    "id": "207835",
+    "title": "ACPI video backlight brightness control does not work on Acer TravelMate 5735Z by default",
+    "path": "drivers/acpi/video_detect.c",
+    "subsystem": "acpi",
+    "patch_subsystem": "acpi",
+    "methods": [
+      "video_detect_dmi_table"
+    ],
+    "keywords": [
+      "show_bug",
+      "callback",
+      "video_detect_force_native",
+      "https",
+      "ident",
+      "matches",
+      "dmi_match",
+      "dmi_product_name",
+      "dmi_board_name",
+      "acer",
+      "video_detect",
+      "acpi",
+      "ba51_mv",
+      "bugzilla",
+      "drivers",
+      "kernel",
+      "travelmate",
+      "dmi_sys_vendor"
+    ]
+  },
+  {
+    "id": "206661",
+    "title": "iwlwifi:9260: missing PCI subdevice entries for 0x2526 (0x04010, 0x4018 and 0x401C)",
+    "path": "drivers/net/wireless/intel/iwlwifi/pcie/drv.c",
+    "subsystem": "net",
+    "patch_subsystem": "iwlwifi",
+    "methods": [
+      "iwl_dev_info_table"
+    ],
+    "keywords": [
+      "x2526",
+      "pcie",
+      "iwl9260_2ac_160_cfg",
+      "x4018",
+      "wireless",
+      "intel",
+      "x4010",
+      "iwlwifi",
+      "x401c",
+      "iwl_dev_info",
+      "drivers",
+      "iwl9260_160_name"
+    ]
+  },
+  {
+    "id": "203617",
+    "title": "ACPI Error \"storm\" on LG Gram 17 (\"No handler or method for GPE...\")",
+    "path": "drivers/pci/hotplug/acpiphp_glue.c",
+    "subsystem": "pci",
+    "patch_subsystem": null,
+    "methods": [
+      "acpiphp_native_scan_bridge",
+      "enable_slot"
+    ],
+    "keywords": [
+      "continue",
+      "pci_bus_assign_resources",
+      "subordinate",
+      "self",
+      "pci_scan_bridge",
+      "hotplug",
+      "acpiphp_glue",
+      "pcibios_resource_survey_bus",
+      "hotplug_is_native",
+      "pci_bus_size_bridges",
+      "drivers",
+      "pci_assign_unassigned_bridge_resources"
+    ]
+  },
+  {
+    "id": "203475",
+    "title": "Samsung 860 EVO queued TRIM issues",
+    "path": "drivers/ata/libata-core.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "ata_device_blacklist"
+    ],
+    "keywords": [
+      "null",
+      "ata_horkage_zero_after_trim",
+      "samsung",
+      "libata",
+      "drivers",
+      "ata_horkage_no_ncq_trim",
+      "core"
+    ]
+  },
+  {
+    "id": "203369",
+    "title": "A4Tech mouse: horizontal scrolling is recognized as vertical since kernel 5.0",
+    "path": "drivers/hid/hid-a4tech.c",
+    "subsystem": "hid",
+    "patch_subsystem": null,
+    "methods": [
+      "a4_input_mapped",
+      "a4_event"
+    ],
+    "keywords": [
+      "code",
+      "type",
+      "rel_wheel_hi_res",
+      "ev_rel",
+      "usage",
+      "hw_wheel",
+      "a4tech",
+      "drivers",
+      "rel_wheel"
+    ]
+  },
+  {
+    "id": "200989",
+    "title": "ACPI / LPSS Braswell Lenovo 11e won't boot as of LPSS commit in 4.17.12 (with patch)",
+    "path": "drivers/acpi/acpi_lpss.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_lpss_dismiss"
+    ],
+    "keywords": [
+      "lpss_iosf_d3_entered",
+      "bool",
+      "acpi",
+      "acpi_lpss",
+      "true",
+      "drivers"
+    ]
+  },
+  {
+    "id": "199971",
+    "title": "iwlwifi: 3165: TFD queue hang",
+    "path": "drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "iwl_mvm_mac_setup_register"
+    ],
+    "keywords": [
+      "wireless",
+      "intel",
+      "iwlwifi",
+      "mac80211",
+      "iwl_ucode_tlv_capa_tdls_support",
+      "drivers",
+      "false"
+    ]
+  },
+  {
+    "id": "198351",
+    "title": "iwlwifi: 9260: very slow WAN-LAN transfers at 5Ghz",
+    "path": "drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c",
+    "subsystem": "net",
+    "patch_subsystem": "iwlwifi",
+    "methods": [
+      "iwl_mvm_check_pn",
+      "iwl_mvm_rx_csum",
+      "iwl_mvm_is_nonagg_dup",
+      "iwl_mvm_rx_mpdu_mq"
+    ],
+    "keywords": [
+      "iwl_rx_reorder_data_invalid_baid",
+      "frames",
+      "reorder_data",
+      "wireless",
+      "stats",
+      "ieee80211_hdr",
+      "desc",
+      "dup_data",
+      "last_seq",
+      "mac_flags2",
+      "updates",
+      "flag",
+      "false",
+      "same",
+      "session",
+      "allow",
+      "iwlwifi",
+      "iwl_rx_mpdu_reorder_baid_shift",
+      "rx_status",
+      "info"
+    ]
+  },
+  {
+    "id": "196743",
+    "title": "iwlwifi: adding too many link-layer multicast addresses produces a warning - WIFILNX-1329",
+    "path": "drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c",
+    "subsystem": "net",
+    "patch_subsystem": "iwlwifi",
+    "methods": [
+      "iwl_mvm_mc_iface_iterator"
+    ],
+    "keywords": [
+      "iwl_mvm_send_cmd",
+      "iwl_host_cmd",
+      "wireless",
+      "intel",
+      "flags",
+      "hcmd",
+      "iwlwifi",
+      "mcast_filter_cmd",
+      "iwl_mvm_send_cmd_pdu",
+      "mac80211",
+      "dataflags",
+      "iwl_hcmd_dfl_nocopy",
+      "drivers",
+      "cmd_async",
+      "data"
+    ]
+  },
+  {
+    "id": "196741",
+    "title": "iwlwifi: unsolicited multicast traffic still dropped when adapter set to allmulti - WIFILNX-1330",
+    "path": "drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c",
+    "subsystem": "net",
+    "patch_subsystem": "iwlwifi",
+    "methods": [
+      "iwl_mvm_configure_filter"
+    ],
+    "keywords": [
+      "total_flags",
+      "pass_all",
+      "wireless",
+      "intel",
+      "iwlwifi",
+      "changed_flags",
+      "mac80211",
+      "count",
+      "fif_allmulti",
+      "drivers"
+    ]
+  },
+  {
+    "id": "196375",
+    "title": "MTX load commands fail",
+    "path": "drivers/scsi/sg.c",
+    "subsystem": "scsi",
+    "patch_subsystem": "scsi",
+    "methods": [
+      "sg_is_valid_dxfer",
+      "sg_common_write"
+    ],
+    "keywords": [
+      "sz_256m",
+      "sg_dxfer_none",
+      "dxfer_direction",
+      "false",
+      "dxferp",
+      "dxfer_len",
+      "sg_io_hdr_t",
+      "always",
+      "just",
+      "either",
+      "sg_dxfer_to_dev",
+      "checking",
+      "null",
+      "bool",
+      "case",
+      "default",
+      "sg_dxfer_to_from_dev",
+      "true",
+      "drivers",
+      "there"
+    ]
+  },
+  {
+    "id": "195869",
+    "title": "Wireless ioctls fail if struct iwreq is at the end of a memory mapping",
+    "path": "net/core/dev_ioctl.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "dev_ioctl"
+    ],
+    "keywords": [
+      "ifreq",
+      "care",
+      "otherwise",
+      "wireless",
+      "page",
+      "only",
+      "uses",
+      "treat",
+      "iwreq",
+      "byte",
+      "siociwlast",
+      "passing",
+      "siociwfirst",
+      "proper",
+      "they",
+      "because",
+      "unfortunately",
+      "mapped",
+      "need",
+      "extensions"
+    ]
+  },
+  {
+    "id": "195651",
+    "title": "Boot EC - Asus BIOS contain broken DSDT EC but working ECDT EC",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "ec_parse_device"
+    ],
+    "keywords": [
+      "evaluate",
+      "linux",
+      "data_addr",
+      "orig",
+      "determine",
+      "here",
+      "evaluations",
+      "invalid",
+      "better",
+      "valid",
+      "related",
+      "issues",
+      "however",
+      "command_addr",
+      "acpica",
+      "abort",
+      "orders",
+      "trigger",
+      "drivers",
+      "information"
+    ]
+  },
+  {
+    "id": "187061",
+    "title": "Poweroff and reboot hungs the PC with screen off and leds blinking on Latitude E7250",
+    "path": "drivers/acpi/sleep.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_sleep_tts_switch",
+      "acpi_sleep_init"
+    ],
+    "keywords": [
+      "evaluate",
+      "list",
+      "sleep_notifier",
+      "acpi_execute_simple_method",
+      "acpi_status",
+      "evaluating",
+      "acpi_state",
+      "notifier_block",
+      "notifier_call",
+      "acpi_failure",
+      "some",
+      "register",
+      "enters",
+      "when",
+      "notifier",
+      "tts_notify_reboot",
+      "sleep_notify_reboot",
+      "system",
+      "evaluated",
+      "tts_notifier"
+    ]
+  },
+  {
+    "id": "177311",
+    "title": "crazy interrupt rate on i801_smbus",
+    "path": "drivers/i2c/busses/i2c-i801.c",
+    "subsystem": "i2c",
+    "patch_subsystem": null,
+    "methods": [
+      "i801_isr"
+    ],
+    "keywords": [
+      "busses",
+      "inb_p",
+      "i801",
+      "priv",
+      "pcicst",
+      "drivers",
+      "smbhststs",
+      "pcists",
+      "dev_dbg_ratelimited",
+      "pci_dev"
+    ]
+  },
+  {
+    "id": "120591",
+    "title": "BUG() in dmesg after loading nouveau module",
+    "path": "drivers/gpu/drm/nouveau/nouveau_fbcon.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "nouveau_fbcon_init"
+    ],
+    "keywords": [
+      "helper",
+      "nouveau_fbcon",
+      "fbcon",
+      "fbdev",
+      "pixmap",
+      "nouveau",
+      "drivers",
+      "buf_align"
+    ]
+  },
+  {
+    "id": "117651",
+    "title": "Root NFS and autofs - mount disappears due to inode revalidate failed",
+    "path": "net/sunrpc/xprtsock.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "xs_sock_set_reuseport"
+    ],
+    "keywords": [
+      "sunrpc",
+      "sock",
+      "xs_sock_set_reuseport",
+      "xprtsock",
+      "socket",
+      "kernel_setsockopt",
+      "sol_socket",
+      "so_reuseport",
+      "family"
+    ]
+  },
+  {
+    "id": "110831",
+    "title": "iwlwifi: mvm: scheduled scan doesn't report results when no matches are passed - MWG100254662",
+    "path": "drivers/net/wireless/iwlwifi/mvm/mac80211.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "iwl_mvm_mac_sched_scan_start"
+    ],
+    "keywords": [
+      "support",
+      "wireless",
+      "iwlwifi",
+      "mac80211",
+      "firmware",
+      "einval",
+      "n_match_sets",
+      "match",
+      "drivers"
+    ]
+  },
+  {
+    "id": "106571",
+    "title": "Surface 3 Lid Switch Method parse/execution failed",
+    "path": "drivers/gpio/gpiolib-acpi.c",
+    "subsystem": "gpio",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_gpio_adr_space_handler"
+    ],
+    "keywords": [
+      "shared",
+      "code",
+      "desc",
+      "only",
+      "node",
+      "agpio",
+      "between",
+      "acpi_shared",
+      "gpio",
+      "here",
+      "acpi_read",
+      "same",
+      "sharable",
+      "function",
+      "found",
+      "acpi_gpio_event",
+      "event",
+      "marked",
+      "read",
+      "gpiolib"
+    ]
+  },
+  {
+    "id": "104121",
+    "title": "Esprimo Mobile 9410: Two acpi_video* devices in sysfs, only one working",
+    "path": "drivers/acpi/acpi_video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_video_bus_get_one_device",
+      "acpi_video_dev_register_backlight",
+      "acpi_video_bus_register_backlight",
+      "video_dmi_table"
+    ],
+    "keywords": [
+      "list",
+      "create",
+      "interface",
+      "only",
+      "type",
+      "acpi_video_device",
+      "dmi_system_id",
+      "bugzilla",
+      "video_set_device_id_scheme",
+      "machine",
+      "some",
+      "register",
+      "false",
+      "mobile",
+      "dev_dbg",
+      "dmi_product_name",
+      "https",
+      "follow",
+      "pr_info",
+      "flags"
+    ]
+  },
+  {
+    "id": "101521",
+    "title": "iwlwifi: WARNING when setting Tx power with WEXT while in RFKILL - MWG100249491",
+    "path": "net/mac80211/iface.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "ieee80211_recalc_txpower"
+    ],
+    "keywords": [
+      "iface",
+      "update_bss",
+      "sdata",
+      "mac80211",
+      "ieee80211_sdata_running",
+      "ieee80211_recalc_txpower"
+    ]
+  },
+  {
+    "id": "95061",
+    "title": "Laptop will not shutdown after suspend to disk (regression)",
+    "path": "drivers/gpu/drm/i915/i915_drv.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "i915_drm_suspend_late",
+      "i915_hibernate_needs_quirk"
+    ],
+    "keywords": [
+      "is_gen3",
+      "hibernation",
+      "x10cf",
+      "bios",
+      "acer",
+      "drm_dev",
+      "i915_hibernate_needs_quirk",
+      "lenovo",
+      "pci_vendor_id_lenovo",
+      "some",
+      "false",
+      "pci_subvendor_id_ibm",
+      "intel_info",
+      "drm_device",
+      "pdev",
+      "access",
+      "lifebook",
+      "is_gen5",
+      "subsystem_vendor",
+      "platforms"
+    ]
+  },
+  {
+    "id": "94411",
+    "title": "Unwanted delayed execution of _Qxx EC methods",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ec_query"
+    ],
+    "keywords": [
+      "linux",
+      "enomem",
+      "orig",
+      "func",
+      "acpi_status",
+      "rlen",
+      "acpi_ec_event_handler",
+      "command",
+      "bugzilla",
+      "acpi_failure",
+      "kzalloc",
+      "query_bit",
+      "osl_gpe_handler",
+      "https",
+      "work_struct",
+      "parallel",
+      "acpi_ec_query",
+      "wdata",
+      "acpi_ec_transaction",
+      "transaction"
+    ]
+  },
+  {
+    "id": "90521",
+    "title": "Asus t100ta Buttons not working",
+    "path": "drivers/gpio/gpio-crystalcove.c",
+    "subsystem": "gpio",
+    "patch_subsystem": "gpio",
+    "methods": [
+      "crystalcove_gpio_irq_handler"
+    ],
+    "keywords": [
+      "handle_nested_irq",
+      "virq",
+      "crystalcove",
+      "gpio",
+      "generic_handle_irq",
+      "drivers"
+    ]
+  },
+  {
+    "id": "84561",
+    "title": "[ivb] Intel backlight does not adjust, but only turns on/off in kernel 3.16 on Samsung 880Z5E laptop",
+    "path": "drivers/acpi/video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "video_dmi_table"
+    ],
+    "keywords": [
+      "matches",
+      "callback",
+      "ident",
+      "dmi_match",
+      "dmi_product_name",
+      "electronics",
+      "video",
+      "samsung",
+      "acpi",
+      "video_disable_native_backlight",
+      "drivers",
+      "dmi_sys_vendor"
+    ]
+  },
+  {
+    "id": "84111",
+    "title": "HP Pavilion dv6-3182 shows at least one additional backlight interface",
+    "path": "drivers/acpi/video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_video_device_bind",
+      "acpi_video_device_enumerate",
+      "acpi_video_dev_register_backlight"
+    ],
+    "keywords": [
+      "list",
+      "broken",
+      "created",
+      "create",
+      "bind_info",
+      "acpi_video_device",
+      "false",
+      "ignore",
+      "acpi_db_info",
+      "attached_count",
+      "output",
+      "need",
+      "backlight",
+      "video",
+      "bool",
+      "acpi_debug_print",
+      "enumerated",
+      "true",
+      "drivers",
+      "device"
+    ]
+  },
+  {
+    "id": "83151",
+    "title": "Intel Turbo can't be disabled/enabled under certain conditions",
+    "path": "drivers/cpufreq/intel_pstate.c",
+    "subsystem": "cpufreq",
+    "patch_subsystem": "cpufreq",
+    "methods": [
+      "store_no_turbo",
+      "intel_pstate_get_min_max",
+      "intel_pstate_set_pstate",
+      "intel_pstate_set_policy",
+      "intel_pstate_cpu_init",
+      "perf_limits"
+    ],
+    "keywords": [
+      "misc_en",
+      "pstate",
+      "turbo_disabled",
+      "inline",
+      "turbo_pstate",
+      "limits",
+      "msr_ia32_misc_enable_turbo_disable",
+      "update_turbo_state",
+      "max_pstate",
+      "cpudata",
+      "input",
+      "clamp_t",
+      "all_cpu_data",
+      "show_one",
+      "no_turbo",
+      "ssize_t",
+      "char",
+      "kobj",
+      "kobject",
+      "drivers"
+    ]
+  },
+  {
+    "id": "75581",
+    "title": "Faill of battery detection on Lenovo Z480 with probability 5-10%",
+    "path": "drivers/acpi/battery.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_battery_update"
+    ],
+    "keywords": [
+      "result",
+      "linux",
+      "battery",
+      "acpi",
+      "delay",
+      "drivers",
+      "retry",
+      "mdelay",
+      "goto"
+    ]
+  },
+  {
+    "id": "60583",
+    "title": "Kernel oops at boot in acpi_ev_notify_dispatch",
+    "path": "drivers/acpi/acpica/evxface.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_remove_notify_handler",
+      "acpi_remove_gpe_handler"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "completed",
+      "return_acpi_status",
+      "notify",
+      "acpi_ut_release_mutex",
+      "sure",
+      "make",
+      "acpi_gbl_gpe_lock",
+      "acpi_failure",
+      "tasks",
+      "deferred",
+      "flags",
+      "acpica",
+      "acpi_mtx_events",
+      "status",
+      "acpi_ut_acquire_mutex",
+      "drivers",
+      "acpi_os_wait_events_complete",
+      "acpi"
+    ]
+  },
+  {
+    "id": "60577",
+    "title": "WiFi doen't work on Intel WiMAX/WiFi Link 5150",
+    "path": "drivers/net/wireless/iwlwifi/pcie/drv.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "DEFINE_PCI_DEVICE_TABLE"
+    ],
+    "keywords": [
+      "pcie",
+      "mini",
+      "card",
+      "half",
+      "wireless",
+      "x423c",
+      "iwlwifi",
+      "iwl_pci_device",
+      "iwl5150_abg_cfg",
+      "drivers",
+      "x1326"
+    ]
+  },
+  {
+    "id": "60519",
+    "title": "Wrong battery information reported on Samsung NP540U3C",
+    "path": "drivers/acpi/battery.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_battery",
+      "info_offsets"
+    ],
+    "keywords": [
+      "battery",
+      "acpi",
+      "revision",
+      "offsetof",
+      "acpi_battery",
+      "drivers"
+    ]
+  },
+  {
+    "id": "53441",
+    "title": "hda_intel: sound stops working after suspend to ram",
+    "path": "sound/pci/hda/hda_intel.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "DEFINE_PCI_DEVICE_TABLE"
+    ],
+    "keywords": [
+      "driver_data",
+      "azx_dcaps_intel_pch",
+      "azx_driver_sch",
+      "azx_dcaps_intel_pch_nopm",
+      "hda_intel",
+      "sound"
+    ]
+  },
+  {
+    "id": "51141",
+    "title": "ACPI display backlight brightness is set to zero at every boot-up - HP Folio 13-2000",
+    "path": "drivers/acpi/video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "video_dmi_table"
+    ],
+    "keywords": [
+      "dmi_system_id",
+      "dmi_product_name",
+      "use_bios_initial_backlight",
+      "folio",
+      "callback",
+      "ident",
+      "packard",
+      "video",
+      "drivers",
+      "hewlett",
+      "video_ignore_initial_backlight",
+      "matches",
+      "dmi_match",
+      "notebook",
+      "acpi",
+      "dmi_board_vendor"
+    ]
+  },
+  {
+    "id": "50491",
+    "title": "rmmod/modprobe i7core_edac leads to kernel oops",
+    "path": "drivers/edac/i7core_edac.c",
+    "subsystem": "edac",
+    "patch_subsystem": null,
+    "methods": [
+      "i7core_get_onedevice"
+    ],
+    "keywords": [
+      "pci_device_id_intel_lynnfield_noncore",
+      "linux",
+      "dev_descr",
+      "prev",
+      "orig",
+      "i7core_edac",
+      "pdev",
+      "pci_device_id_intel_i7_noncore",
+      "edac",
+      "pci_get_device",
+      "drivers",
+      "dev_id",
+      "pci_dev_get"
+    ]
+  },
+  {
+    "id": "45921",
+    "title": "resume from hibernate fails when \"Suspend to RAM and standby\" is disabled",
+    "path": "drivers/acpi/sleep.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "init_old_suspend_ordering",
+      "init_nvs_nosave",
+      "acpi_sleep_init",
+      "acpisleep_dmi_table"
+    ],
+    "keywords": [
+      "electric",
+      "nforce4",
+      "sr26gn_p",
+      "vaio",
+      "pundit",
+      "dmi_system_id",
+      "series",
+      "industrial",
+      "ck804",
+      "premium",
+      "old_suspend_ordering",
+      "fw520f",
+      "k54hr",
+      "dmi_board_name",
+      "systems",
+      "dmi_product_name",
+      "cf51",
+      "init_nvs_nosave",
+      "averatec",
+      "workstation"
+    ]
+  },
+  {
+    "id": "43286",
+    "title": "NFS4ERR_SHARE_DENIED errors are translated to EIO",
+    "path": "fs/nfs/nfs4proc.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "nfs4_map_errors"
+    ],
+    "keywords": [
+      "nfs4err_share_denied",
+      "eacces",
+      "case",
+      "nfs4proc"
+    ]
+  },
+  {
+    "id": "43163",
+    "title": "[ILK eDP] Black Screen on Boot for Dell Latitude E6410 Intel HD Graphics (panel power sequencing fail?)",
+    "path": "drivers/gpu/drm/i915/intel_dp.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "ironlake_edp_panel_off",
+      "intel_dp_prepare",
+      "intel_dp_dpms"
+    ],
+    "keywords": [
+      "ironlake_edp_panel_vdd_on",
+      "sure",
+      "make",
+      "want_panel_vdd",
+      "cannot",
+      "switching",
+      "mode",
+      "while",
+      "need",
+      "wake",
+      "before",
+      "warn",
+      "turn",
+      "panel",
+      "intel_dp",
+      "power",
+      "drivers",
+      "change",
+      "i915",
+      "ensure"
+    ]
+  },
+  {
+    "id": "43088",
+    "title": "[965GM] hang at DPMS time",
+    "path": "drivers/gpu/drm/i915/intel_display.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "intel_crtc_wait_for_pending_flips",
+      "intel_crtc_disable"
+    ],
+    "keywords": [
+      "flushed",
+      "move",
+      "only",
+      "acquire",
+      "disable",
+      "receives",
+      "batches",
+      "look",
+      "race",
+      "couple",
+      "crtc",
+      "struct_mutex",
+      "drm_i915_private",
+      "drm_i915_gem_object",
+      "atomic_read",
+      "operations",
+      "rely",
+      "window",
+      "exists",
+      "again"
+    ]
+  },
+  {
+    "id": "42981",
+    "title": "Processor Aggregator Device is not stable causing FW-OS communication to stop",
+    "path": "drivers/acpi/acpi_pad.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "round_robin_cpu"
+    ],
+    "keywords": [
+      "isolated_cpus_lock",
+      "acpi_pad",
+      "mutex_lock",
+      "mutex_unlock",
+      "acpi",
+      "define_mutex",
+      "drivers",
+      "round_robin_lock"
+    ]
+  },
+  {
+    "id": "41672",
+    "title": "backlight control will not work on Lenovo V570",
+    "path": "drivers/acpi/video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_video_bus_check"
+    ],
+    "keywords": [
+      "kern_warning",
+      "defines",
+      "acpi_device_bid",
+      "video",
+      "flags",
+      "acpi",
+      "status",
+      "multihead",
+      "fw_bug",
+      "drivers",
+      "device",
+      "printk"
+    ]
+  },
+  {
+    "id": "41342",
+    "title": "Audio gain is massively higher in kernel 3.1",
+    "path": "sound/pci/hda/patch_realtek.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "alc_slave_vols",
+      "alc_slave_sws"
+    ],
+    "keywords": [
+      "patch_realtek",
+      "volume",
+      "switch",
+      "sound",
+      "playback"
+    ]
+  },
+  {
+    "id": "40042",
+    "title": "iwlagn: bad 802.11n performance and \"aggregation not enabled\" flood in dmesg",
+    "path": "drivers/net/wireless/iwlwifi/iwl-agn-rs.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rs_tl_turn_on_agg_for_tid"
+    ],
+    "keywords": [
+      "iwl_agg_load_threshold",
+      "wireless",
+      "iwlwifi",
+      "always",
+      "trigger",
+      "drivers",
+      "load"
+    ]
+  },
+  {
+    "id": "36082",
+    "title": "samsung-laptop: N150 DMI mismatch",
+    "path": "drivers/platform/x86/samsung-laptop.c",
+    "subsystem": "platform",
+    "patch_subsystem": null,
+    "methods": [
+      "dmi_system_id __initdata"
+    ],
+    "keywords": [
+      "laptop",
+      "original",
+      "ident",
+      "n150",
+      "linux",
+      "dmi_match",
+      "n230",
+      "dmi_product_name",
+      "samsung",
+      "n210",
+      "n220",
+      "platform",
+      "drivers",
+      "dmi_board_name"
+    ]
+  },
+  {
+    "id": "35472",
+    "title": "[bisected] [r600] radeondrmfb rendering is broken and running X makes GPU lock-up on RV770 CE (Radeon HD 4730)",
+    "path": "drivers/gpu/drm/radeon/rv770.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "rv770_program_channel_remap"
+    ],
+    "keywords": [
+      "rv770",
+      "chremap",
+      "rdev",
+      "tcp_chan_steer",
+      "radeon",
+      "setup",
+      "pdev",
+      "x944e",
+      "x00b08b08",
+      "mc_shared_chremap",
+      "drivers",
+      "device",
+      "special"
+    ]
+  },
+  {
+    "id": "34252",
+    "title": "Unexpected behaviour when switching video cards with vga_switcheroo",
+    "path": "drivers/gpu/vga/vga_switcheroo.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "vga_switchto_stage1",
+      "vga_switcheroo_debugfs_write"
+    ],
+    "keywords": [
+      "client",
+      "new_client",
+      "vga_switcheroo",
+      "true",
+      "drivers",
+      "active",
+      "goto"
+    ]
+  },
+  {
+    "id": "33812",
+    "title": "radeon with modeset option causes oops as secondary adapter (vgaswitcheroo)",
+    "path": "drivers/gpu/drm/radeon/radeon_atombios.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "*radeon_atombios_get_lvds_info"
+    ],
+    "keywords": [
+      "edid_size",
+      "rdev",
+      "bios_hardcoded_edid_size",
+      "radeon",
+      "radeon_atombios",
+      "drm_edid_is_valid",
+      "drivers",
+      "edid",
+      "mode_info"
+    ]
+  },
+  {
+    "id": "33232",
+    "title": "WARNING: at /build/buildd/linux-2.6.38/net/wireless/scan.c:591 cfg80211_inform_bss_frame 0x1da/0x1f0 [cfg80211]()",
+    "path": "drivers/net/wireless/zd1211rw/zd_mac.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "zd_mac_tx_status",
+      "zd_mac_rx"
+    ],
+    "keywords": [
+      "zd_check_signal",
+      "signal",
+      "zd1211rw",
+      "wireless",
+      "ackssi",
+      "stats",
+      "zd_mac",
+      "info",
+      "ack_signal",
+      "inline",
+      "signal_strength",
+      "status",
+      "drivers"
+    ]
+  },
+  {
+    "id": "32592",
+    "title": "Asus UL30VT backlight control only works with acpi_osi=\"Linux\" acpi_osi=\"!Windows 2009\"",
+    "path": "drivers/acpi/video_detect.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "video_detect_dmi_table"
+    ],
+    "keywords": [
+      "matches",
+      "callback",
+      "ident",
+      "dmi_match",
+      "computer",
+      "dmi_product_name",
+      "ul30vt",
+      "asustek",
+      "video_detect",
+      "acpi",
+      "video_detect_force_vendor",
+      "asus",
+      "drivers",
+      "dmi_sys_vendor"
+    ]
+  },
+  {
+    "id": "32402",
+    "title": "Oops associated with radeon_unpin_work_func",
+    "path": "drivers/gpu/drm/radeon/radeon_display.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "radeon_unpin_work_func",
+      "radeon_crtc_page_flip"
+    ],
+    "keywords": [
+      "drm_gem_object_unreference_unlocked",
+      "ebusy",
+      "unlock_free",
+      "radeon_display",
+      "old_rbo",
+      "drm_gem_object_reference",
+      "gem_base",
+      "radeon",
+      "flags",
+      "radeon_fence_unref",
+      "work",
+      "goto",
+      "fence",
+      "kfree",
+      "object",
+      "drivers",
+      "reference",
+      "take",
+      "old_radeon_fb",
+      "spin_unlock_irqrestore"
+    ]
+  },
+  {
+    "id": "32052",
+    "title": "Unloading wmi module causes a kernel oops.",
+    "path": "drivers/platform/x86/wmi.c",
+    "subsystem": "platform",
+    "patch_subsystem": null,
+    "methods": [
+      "wmi_free_devices"
+    ],
+    "keywords": [
+      "list",
+      "next",
+      "wblock",
+      "kfree",
+      "wmi_block_list",
+      "list_del",
+      "list_for_each_entry_safe",
+      "platform",
+      "drivers"
+    ]
+  },
+  {
+    "id": "32032",
+    "title": "Divide error in minstrel_ht_tx_status followed by hang",
+    "path": "drivers/staging/brcm80211/sys/wlc_ampdu.c",
+    "subsystem": "staging",
+    "patch_subsystem": null,
+    "methods": [
+      "wlc_ampdu_dotxstatus_complete"
+    ],
+    "keywords": [
+      "linux",
+      "tx_status_frm_rtx_shift",
+      "ampdu_ack_len",
+      "accurate",
+      "suc_mpdu",
+      "these",
+      "tot_mpdu",
+      "staging",
+      "tx_status_frm_rtx_mask",
+      "brcmfix",
+      "make",
+      "tx_info",
+      "ampdu_len",
+      "status",
+      "drivers",
+      "wlc_ampdu",
+      "todo",
+      "brcm80211"
+    ]
+  },
+  {
+    "id": "31872",
+    "title": "boot panic unless acpi=off, Thread overran stack, or stack corrupted - Toshiba Satellite/mobile P4",
+    "path": "drivers/acpi/scan.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_bus_add_power_resource"
+    ],
+    "keywords": [
+      "acpi_add_single_object",
+      "linux",
+      "handle",
+      "acpi_sta_default",
+      "orig",
+      "acpi_allocate_buffer",
+      "acpi_get_name",
+      "pointer",
+      "acpi_bus_ops",
+      "pr_info",
+      "acpi_op_start",
+      "result",
+      "acpi_full_pathname",
+      "char",
+      "null",
+      "kfree",
+      "acpi_op_add",
+      "func__",
+      "drivers",
+      "device"
+    ]
+  },
+  {
+    "id": "31572",
+    "title": "BUG in vb_alloc() - firewire crash at boot",
+    "path": "mm/vmalloc.c",
+    "subsystem": "mm",
+    "patch_subsystem": null,
+    "methods": [
+      "*vb_alloc"
+    ],
+    "keywords": [
+      "size",
+      "found",
+      "vmap_block_size",
+      "kern_debug",
+      "vmap_initialized",
+      "vb_alloc",
+      "vmalloc",
+      "va_end",
+      "addr",
+      "va_start",
+      "printk"
+    ]
+  },
+  {
+    "id": "30832",
+    "title": "Radeon S-Video Out has become black and white. Works fine in 2.6.37",
+    "path": "drivers/gpu/drm/radeon/atombios_crtc.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "atombios_crtc_set_pll"
+    ],
+    "keywords": [
+      "frac_fb_div",
+      "ref_div",
+      "seems",
+      "adjusted_clock",
+      "prefer",
+      "algo",
+      "some",
+      "fb_div",
+      "atom_device_tv_support",
+      "radeon",
+      "post_div",
+      "legacy",
+      "atombios_crtc",
+      "rdev",
+      "active_device",
+      "drivers",
+      "pll_clock",
+      "boards",
+      "asic_is_avivo",
+      "radeon_compute_pll_legacy"
+    ]
+  },
+  {
+    "id": "29732",
+    "title": "rndis_wlan not working again for BCM4320a",
+    "path": "drivers/net/wireless/rndis_wlan.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rndis_set_power_mgmt"
+    ],
+    "keywords": [
+      "rndis_bcm4320b",
+      "priv",
+      "wireless",
+      "device_type",
+      "enotsupp",
+      "drivers",
+      "rndis_wlan"
+    ]
+  },
+  {
+    "id": "28142",
+    "title": "CIFS: \"Echo Request\" message results in STATUS_ACCESS_DENIED",
+    "path": "fs/cifs/transport.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "cifs_call_async"
+    ],
+    "keywords": [
+      "enable",
+      "requires",
+      "smbflg2_security_signature",
+      "in_buf",
+      "signing",
+      "server",
+      "secmode",
+      "flags2",
+      "secmode_sign_required",
+      "cifs",
+      "transport",
+      "secmode_sign_enabled"
+    ]
+  },
+  {
+    "id": "25922",
+    "title": "IdeaPad Y530 brightness keys not functioning",
+    "path": "drivers/platform/x86/ideapad-laptop.c",
+    "subsystem": "platform",
+    "patch_subsystem": null,
+    "methods": [
+      "ideapad_acpi_notify"
+    ],
+    "keywords": [
+      "laptop",
+      "vpc_bit",
+      "handle",
+      "read_ec_data",
+      "vpc2",
+      "platform",
+      "ideapad",
+      "drivers"
+    ]
+  },
+  {
+    "id": "25692",
+    "title": "Kernel oops (NULL pointer deref) during boot on stac92xx_unsol_event",
+    "path": "sound/pci/hda/patch_sigmatel.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "stac_check_auto_mic"
+    ],
+    "keywords": [
+      "patch_sigmatel",
+      "dock",
+      "sound",
+      "fixed"
+    ]
+  },
+  {
+    "id": "24562",
+    "title": "k8-powernow does not see all cores",
+    "path": "arch/x86/kernel/cpu/cpufreq/powernow-k8.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "print_basics"
+    ],
+    "keywords": [
+      "pstate",
+      "linux",
+      "cpufreq",
+      "orig",
+      "powernow",
+      "arch",
+      "kernel"
+    ]
+  },
+  {
+    "id": "24492",
+    "title": "SBS - Battery status is updated only on AC/DC event, not every minute - Acer Travelmate 2301",
+    "path": "drivers/acpi/sbs.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_sbs_battery_get_property"
+    ],
+    "keywords": [
+      "intval",
+      "voltage_now",
+      "battery",
+      "acpi",
+      "acpi_battery_mode",
+      "acpi_battery_get_state",
+      "acpi_battery_vscale",
+      "acpi_battery",
+      "acpi_battery_ipscale",
+      "drivers"
+    ]
+  },
+  {
+    "id": "24342",
+    "title": "no sound on spdif",
+    "path": "sound/pci/hda/patch_realtek.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "alc_auto_init_amp"
+    ],
+    "keywords": [
+      "x10ec0889",
+      "patch_realtek",
+      "sound",
+      "case"
+    ]
+  },
+  {
+    "id": "24312",
+    "title": "[i915] null pointer dereference on modprobe in intel_svdo_read_byte.clone.8",
+    "path": "drivers/gpu/drm/i915/intel_sdvo.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "intel_sdvo_select_i2c_bus"
+    ],
+    "keywords": [
+      "intel_gmbus_force_bit",
+      "gmbus_port_dpb",
+      "gmbus",
+      "dev_priv",
+      "sdvo",
+      "intel_sdvo",
+      "speed",
+      "intel_gmbus_set_speed",
+      "true",
+      "adapter",
+      "drivers",
+      "i915",
+      "array_length"
+    ]
+  },
+  {
+    "id": "24302",
+    "title": "Kernel crashes when repeatedly trying to mount nfs share that is failing",
+    "path": "fs/nfs/mount_clnt.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "rpc_version mnt_version1",
+      "rpc_version mnt_version3"
+    ],
+    "keywords": [
+      "mount_clnt",
+      "mnt_procedures",
+      "nrprocs",
+      "array_size"
+    ]
+  },
+  {
+    "id": "23892",
+    "title": "fcntl(..., F_GETLK, ...) does not return correct info about a read lock which is set on server",
+    "path": "fs/nfs/file.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "do_getlk"
+    ],
+    "keywords": [
+      "fl_type",
+      "saved_type",
+      "file"
+    ]
+  },
+  {
+    "id": "23222",
+    "title": "2.6.36 radeon KMS: [drm] Cannot find any crtc or sizes",
+    "path": "drivers/gpu/drm/radeon/radeon_combios.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "combios_setup_i2c_bus"
+    ],
+    "keywords": [
+      "a_clk_mask",
+      "en_data_mask",
+      "gpiopad",
+      "y_clk_mask",
+      "y_data_mask",
+      "radeon_combios",
+      "mask_data_mask",
+      "radeon",
+      "system",
+      "radeon_gpiopad_mask",
+      "radeon_mdgpio_mask",
+      "ddc_line",
+      "en_clk_mask",
+      "default",
+      "drivers",
+      "mask_clk_mask",
+      "a_data_mask",
+      "pads",
+      "masks",
+      "specific"
+    ]
+  },
+  {
+    "id": "23012",
+    "title": "ftdi_sio /dev/ttyUSB error:  \"Resource Temporarily Unavailable\"",
+    "path": "drivers/usb/serial/usb-serial.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "usb_serial_register",
+      "usb_serial_driver"
+    ],
+    "keywords": [
+      "orig",
+      "supports_autosuspend",
+      "driver",
+      "usb_driver",
+      "serial",
+      "drivers"
+    ]
+  },
+  {
+    "id": "21092",
+    "title": "Kernel 2.6.36 Bug during quotaon on reiserfs",
+    "path": "fs/reiserfs/super.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "reiserfs_quota_on"
+    ],
+    "keywords": [
+      "reiserfs_write_lock",
+      "reiserfs",
+      "reiserfs_write_unlock",
+      "super"
+    ]
+  },
+  {
+    "id": "19872",
+    "title": "phison unable to read partition table",
+    "path": "drivers/staging/phison/phison.c",
+    "subsystem": "staging",
+    "patch_subsystem": null,
+    "methods": [
+      "phison_init_one"
+    ],
+    "keywords": [
+      "drivers",
+      "phison_sht",
+      "ata_pci_bdma_init_one",
+      "null",
+      "staging",
+      "pdev",
+      "phison",
+      "ata_pci_bmdma_init_one"
+    ]
+  },
+  {
+    "id": "19462",
+    "title": "Reproducible Kernel panic/oops during boot and startup - Panasonic Toughbooks",
+    "path": "drivers/acpi/acpica/dswexec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ds_exec_begin_op"
+    ],
+    "keywords": [
+      "dswexec",
+      "indeed",
+      "create",
+      "return_acpi_status",
+      "node",
+      "type",
+      "acpi_failure",
+      "existing",
+      "open",
+      "acpi_ds_load2_begin_op",
+      "want",
+      "opcode",
+      "aml_scope_op",
+      "however",
+      "named",
+      "actually",
+      "walk_state",
+      "refers",
+      "null",
+      "common"
+    ]
+  },
+  {
+    "id": "16351",
+    "title": "Various issues with imon remote control driver",
+    "path": "drivers/media/IR/imon.c",
+    "subsystem": "media",
+    "patch_subsystem": null,
+    "methods": [
+      "imon_mce_timeout",
+      "imon_ir_change_protocol",
+      "imon_mce_key_lookup",
+      "imon_mouse_event",
+      "imon_parse_press_type",
+      "imon_incoming_packet",
+      "imon_disconnect",
+      "*imon_init_intf0",
+      "imon_context"
+    ],
+    "keywords": [
+      "code",
+      "press_type",
+      "release_code",
+      "sure",
+      "make",
+      "spinlock_t",
+      "false",
+      "spin_lock_irqsave",
+      "imon",
+      "ictx",
+      "function",
+      "mod_timer",
+      "keypresses",
+      "flags",
+      "input_report_key",
+      "delay",
+      "mode",
+      "idev",
+      "del_timer_sync",
+      "release"
+    ]
+  },
+  {
+    "id": "16272",
+    "title": "switching to 2.6.34 broke audio on toshiba satellite x205-s9800 using snd_hda_intel module",
+    "path": "sound/pci/hda/patch_realtek.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "alc_build_controls"
+    ],
+    "keywords": [
+      "capture",
+      "patch_realtek",
+      "source",
+      "spec",
+      "kctl",
+      "input",
+      "adc_nids",
+      "snd_hda_find_mixer_ctl",
+      "snd_hda_add_nid",
+      "count",
+      "capsrc_nids",
+      "nids",
+      "codec",
+      "hda_nid_t",
+      "sound"
+    ]
+  },
+  {
+    "id": "16213",
+    "title": "Some NFS/RPC file transfers fail and hang automounting",
+    "path": "net/sunrpc/xprtsock.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "xs_tcp_read_calldir",
+      "xs_tcp_read_common",
+      "sock_xprt"
+    ],
+    "keywords": [
+      "xdr_skb_read_bits",
+      "ntohl",
+      "desc",
+      "tcp_rpc_reply",
+      "type",
+      "xprt_force_disconnect",
+      "reading",
+      "flag",
+      "tcp_rcv_copy_data",
+      "tcp_flags",
+      "reply",
+      "invalid",
+      "xprtsock",
+      "tcp_xid",
+      "transport",
+      "xprt",
+      "calldir",
+      "used",
+      "be32",
+      "char"
+    ]
+  },
+  {
+    "id": "16043",
+    "title": "Resume w/USB remote working in 2.6.33.2, no longer in 2.6.33.10",
+    "path": "drivers/usb/core/driver.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "choose_wakeup"
+    ],
+    "keywords": [
+      "intf",
+      "orig",
+      "desc",
+      "interface",
+      "udev",
+      "usb_interface",
+      "do_remote_wakeup",
+      "device_may_wakeup",
+      "allow",
+      "even",
+      "actconfig",
+      "wakeup",
+      "permitted",
+      "bnuminterfaces",
+      "enabled",
+      "drivers",
+      "whether",
+      "remote",
+      "driver",
+      "needs_remote_wakeup"
+    ]
+  },
+  {
+    "id": "16027",
+    "title": "TFP410 driver should use RSEN bit to detect presence of a digital monitor",
+    "path": "drivers/gpu/drm/i915/dvo_tfp410.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "tfp410_detect"
+    ],
+    "keywords": [
+      "tfp410_ctl_2_rsen",
+      "linux",
+      "orig",
+      "tfp410_ctl_2_htplg",
+      "ctl2",
+      "patched",
+      "drivers",
+      "dvo_tfp410",
+      "i915"
+    ]
+  },
+  {
+    "id": "15982",
+    "title": "radeon module update for 2.6.34 breaks ALSA (snd_atiixp and snd_hda_intel)",
+    "path": "drivers/gpu/drm/radeon/radeon_display.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "radeon_update_display_priority"
+    ],
+    "keywords": [
+      "card",
+      "high",
+      "rdev",
+      "radeon",
+      "rs4xx",
+      "chips",
+      "flags",
+      "radeon_is_igp",
+      "seems",
+      "asic_is_r300",
+      "chip_rv515",
+      "radeon_display",
+      "force",
+      "affect",
+      "drivers",
+      "kernel",
+      "sound",
+      "family"
+    ]
+  },
+  {
+    "id": "15979",
+    "title": "Eeepc 900 reports incorrect battery status",
+    "path": "drivers/acpi/battery.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_battery_get_info",
+      "acpi_battery_get_state",
+      "acpi_battery_update"
+    ],
+    "keywords": [
+      "linux",
+      "according",
+      "handle",
+      "orig",
+      "test_bit",
+      "acpi_battery_quirks2",
+      "battery",
+      "last",
+      "rate_now",
+      "bugzilla",
+      "full_charge_capacity",
+      "report",
+      "acpi_battery",
+      "some",
+      "spec",
+      "found",
+      "https",
+      "they",
+      "flags",
+      "even"
+    ]
+  },
+  {
+    "id": "15908",
+    "title": "Not able to use nozomi modem",
+    "path": "drivers/char/nozomi.c",
+    "subsystem": "char",
+    "patch_subsystem": null,
+    "methods": [
+      "ntty_install"
+    ],
+    "keywords": [
+      "drivers",
+      "count",
+      "char",
+      "nozomi"
+    ]
+  },
+  {
+    "id": "15903",
+    "title": "PNP resource assignment fails",
+    "path": "drivers/pnp/resource.c",
+    "subsystem": "pnp",
+    "patch_subsystem": null,
+    "methods": [
+      "pnp_check_port",
+      "pnp_check_mem"
+    ],
+    "keywords": [
+      "continue",
+      "tres",
+      "resource",
+      "flags",
+      "ioresource_window",
+      "drivers"
+    ]
+  },
+  {
+    "id": "15789",
+    "title": "Bind mounts broken when used with NFSv4",
+    "path": "fs/nfs/dir.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "nfs_open_revalidate"
+    ],
+    "keywords": [
+      "is_atomic_open",
+      "dentry",
+      "d_mountpoint"
+    ]
+  },
+  {
+    "id": "15788",
+    "title": "external usb sound card doesn't work after resume",
+    "path": "drivers/usb/core/driver.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "usb_resume"
+    ],
+    "keywords": [
+      "need",
+      "rebinding",
+      "orig",
+      "unbind",
+      "udev",
+      "later",
+      "driver",
+      "do_unbind_rebind",
+      "interfaces",
+      "drivers",
+      "core",
+      "do_rebind"
+    ]
+  },
+  {
+    "id": "15537",
+    "title": "2.6.34-rc1 hangs for 30 seconds when trying to access the disk",
+    "path": "drivers/ata/libata-sff.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "ata_sff_host_intr",
+      "ata_sff_interrupt"
+    ],
+    "keywords": [
+      "ac_err_hsm",
+      "bmdma",
+      "stopped",
+      "command",
+      "bmdma_stopped",
+      "idle",
+      "retry",
+      "hsm_st_err",
+      "false",
+      "ata_busy",
+      "cleared",
+      "sff_check_status",
+      "retried",
+      "libata",
+      "hsm_task_state",
+      "engine",
+      "flight",
+      "polling",
+      "goto",
+      "intrq"
+    ]
+  },
+  {
+    "id": "15419",
+    "title": "ipw2200: requesting scan causes connection drops",
+    "path": "drivers/net/wireless/ipw2x00/ipw2200.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "ipw_scan_check"
+    ],
+    "keywords": [
+      "wireless",
+      "watchdog",
+      "ipw2200",
+      "ipw_priv",
+      "status_scanning",
+      "aborting",
+      "scan_check",
+      "ipw_abort_scan",
+      "status_scan_aborting",
+      "priv",
+      "after",
+      "completion",
+      "ipw_scan_check_watchdog",
+      "status",
+      "queue_delayed_work",
+      "drivers",
+      "jiffies_to_msecs",
+      "ipw_debug_scan",
+      "scan",
+      "workqueue"
+    ]
+  },
+  {
+    "id": "15407",
+    "title": "All Lenovo i5/i7 notebooks do not resume properly after suspend - system resumes but will hang if resumed a second time",
+    "path": "drivers/acpi/sleep.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpisleep_dmi_table"
+    ],
+    "keywords": [
+      "matches",
+      "callback",
+      "ident",
+      "dmi_match",
+      "x201",
+      "w510",
+      "acpi",
+      "thinkpad",
+      "dmi_product_version",
+      "lenovo",
+      "sleep",
+      "t510",
+      "t410",
+      "drivers",
+      "init_set_sci_en_on_resume",
+      "dmi_sys_vendor"
+    ]
+  },
+  {
+    "id": "15366",
+    "title": "sysfs oops when reading current_clocksource if GENERIC_TIME=n",
+    "path": "kernel/time/clocksource.c",
+    "subsystem": "kernel",
+    "patch_subsystem": null,
+    "methods": [
+      "clocksource_done_booting"
+    ],
+    "keywords": [
+      "clocksource_default_clock",
+      "curr_clocksource",
+      "mutex_unlock",
+      "mutex_lock",
+      "clocksource",
+      "time",
+      "kernel",
+      "clocksource_mutex"
+    ]
+  },
+  {
+    "id": "15303",
+    "title": "WLAN cannot be activated if booted with activated RF kill switch on Sony notebook (iwl3945)",
+    "path": "drivers/platform/x86/sony-laptop.c",
+    "subsystem": "platform",
+    "patch_subsystem": null,
+    "methods": [
+      "sony_pic_irq",
+      "sonypi_blueev"
+    ],
+    "keywords": [
+      "sony",
+      "laptop",
+      "ignored",
+      "found",
+      "sonypi_event_wireless_on",
+      "sonypi_event_wireless_off",
+      "device_event",
+      "event",
+      "dprintk",
+      "data_mask",
+      "platform",
+      "ignoring",
+      "drivers",
+      "goto"
+    ]
+  },
+  {
+    "id": "15287",
+    "title": "RadeonKMS segfaults kdm on mobility radeon x700 pcie",
+    "path": "drivers/pci/quirks.c",
+    "subsystem": "pci",
+    "patch_subsystem": null,
+    "methods": [
+      "quirk_disable_msi"
+    ],
+    "keywords": [
+      "quirk_disable_msi",
+      "quirks",
+      "pci_vendor_id_via",
+      "drivers",
+      "declare_pci_fixup_final",
+      "xa238"
+    ]
+  },
+  {
+    "id": "15118",
+    "title": "\"ThinkPad\" key on T20 only works after suspend cycle",
+    "path": "drivers/platform/x86/thinkpad_acpi.c",
+    "subsystem": "platform",
+    "patch_subsystem": null,
+    "methods": [
+      "hotkey_inputdev_open",
+      "hotkey_inputdev_close",
+      "thinkpad_acpi_module_init"
+    ],
+    "keywords": [
+      "appropriate",
+      "tpacpi_life_running",
+      "moment",
+      "call",
+      "hotkey_poll_setup_safe",
+      "ebusy",
+      "case",
+      "tpacpi_life_exiting",
+      "platform",
+      "hotkey_init",
+      "drivers",
+      "thinkpad_acpi",
+      "tpacpi_lifecycle"
+    ]
+  },
+  {
+    "id": "14957",
+    "title": "Blank screen with KMS enabled",
+    "path": "drivers/gpu/drm/i915/intel_lvds.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "bad_lid_status"
+    ],
+    "keywords": [
+      "nx9020",
+      "ident",
+      "matches",
+      "dmi_match",
+      "dmi_sys_vendor",
+      "packard",
+      "electronics",
+      "samsung",
+      "compaq",
+      "sx20s",
+      "drivers",
+      "intel_lvds",
+      "dmi_board_name",
+      "i915",
+      "hewlett"
+    ]
+  },
+  {
+    "id": "14753",
+    "title": "ACPI Errors: Index beyond end of object, parse/execution failed, _BCM failed - Asus Notebook X5DIJ-SX101L",
+    "path": "drivers/acpi/blacklist.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_osi_dmi_table"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "acpi_osi_setup",
+      "dmi_system_id",
+      "blacklist",
+      "dmi_product_name",
+      "dmi_disable_osi_win7",
+      "init",
+      "dmi_sys_vendor",
+      "ident",
+      "callback",
+      "k50ij",
+      "asustek",
+      "detected",
+      "kern_notice",
+      "windows",
+      "asus",
+      "drivers",
+      "matches",
+      "dmi_match"
+    ]
+  },
+  {
+    "id": "14686",
+    "title": "WARNING: at drivers/net/wireless/ath/ath5k/base.c:1142 ath5k_tasklet_rx+0x47a/0x5f0",
+    "path": "drivers/net/wireless/ath/ath5k/eeprom.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "ath5k_eeprom_init_header"
+    ],
+    "keywords": [
+      "eeprom",
+      "wireless",
+      "cksum",
+      "offset",
+      "ath5k",
+      "notyet",
+      "endif",
+      "drivers"
+    ]
+  },
+  {
+    "id": "14597",
+    "title": "thinkpad-acpi: driver fails to load on old BIOS for the A31, T23-T30, X30-X31",
+    "path": "drivers/platform/x86/thinkpad_acpi.c",
+    "subsystem": "platform",
+    "patch_subsystem": null,
+    "methods": [
+      "TPV_Q_X"
+    ],
+    "keywords": [
+      "eid1",
+      "bid1",
+      "often",
+      "tpacpi_match_unknown",
+      "bid2",
+      "outdated",
+      "platform",
+      "string",
+      "eid2",
+      "pci_vendor_id_ibm",
+      "tpid",
+      "drivers",
+      "bioses",
+      "thinkpad_acpi",
+      "tpv_q_x",
+      "lack"
+    ]
+  },
+  {
+    "id": "14538",
+    "title": "Unable to associate with AP after resume since 2.6.32-rc6",
+    "path": "drivers/net/wireless/b43/rfkill.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "b43_is_hw_radio_enabled"
+    ],
+    "keywords": [
+      "prevent",
+      "b43_status",
+      "orig",
+      "wireless",
+      "interface",
+      "b43_stat_started",
+      "b43_mmio_radio_hwenabled_lo",
+      "hibernation",
+      "unconditionally",
+      "register",
+      "when",
+      "however",
+      "started",
+      "unless",
+      "fault",
+      "read",
+      "routine",
+      "rfkill",
+      "true",
+      "testing"
+    ]
+  },
+  {
+    "id": "14329",
+    "title": "Sata disk doesn't wake up after S3 suspend",
+    "path": "drivers/ata/sata_nv.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "nv_hardreset"
+    ],
+    "keywords": [
+      "deadline",
+      "sure",
+      "make",
+      "errno",
+      "timing",
+      "eopnotsupp",
+      "flags",
+      "ata_link_printk",
+      "kern_info",
+      "failed",
+      "hardreset",
+      "about",
+      "failure",
+      "sata_nv",
+      "sata_ehc_deb_timing",
+      "kern_warning",
+      "online",
+      "occupied",
+      "port",
+      "long"
+    ]
+  },
+  {
+    "id": "14181",
+    "title": "b43 causes panic at ifconfig down / shutdown",
+    "path": "drivers/net/wireless/b43/main.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "b43_op_stop"
+    ],
+    "keywords": [
+      "wiphy",
+      "orig",
+      "wireless",
+      "testing",
+      "wiphy_rfkill_stop_polling",
+      "main",
+      "drivers"
+    ]
+  },
+  {
+    "id": "14143",
+    "title": "OOPS when setting nr_requests for md devices",
+    "path": "block/blk-sysfs.c",
+    "subsystem": "block",
+    "patch_subsystem": null,
+    "methods": [
+      "queue_requests_store"
+    ],
+    "keywords": [
+      "queue_var_store",
+      "page",
+      "einval",
+      "count",
+      "sysfs",
+      "request_fn",
+      "block"
+    ]
+  },
+  {
+    "id": "14053",
+    "title": "Kernel blocks during rsync to NFS-mounted directory exported from Sun OS machine",
+    "path": "net/sunrpc/clnt.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rpc_task_force_reencode"
+    ],
+    "keywords": [
+      "sunrpc",
+      "rq_bytes_sent",
+      "task",
+      "clnt",
+      "tk_rqstp"
+    ]
+  },
+  {
+    "id": "14000",
+    "title": "prism 2.5 broke in 2.6.30.x",
+    "path": "drivers/net/wireless/hostap/hostap_main.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "hostap_setup_dev"
+    ],
+    "keywords": [
+      "linux",
+      "wireless",
+      "orig",
+      "hostap_main",
+      "tx_queue_len",
+      "radio",
+      "main",
+      "hostap",
+      "queue",
+      "drivers",
+      "device"
+    ]
+  },
+  {
+    "id": "13823",
+    "title": "QLA2XXX driver causes kernel oops with a qla2200",
+    "path": "drivers/scsi/qla2xxx/qla_gs.c",
+    "subsystem": "scsi",
+    "patch_subsystem": null,
+    "methods": [
+      "qla2x00_fdmi_register"
+    ],
+    "keywords": [
+      "is_qla2200",
+      "is_qla2100",
+      "qla_function_failed",
+      "scsi",
+      "qla_gs",
+      "drivers",
+      "qla2xxx"
+    ]
+  },
+  {
+    "id": "13793",
+    "title": "2.6.31 regression - boot crash in rcu_process_callbacks - DELL XPS M1330",
+    "path": "fs/jfs/acl.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "*jfs_get_acl"
+    ],
+    "keywords": [
+      "posix_acl_release",
+      "is_err"
+    ]
+  },
+  {
+    "id": "13780",
+    "title": "NULL pointer dereference loading powernowk8",
+    "path": "arch/x86/kernel/cpu/cpufreq/powernow-k8.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "check_pst_table",
+      "fill_powernow_table_pstate",
+      "fill_powernow_table_fidvid"
+    ],
+    "keywords": [
+      "cpufreq_frequency_table",
+      "cpufreq",
+      "powernow_table",
+      "cpufreq_entry_invalid",
+      "powernow",
+      "invalidate_entry",
+      "arch",
+      "powernow_k8_data",
+      "entry",
+      "kernel",
+      "data",
+      "frequency"
+    ]
+  },
+  {
+    "id": "13776",
+    "title": "KMS with Intel Graphic fails",
+    "path": "drivers/gpu/drm/drm_gem.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "drm_gem_object_alloc"
+    ],
+    "keywords": [
+      "drivers",
+      "drm_gem",
+      "null"
+    ]
+  },
+  {
+    "id": "13761",
+    "title": "kmemleak + BUG: unable to handle kernel paging request",
+    "path": "mm/kmemleak.c",
+    "subsystem": "mm",
+    "patch_subsystem": null,
+    "methods": [
+      "kmemleak_write",
+      "kmemleak_open",
+      "kmemleak_seq_stop",
+      "*kmemleak_seq_start"
+    ],
+    "keywords": [
+      "kmemleak_enabled",
+      "only",
+      "ebusy",
+      "scan_unlock",
+      "einval",
+      "seq_release",
+      "secs",
+      "file",
+      "f_mode",
+      "atomic_read",
+      "mutex_lock_interruptible",
+      "waiting",
+      "kmemleak_seq_ops",
+      "strict_strtoul",
+      "release",
+      "put_object",
+      "err_ptr",
+      "goto",
+      "seq_open",
+      "kmemleak"
+    ]
+  },
+  {
+    "id": "13710",
+    "title": "Corrupted low memory after resume",
+    "path": "arch/x86/kernel/setup.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "bad_bios_dmi_table"
+    ],
+    "keywords": [
+      "matches",
+      "callback",
+      "ident",
+      "dmi_match",
+      "dmi_bios_vendor",
+      "intel",
+      "bios",
+      "dmi_low_memory_corruption",
+      "setup",
+      "corp",
+      "arch",
+      "kernel"
+    ]
+  },
+  {
+    "id": "13621",
+    "title": "xfs hangs with assertion failed",
+    "path": "fs/xfs/xfs_log.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "xlog_state_want_sync"
+    ],
+    "keywords": [
+      "spin_is_locked",
+      "l_icloglock",
+      "xfs_log",
+      "assert",
+      "assert_spin_locked"
+    ]
+  },
+  {
+    "id": "13581",
+    "title": "ath9k doesn't work with newer kernels",
+    "path": "arch/x86/kernel/e820.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "ram_alignment"
+    ],
+    "keywords": [
+      "above",
+      "anything",
+      "arch",
+      "kernel",
+      "e820"
+    ]
+  },
+  {
+    "id": "13498",
+    "title": "Kernel panic - not syncing: Attepmted to kill init! (Fedora 10)",
+    "path": "drivers/pci/pcie/aspm.c",
+    "subsystem": "pci",
+    "patch_subsystem": null,
+    "methods": [
+      "pcie_aspm_init_link_state"
+    ],
+    "keywords": [
+      "pcie",
+      "strange",
+      "aspm",
+      "root",
+      "pci_exp_type_root_port",
+      "chipset",
+      "self",
+      "pdev",
+      "under",
+      "port",
+      "drivers",
+      "bridge",
+      "pcie_type"
+    ]
+  },
+  {
+    "id": "13449",
+    "title": "Battery disappears after suspend/resume on HP laptop.",
+    "path": "drivers/acpi/sleep.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpisleep_dmi_table"
+    ],
+    "keywords": [
+      "matches",
+      "callback",
+      "ident",
+      "dmi_match",
+      "dmi_product_name",
+      "packard",
+      "acpi",
+      "sleep",
+      "pavilion",
+      "drivers",
+      "init_set_sci_en_on_resume",
+      "dmi_sys_vendor",
+      "hewlett"
+    ]
+  },
+  {
+    "id": "13394",
+    "title": "check_early_ioremap_leak warning",
+    "path": "drivers/acpi/processor_core.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_processor_init"
+    ],
+    "keywords": [
+      "acpi_disabled",
+      "enodev",
+      "acpi",
+      "drivers",
+      "processor_core"
+    ]
+  },
+  {
+    "id": "13348",
+    "title": "[PATCH]Unable to clone tagged VLAN interface for use with macvlan driver",
+    "path": "drivers/net/macvlan.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "macvlan_init"
+    ],
+    "keywords": [
+      "linux",
+      "lowerdev",
+      "patch",
+      "macvlan",
+      "hard_header_len",
+      "drivers"
+    ]
+  },
+  {
+    "id": "13313",
+    "title": "vm86old oops",
+    "path": "arch/x86/kernel/vm86_32.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "do_sys_vm86"
+    ],
+    "keywords": [
+      "resume_userspace",
+      "ifndef",
+      "endif",
+      "before",
+      "restored",
+      "just",
+      "vm86_32",
+      "later",
+      "clearing",
+      "arch",
+      "because",
+      "saved",
+      "info",
+      "config_x86_32_lazy_gs",
+      "regs",
+      "kernel"
+    ]
+  },
+  {
+    "id": "13250",
+    "title": "Side channel of Intel HDA chip doesn't work anymore, did work with 2.6.29",
+    "path": "sound/pci/hda/patch_sigmatel.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "*stac927x_brd_tbl",
+      "*stac927x_models"
+    ],
+    "keywords": [
+      "x0181304e",
+      "x01016011",
+      "x01014010",
+      "patch_sigmatel",
+      "d965_5st_no_fp_pin_configs",
+      "stac_d965_5st_no_fp",
+      "stack",
+      "x01011012",
+      "x01442070",
+      "x40000100",
+      "sound",
+      "x01a19040"
+    ]
+  },
+  {
+    "id": "13232",
+    "title": "ext3/4 with synchronous writes gets wedged by Postfix",
+    "path": "fs/inode.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "insert_inode_locked",
+      "insert_inode_locked4"
+    ],
+    "keywords": [
+      "node",
+      "head",
+      "i_state",
+      "hlist_for_each_entry",
+      "i_will_free",
+      "hlist_node",
+      "null",
+      "find_inode_fast",
+      "i_clear",
+      "data",
+      "continue",
+      "test",
+      "i_sb",
+      "inode",
+      "i_hash",
+      "find_inode",
+      "break",
+      "i_ino",
+      "likely",
+      "i_freeing"
+    ]
+  },
+  {
+    "id": "13134",
+    "title": "ALPS Touchpad not getting recognized anymore",
+    "path": "drivers/input/mouse/alps.c",
+    "subsystem": "input",
+    "patch_subsystem": null,
+    "methods": [
+      "alps_model_data"
+    ],
+    "keywords": [
+      "toshiba",
+      "alps_pass",
+      "salellite",
+      "input",
+      "alps",
+      "drivers",
+      "alps_dualpoint",
+      "mouse"
+    ]
+  },
+  {
+    "id": "12971",
+    "title": "\"tg3 transmit timed out\" when transmitting at high bitrate",
+    "path": "drivers/net/tg3.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "tg3_start_xmit_dma_bug"
+    ],
+    "keywords": [
+      "would_hit_hwbug",
+      "skb_headlen",
+      "last_len",
+      "base_flags",
+      "entry",
+      "drivers"
+    ]
+  },
+  {
+    "id": "12969",
+    "title": "WARNING: at lib/dma-debug.c:539 check_sync+0xe9/0x341() (Not tainted)",
+    "path": "drivers/net/b44.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "b44_recycle_rx"
+    ],
+    "keywords": [
+      "src_desc",
+      "linux",
+      "sdev",
+      "orig",
+      "le32_to_cpu",
+      "mapping",
+      "addr",
+      "drivers",
+      "dest_map",
+      "ssb_dma_sync_single_for_device"
+    ]
+  },
+  {
+    "id": "12961",
+    "title": "Kernel panics in early boot: IO-APIC + timer doesn't work",
+    "path": "arch/x86/kernel/hpet.c",
+    "subsystem": "arch",
+    "patch_subsystem": "x86",
+    "methods": [
+      "hpet_stop_counter",
+      "hpet_restart_counter",
+      "hpet_set_mode",
+      "hpet_set_mode"
+    ],
+    "keywords": [
+      "hpet_reset_counter",
+      "hypertransport",
+      "hpet",
+      "second",
+      "automatically",
+      "hpet_writel",
+      "publication",
+      "arch",
+      "hpet_tn_setval",
+      "cleared",
+      "delta",
+      "hpet_counter",
+      "kernel",
+      "t0_cmp",
+      "hpet_readl",
+      "hpet_tn_cmp",
+      "after",
+      "long",
+      "data",
+      "udelay"
+    ]
+  },
+  {
+    "id": "12914",
+    "title": "pmac_zilog fails to find IRQ for internal serial modem",
+    "path": "drivers/serial/pmac_zilog.c",
+    "subsystem": "serial",
+    "patch_subsystem": null,
+    "methods": [
+      "pmz_init_port"
+    ],
+    "keywords": [
+      "interrupt",
+      "linux",
+      "pmac_zilog",
+      "orig",
+      "full_name",
+      "enodev",
+      "kern_err",
+      "port",
+      "no_irq",
+      "serial",
+      "drivers",
+      "printk"
+    ]
+  },
+  {
+    "id": "12646",
+    "title": "w1_therm overflows for temperatures greater that 32.767 Celsius",
+    "path": "drivers/w1/slaves/w1_therm.c",
+    "subsystem": "w1",
+    "patch_subsystem": null,
+    "methods": [
+      "w1_DS18B20_convert_temp"
+    ],
+    "keywords": [
+      "drivers",
+      "w1_therm",
+      "slaves"
+    ]
+  },
+  {
+    "id": "12632",
+    "title": "don't assume we are fully charged when not charging or discharging",
+    "path": "drivers/acpi/battery.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_battery_get_property"
+    ],
+    "keywords": [
+      "broken",
+      "metric",
+      "battery",
+      "acpi_battery",
+      "full_charge_capacity",
+      "charging",
+      "fallback",
+      "reporting",
+      "good",
+      "percentages",
+      "either",
+      "values",
+      "batteries",
+      "discharging",
+      "state",
+      "design_capacity",
+      "drivers",
+      "sort",
+      "acpi_battery_is_charged",
+      "charge"
+    ]
+  },
+  {
+    "id": "12592",
+    "title": "fw_card_add adds card to the list even on enable failure",
+    "path": "drivers/firewire/fw-card.c",
+    "subsystem": "firewire",
+    "patch_subsystem": null,
+    "methods": [
+      "fw_card_add"
+    ],
+    "keywords": [
+      "enable",
+      "firewire",
+      "card",
+      "mutex_unlock",
+      "mutex_lock",
+      "list_del",
+      "config_rom",
+      "card_mutex",
+      "driver",
+      "drivers",
+      "length",
+      "link"
+    ]
+  },
+  {
+    "id": "12567",
+    "title": "The rtl-8187b card stops responding and connection is lost on hight trafic (torrent protocol).",
+    "path": "drivers/net/wireless/rtl8187_dev.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rtl8187_tx"
+    ],
+    "keywords": [
+      "linux",
+      "wireless",
+      "orig",
+      "urb_zero_packet",
+      "rtl8187_dev",
+      "drivers",
+      "transfer_flags"
+    ]
+  },
+  {
+    "id": "12360",
+    "title": "with 2.6.28 undock/dock work bad or freeze computer - Dell D430",
+    "path": "drivers/acpi/dock.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "hotplug_dock_devices",
+      "handle_eject_request",
+      "dock_notify",
+      "show_docked"
+    ],
+    "keywords": [
+      "removal",
+      "handle",
+      "completed",
+      "surprise",
+      "bus_check",
+      "dock_present",
+      "dock",
+      "snprintf",
+      "acpi_bus_get_device",
+      "handle_eject_request",
+      "kern_info",
+      "started",
+      "device_check",
+      "acpi_device",
+      "drivers",
+      "page_size",
+      "dock_station",
+      "hotplug_dock_devices",
+      "docking",
+      "acpi"
+    ]
+  },
+  {
+    "id": "12310",
+    "title": "NOHZ appears to cause ondemand to effectively ignore 'ignore_nice_load'",
+    "path": "drivers/cpufreq/cpufreq_ondemand.c",
+    "subsystem": "cpufreq",
+    "patch_subsystem": null,
+    "methods": [
+      "get_cpu_idle_time_jiffy",
+      "store_ignore_nice_load",
+      "dbs_check_cpu",
+      "cpufreq_governor_dbs"
+    ],
+    "keywords": [
+      "cpustat",
+      "linux",
+      "orig",
+      "jiffies_to_usecs",
+      "cur_nice",
+      "between",
+      "cputime64_add",
+      "idle_time",
+      "cur_nice_jiffies",
+      "nice",
+      "than",
+      "ignore_nice",
+      "cputime64_sub",
+      "j_dbs_info",
+      "cpu_dbs_info_s",
+      "cpu_dbs_info",
+      "sampling",
+      "periods",
+      "assumption",
+      "long"
+    ]
+  },
+  {
+    "id": "12302",
+    "title": "Backward brigthess level",
+    "path": "drivers/acpi/video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_video_get_brightness",
+      "video_get_cur_state",
+      "acpi_video_device_lcd_set_level",
+      "acpi_video_device_lcd_get_level_current",
+      "acpi_video_init_brightness",
+      "acpi_video_device_find_cap",
+      "acpi_video_device_write_brightness",
+      "acpi_video_switch_brightness",
+      "struct acpi_video_device_cap",
+      "acpi_video_device_brightness"
+    ],
+    "keywords": [
+      "props",
+      "care",
+      "handle",
+      "cached",
+      "orig",
+      "acpi_failure",
+      "buggy",
+      "exists",
+      "packages",
+      "flags",
+      "always",
+      "level_ac_battery",
+      "called",
+      "maximum",
+      "output",
+      "failed",
+      "brightness",
+      "failure",
+      "while",
+      "laptops"
+    ]
+  },
+  {
+    "id": "12286",
+    "title": "[Patch] tc1100-wmi: sysfs entries always 0",
+    "path": "drivers/misc/tc1100-wmi.c",
+    "subsystem": "misc",
+    "patch_subsystem": null,
+    "methods": [
+      "get_state"
+    ],
+    "keywords": [
+      "acpi_type_integer",
+      "tc1100",
+      "linux",
+      "integer",
+      "type",
+      "misc",
+      "acpi_type_buffer",
+      "sizeof",
+      "buffer",
+      "value",
+      "drivers",
+      "length",
+      "pointer"
+    ]
+  },
+  {
+    "id": "12270",
+    "title": "Almost all my devices are not recongnized by  kernel-2.6.27, 2.6-28",
+    "path": "drivers/acpi/resources/rscreate.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_rs_create_pci_routing_table"
+    ],
+    "keywords": [
+      "rscreate",
+      "linux",
+      "acpi_ut_get_object_type_name",
+      "back",
+      "orig",
+      "return_acpi_status",
+      "ae_bad_data",
+      "bios",
+      "handling",
+      "source_name_index",
+      "found",
+      "source_name",
+      "resources",
+      "then",
+      "source_index",
+      "erroneously",
+      "acpi_gbl_enable_interpreter_slack",
+      "garbled",
+      "acpi_type_integer",
+      "need"
+    ]
+  },
+  {
+    "id": "12239",
+    "title": "Swap breaks after 2x hibernation failure due to lack of swap",
+    "path": "mm/swapfile.c",
+    "subsystem": "mm",
+    "patch_subsystem": null,
+    "methods": [
+      "swap_type_of"
+    ],
+    "keywords": [
+      "bd_dev",
+      "bdev",
+      "swapfile",
+      "bdget",
+      "bdev_p"
+    ]
+  },
+  {
+    "id": "12216",
+    "title": "Error when drm is loaded",
+    "path": "drivers/gpu/drm/radeon/radeon_irq.c",
+    "subsystem": "gpu",
+    "patch_subsystem": null,
+    "methods": [
+      "radeon_irq_set_state",
+      "r500_vbl_irq_set_state"
+    ],
+    "keywords": [
+      "radeon_irq",
+      "drivers",
+      "radeon",
+      "irq_enabled"
+    ]
+  },
+  {
+    "id": "12061",
+    "title": "snd_hda_intel: power_save: sound cracks on powerdown",
+    "path": "sound/pci/hda/patch_sigmatel.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "stac92xx_suspend"
+    ],
+    "keywords": [
+      "eapd_mask",
+      "patch_sigmatel",
+      "spec",
+      "sound"
+    ]
+  },
+  {
+    "id": "11957",
+    "title": "oops on reading /proc/capi/controller after removing b1isa",
+    "path": "drivers/isdn/hardware/avm/b1isa.c",
+    "subsystem": "isdn",
+    "patch_subsystem": null,
+    "methods": [
+      "b1isa_exit"
+    ],
+    "keywords": [
+      "resource",
+      "linux",
+      "b1isa_remove",
+      "b1isa",
+      "fixed",
+      "isa_dev",
+      "isdn",
+      "start",
+      "break",
+      "drivers",
+      "hardware"
+    ]
+  },
+  {
+    "id": "11926",
+    "title": "[PATCH]sis190 doesn't detect ethernet cable removal (Realtek PHY)",
+    "path": "drivers/net/sis190.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "sis190_interrupt",
+      "sis190_phy_task",
+      "sis190_init_board",
+      "sis190_private"
+    ],
+    "keywords": [
+      "phy_id",
+      "bmsr_lstatus",
+      "lnk_autoneg",
+      "mii_bmsr",
+      "enum",
+      "lnk_off",
+      "ioaddr",
+      "out_unlock",
+      "mod_timer",
+      "mdio_read_latched",
+      "goto",
+      "link_status",
+      "drivers",
+      "sis190_phy_timeout",
+      "jiffies",
+      "del_timer",
+      "sis190",
+      "lnk_on",
+      "timer",
+      "bmsr_anegcomplete"
+    ]
+  },
+  {
+    "id": "11879",
+    "title": "Improper ATA cable detection after S2R _only_:  \"limited to UDMA/33 due to 40-wire cable\"",
+    "path": "drivers/ata/ata_piix.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "ich_pata_cable_detect",
+      "piix_init_sidpr",
+      "piix_iocfg_bit18_quirk",
+      "piix_init_one",
+      "piix_host_priv",
+      "piix_pci_driver",
+      "ich_laptop"
+    ],
+    "keywords": [
+      "enomem",
+      "piix_remove_one",
+      "ata_pci_remove_one",
+      "piix_host_priv",
+      "ata_piix",
+      "dev_get_drvdata",
+      "pci_read_config_dword",
+      "some",
+      "save",
+      "iocfg",
+      "cable",
+      "bits",
+      "quirk",
+      "piix_iocfg",
+      "pdev",
+      "related",
+      "because",
+      "detach",
+      "pci_write_config_dword",
+      "ata_host"
+    ]
+  },
+  {
+    "id": "11865",
+    "title": "WOL for E100 Doesn't Work Anymore",
+    "path": "drivers/net/e100.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "e100_set_wol",
+      "e100_probe"
+    ],
+    "keywords": [
+      "eeprom",
+      "eeprom_id",
+      "wolopts",
+      "wake_magic",
+      "pdev",
+      "device_can_wakeup",
+      "e100",
+      "true",
+      "drivers",
+      "device_set_wakeup_enable",
+      "eeprom_id_wol"
+    ]
+  },
+  {
+    "id": "11742",
+    "title": "Device buffer on a DVD multi standard writer runs out burning a CD",
+    "path": "drivers/ide/ide-cd.c",
+    "subsystem": "ide",
+    "patch_subsystem": null,
+    "methods": [
+      "cdrom_do_block_pc",
+      "ide_cdrom_setup"
+    ],
+    "keywords": [
+      "request_queue",
+      "dma_pad_mask",
+      "cmd_type",
+      "alignment",
+      "mask",
+      "queue_dma_alignment",
+      "bio_data",
+      "queue",
+      "long",
+      "drivers",
+      "drive",
+      "data",
+      "blk_queue_update_dma_pad",
+      "dma_alignment",
+      "page_address",
+      "addr",
+      "bio_page",
+      "data_len",
+      "req_type_ata_pc"
+    ]
+  },
+  {
+    "id": "11735",
+    "title": "delkin_cb fails after resume",
+    "path": "drivers/ide/pci/delkin_cb.c",
+    "subsystem": "ide",
+    "patch_subsystem": null,
+    "methods": [
+      "delkin_cb_probe",
+      "delkin_cb_port_info",
+      "driver"
+    ],
+    "keywords": [
+      "delkin_cb_suspend",
+      "pci_save_state",
+      "suspend",
+      "pci_get_drvdata",
+      "pci_set_master",
+      "endif",
+      "pci_disable_device",
+      "init_chipset",
+      "pci_choose_state",
+      "config_pm",
+      "delkin_cb_init_chipset",
+      "pci_set_power_state",
+      "ide_host",
+      "setup",
+      "nien",
+      "pci_dev",
+      "interrupts",
+      "host",
+      "pci_restore_state",
+      "read"
+    ]
+  },
+  {
+    "id": "11568",
+    "title": "spontaneous reboot on resume with 2.6.27",
+    "path": "arch/x86/kernel/acpi/sleep.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_save_state_mem"
+    ],
+    "keywords": [
+      "bogus_real_magic",
+      "linux",
+      "orig",
+      "realmode",
+      "acpi",
+      "wakeup",
+      "arch",
+      "kernel"
+    ]
+  },
+  {
+    "id": "11520",
+    "title": "eeepc_laptop hwmon missing name",
+    "path": "drivers/misc/eeepc-laptop.c",
+    "subsystem": "misc",
+    "patch_subsystem": null,
+    "methods": [
+      "eeepc_get_fan_pwm",
+      "*hwmon_attributes"
+    ],
+    "keywords": [
+      "pwm1",
+      "eeepc_create_sensor_attr",
+      "sensor_device_attr",
+      "ssize_t",
+      "name",
+      "char",
+      "null",
+      "sensor_dev_attr_fan1_pwm",
+      "misc",
+      "s_irugo",
+      "drivers",
+      "device",
+      "sensor_dev_attr_name",
+      "sprintf",
+      "laptop",
+      "fan1_pwm",
+      "attr",
+      "sensors_limit",
+      "s_iwusr",
+      "show_name"
+    ]
+  },
+  {
+    "id": "11399",
+    "title": "(patch queued)possible buffer underflow in ib700wdt.c",
+    "path": "drivers/watchdog/ib700wdt.c",
+    "subsystem": "watchdog",
+    "patch_subsystem": null,
+    "methods": [
+      "ibwdt_set_heartbeat"
+    ],
+    "keywords": [
+      "drivers",
+      "wd_times",
+      "watchdog",
+      "ib700wdt"
+    ]
+  },
+  {
+    "id": "11391",
+    "title": "Kernel NULL pointer dereference in do_notify_parent()",
+    "path": "kernel/nsproxy.c",
+    "subsystem": "kernel",
+    "patch_subsystem": null,
+    "methods": [
+      "switch_task_namespaces"
+    ],
+    "keywords": [
+      "kernel",
+      "rcu_assign_pointer",
+      "nsproxy"
+    ]
+  },
+  {
+    "id": "11331",
+    "title": "Fan speed setting reset after suspend to disk/ram on Thinkpad X31",
+    "path": "drivers/misc/thinkpad_acpi.c",
+    "subsystem": "misc",
+    "patch_subsystem": null,
+    "methods": [
+      "fan_driver_data"
+    ],
+    "keywords": [
+      "fan_set_level_safe",
+      "suspend",
+      "tp_ec_fan_auto",
+      "saved_fan_level",
+      "cache",
+      "fan_resume",
+      "updates",
+      "tp_ec_fan_fullspeed",
+      "tpacpi_fan_wr_tpec",
+      "level",
+      "false",
+      "restoring",
+      "fan_control_allowed",
+      "fan_ctrl_status_undef",
+      "always",
+      "do_set",
+      "dsdt",
+      "fan_suspend",
+      "thinkpad_acpi",
+      "null"
+    ]
+  },
+  {
+    "id": "11329",
+    "title": "Incorrect value in /sys/devices/platform/w83627hf.656/cpu0_vid",
+    "path": "drivers/hwmon/hwmon-vid.c",
+    "subsystem": "hwmon",
+    "patch_subsystem": null,
+    "methods": [
+      "vid_from_reg",
+      "find_vrm",
+      "vrm_model"
+    ],
+    "keywords": [
+      "number",
+      "linux",
+      "stepping",
+      "code",
+      "orig",
+      "current",
+      "line",
+      "publication",
+      "series",
+      "make",
+      "below",
+      "mnemonic",
+      "voltages",
+      "reason",
+      "pins",
+      "match",
+      "extended",
+      "family",
+      "above",
+      "x86_vendor_amd"
+    ]
+  },
+  {
+    "id": "11323",
+    "title": "/proc/diskstats does not contain all disk devices",
+    "path": "block/genhd.c",
+    "subsystem": "block",
+    "patch_subsystem": null,
+    "methods": [
+      "find_start",
+      "*part_start"
+    ],
+    "keywords": [
+      "class_find_device",
+      "null",
+      "loff_t",
+      "block_class",
+      "find_start",
+      "data",
+      "block",
+      "genhd"
+    ]
+  },
+  {
+    "id": "11242",
+    "title": "Regression with handling the DEL key on Thinkpad X31",
+    "path": "drivers/accessibility/braille/braille_console.c",
+    "subsystem": "accessibility",
+    "patch_subsystem": null,
+    "methods": [
+      "braille_register_console",
+      "braille_init"
+    ],
+    "keywords": [
+      "vt_notifier_block",
+      "register_keyboard_notifier",
+      "braille",
+      "braille_console",
+      "register_vt_notifier",
+      "unregister_keyboard_notifier",
+      "unregister_vt_notifier",
+      "console_initcall",
+      "accessibility",
+      "keyboard_notifier_block",
+      "braille_init",
+      "init",
+      "drivers"
+    ]
+  },
+  {
+    "id": "11212",
+    "title": "PROBLEM: abituguru3 module does not recognize my ip35 pro since 2.6.26",
+    "path": "drivers/hwmon/abituguru3.c",
+    "subsystem": "hwmon",
+    "patch_subsystem": null,
+    "methods": [
+      "abituguru3_detect",
+      "abituguru3_init",
+      "abituguru3_motherboard_info",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "abituguru3_motherboards",
+      "static struct platform_driver abituguru3_driver",
+      "static struct platform_device *abituguru3_pdev;"
+    ],
+    "keywords": [
+      "x0014",
+      "platform_device_alloc",
+      "eventually",
+      "x0019",
+      "match",
+      "endif",
+      "attempt",
+      "rely",
+      "uguru",
+      "maintainers",
+      "devzero",
+      "output",
+      "maintainer",
+      "abituguru3_pdev",
+      "strachan",
+      "x000c",
+      "null",
+      "exact",
+      "detected",
+      "enodev"
+    ]
+  },
+  {
+    "id": "11178",
+    "title": "Secondary hard drive fails during both hibernation and resume.",
+    "path": "drivers/pci/msi.c",
+    "subsystem": "pci",
+    "patch_subsystem": null,
+    "methods": [
+      "__pci_restore_msi_state"
+    ],
+    "keywords": [
+      "msi_attrib",
+      "pci_msi_flags_enable",
+      "pci_msi_flags_qsize",
+      "entry",
+      "maskbit",
+      "drivers",
+      "control",
+      "masked"
+    ]
+  },
+  {
+    "id": "11154",
+    "title": "NFS hangs with 2.6.25/2.6.26 despite server being reachable",
+    "path": "net/sunrpc/xprtsock.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "xs_tcp_send_request",
+      "xs_close",
+      "xs_udp_finish_connecting",
+      "xs_tcp_finish_connecting",
+      "sock_xprt"
+    ],
+    "keywords": [
+      "sk_err",
+      "error",
+      "client",
+      "xprt_force_disconnect",
+      "sk_data_ready",
+      "rpc_xprt",
+      "old_write_space",
+      "sk_state",
+      "xprtsock",
+      "sk_callback_lock",
+      "tcp_established",
+      "read_unlock",
+      "mainly",
+      "transport",
+      "catching",
+      "xprt",
+      "goto",
+      "econnrefused",
+      "xprt_from_sock",
+      "sock"
+    ]
+  },
+  {
+    "id": "11141",
+    "title": "no battery or DC status - Dell i1501",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ec_wait"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "event",
+      "acpi",
+      "drivers",
+      "acpi_ec_check_status"
+    ]
+  },
+  {
+    "id": "11139",
+    "title": "warning in cpufreq.c on E450",
+    "path": "arch/sparc64/kernel/time.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "time_init"
+    ],
+    "keywords": [
+      "arch",
+      "endif",
+      "sparc64_cpufreq_notifier_block",
+      "sparc64",
+      "init",
+      "kernel",
+      "cpufreq_register_notifier",
+      "pure_",
+      "core_initcall",
+      "after",
+      "config_cpu_freq",
+      "cpufreq_transition_notifier",
+      "needs",
+      "time",
+      "sparc64_cpufreq_register_notifier"
+    ]
+  },
+  {
+    "id": "11104",
+    "title": "iwlwifi: printk flood in ad-hoc mode + WEP",
+    "path": "net/mac80211/mlme.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "ieee80211_rx_bss_info"
+    ],
+    "keywords": [
+      "ifndef",
+      "config_mac80211_ibss_debug",
+      "mac80211",
+      "mlme"
+    ]
+  },
+  {
+    "id": "10976",
+    "title": "Soft lockup on (intentionally) corrupted filesystem",
+    "path": "fs/jbd/checkpoint.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "__log_wait_for_space"
+    ],
+    "keywords": [
+      "journal_abort",
+      "kern_err",
+      "make",
+      "j_list_lock",
+      "chkpt",
+      "journal",
+      "outstanding",
+      "waiting",
+      "nothing",
+      "were",
+      "lock",
+      "progress",
+      "transactions",
+      "spin_lock",
+      "null",
+      "abort",
+      "case",
+      "j_checkpoint_transactions",
+      "func__",
+      "log_do_checkpoint"
+    ]
+  },
+  {
+    "id": "10860",
+    "title": "total system freeze at boot with 2.6.26-rc",
+    "path": "drivers/ata/sata_uli.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "uli_ops"
+    ],
+    "keywords": [
+      "hardreset",
+      "drivers",
+      "ata_op_null",
+      "sata_uli"
+    ]
+  },
+  {
+    "id": "10836",
+    "title": "ELO serial touchscreen driver unload issue",
+    "path": "drivers/input/serio/serio.c",
+    "subsystem": "input",
+    "patch_subsystem": null,
+    "methods": [
+      "serio_remove_pending_events",
+      "serio_unregister_driver"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "serio",
+      "input",
+      "event",
+      "serio_remove_pending_events",
+      "given",
+      "port",
+      "object",
+      "drivers",
+      "submitted",
+      "events",
+      "driver",
+      "remove"
+    ]
+  },
+  {
+    "id": "10695",
+    "title": "no AC status notification",
+    "path": "drivers/acpi/ac.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ac_notify"
+    ],
+    "keywords": [
+      "unsupported",
+      "event",
+      "acpi_db_info",
+      "acpi",
+      "acpi_debug_print",
+      "default",
+      "break",
+      "drivers"
+    ]
+  },
+  {
+    "id": "10590",
+    "title": "rndis_host fails to register HTC P3600 device",
+    "path": "drivers/net/usb/rndis_host.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rndis_command"
+    ],
+    "keywords": [
+      "needs",
+      "timeout",
+      "samsung",
+      "sc_sleep_timeout",
+      "msleep",
+      "rndis_host",
+      "drivers",
+      "extra",
+      "processors"
+    ]
+  },
+  {
+    "id": "10507",
+    "title": "Kernel fails to properly identify SATA drives",
+    "path": "drivers/ata/ahci.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "ahci_port_info"
+    ],
+    "keywords": [
+      "ahci",
+      "orig",
+      "ahci_hflag_32bit_only",
+      "tree0",
+      "drivers",
+      "ahci_hflag_no_msi"
+    ]
+  },
+  {
+    "id": "10486",
+    "title": "kernel 2.6.24  4G FC arrays don't work properly with qla2xxx driver",
+    "path": "drivers/scsi/qla2xxx/qla_os.c",
+    "subsystem": "scsi",
+    "patch_subsystem": null,
+    "methods": [
+      "qla2x00_do_dpc"
+    ],
+    "keywords": [
+      "qla_success",
+      "login_retry",
+      "qla_os",
+      "qla2xxx",
+      "numa",
+      "scsi",
+      "status",
+      "drivers",
+      "extraversion",
+      "makefile",
+      "fcport"
+    ]
+  },
+  {
+    "id": "10403",
+    "title": "Quotas problem on ext3 FS mounted with data=journal",
+    "path": "fs/ext3/super.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "ext3_quota_on"
+    ],
+    "keywords": [
+      "journal_flush",
+      "grpquota",
+      "filesystem",
+      "otherwise",
+      "type",
+      "ext3_sb",
+      "updates",
+      "file",
+      "same",
+      "usrquota",
+      "journal",
+      "root",
+      "when",
+      "livelocked",
+      "format_id",
+      "quota",
+      "lock",
+      "s_qf_names",
+      "ext3",
+      "work"
+    ]
+  },
+  {
+    "id": "10389",
+    "title": "kernel 2.6.24-1 doesn't detect my laptop correctly",
+    "path": "drivers/acpi/asus_acpi.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "asus_hotk_get_info"
+    ],
+    "keywords": [
+      "model",
+      "linux",
+      "orig",
+      "kfree",
+      "enodev",
+      "acpi",
+      "drivers",
+      "asus_acpi"
+    ]
+  },
+  {
+    "id": "10246",
+    "title": "\"in\" after successful ioperm() results in SEGV after kvm use",
+    "path": "arch/x86/kvm/vmx.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "reload_tss"
+    ],
+    "keywords": [
+      "endif",
+      "config_x86_64",
+      "arch",
+      "ifndef"
+    ]
+  },
+  {
+    "id": "10201",
+    "title": "Yum update of Kernel broke sis900 ethernet driver",
+    "path": "drivers/net/sis900.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "sis900_probe"
+    ],
+    "keywords": [
+      "remember",
+      "net_dev",
+      "composed",
+      "validity",
+      "manually",
+      "false",
+      "invalid",
+      "sis900",
+      "adress",
+      "kern_warning",
+      "read",
+      "address",
+      "devinit",
+      "dev_addr",
+      "drivers",
+      "device",
+      "hardware",
+      "net_device",
+      "sis900_check_mac_addr",
+      "check"
+    ]
+  },
+  {
+    "id": "10077",
+    "title": "nozomi (driver for Qualcomm 3G PCMCIA adapter) crashes",
+    "path": "drivers/char/nozomi.c",
+    "subsystem": "char",
+    "patch_subsystem": null,
+    "methods": [
+      "read_mem32",
+      "write_mem32",
+      "nozomi_read_config_table",
+      "enable_transmit_ul",
+      "disable_transmit_ul",
+      "enable_transmit_dl",
+      "disable_transmit_dl",
+      "receive_flow_control",
+      "handle_data_dl",
+      "handle_data_ul",
+      "interrupt_handler",
+      "nozomi_card_init",
+      "nozomi_card_exit",
+      "ntty_open",
+      "ntty_close",
+      "ntty_tiocmset",
+      "ntty_ioctl_tiocgicount",
+      "nozomi",
+      "nozomi_pci_tbl"
+    ],
+    "keywords": [
+      "initialization",
+      "last",
+      "token",
+      "err_free_sbuf",
+      "ioread16",
+      "cpu_to_le32",
+      "app2_ul",
+      "readl",
+      "flags",
+      "argp",
+      "always",
+      "failed",
+      "version",
+      "control",
+      "driver_desc",
+      "enabled",
+      "after",
+      "detected",
+      "enodev",
+      "spin_mutex"
+    ]
+  },
+  {
+    "id": "10042",
+    "title": "Unreal actual_brightness and other strange behavior of video module on FSC Amilo Pi 2515",
+    "path": "drivers/acpi/namespace/nsxfeval.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_evaluate_object"
+    ],
+    "keywords": []
+  },
+  {
+    "id": "9843",
+    "title": "CIFS doesn't like the new fair group CPU scheduler",
+    "path": "kernel/sched_fair.c",
+    "subsystem": "kernel",
+    "patch_subsystem": null,
+    "methods": [
+      "check_preempt_wakeup"
+    ],
+    "keywords": [
+      "easily",
+      "nice",
+      "unlikely",
+      "while",
+      "harder",
+      "making",
+      "more",
+      "weight",
+      "sched_fair",
+      "kernel",
+      "tasks",
+      "load",
+      "preempt",
+      "nice_0_load"
+    ]
+  },
+  {
+    "id": "9779",
+    "title": "Setting cpu_share to 1 freezes system",
+    "path": "kernel/sched.c",
+    "subsystem": "kernel",
+    "patch_subsystem": null,
+    "methods": [
+      "sched_group_set_shares"
+    ],
+    "keywords": [
+      "cause",
+      "limitation",
+      "linux",
+      "there",
+      "sched",
+      "orig",
+      "weight",
+      "problems",
+      "practical",
+      "default",
+      "arithmetics",
+      "shares",
+      "kernel"
+    ]
+  },
+  {
+    "id": "9761",
+    "title": "unsupported ACPI video device - Samsung R70",
+    "path": "drivers/acpi/video.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_video_bus_get_devices"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "ae_info",
+      "video",
+      "acpi",
+      "acpi_exception",
+      "acpi_debug_print",
+      "acpi_db_warn",
+      "status",
+      "drivers",
+      "device",
+      "cant",
+      "attach"
+    ]
+  },
+  {
+    "id": "9751",
+    "title": "conversion of denormal floats to double is wrong",
+    "path": "arch/alpha/math-emu/math.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "alpha_fp_emul"
+    ],
+    "keywords": [
+      "alpha",
+      "dr_e",
+      "math",
+      "arch",
+      "db_e"
+    ]
+  },
+  {
+    "id": "9747",
+    "title": "Oops on boot from laptop mode writing to /proc/acpi/processor/CPU0/throttling",
+    "path": "drivers/acpi/processor_throttling.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_processor_get_throttling_info"
+    ],
+    "keywords": [
+      "processor_throttling",
+      "acpi",
+      "drivers",
+      "acpi_processor_get_fadt_info"
+    ]
+  },
+  {
+    "id": "9704",
+    "title": "ACPI: processor throttling set error",
+    "path": "drivers/acpi/processor_throttling.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_processor_write_throttling"
+    ],
+    "keywords": [
+      "error",
+      "state_val",
+      "bash",
+      "einval",
+      "invalid",
+      "snprintf",
+      "processor_throttling",
+      "tmpbuf",
+      "state_string",
+      "charp",
+      "result",
+      "char",
+      "argument",
+      "null",
+      "echo",
+      "strcmp",
+      "acpi_processor_set_throttling",
+      "size_t",
+      "state_count",
+      "drivers"
+    ]
+  },
+  {
+    "id": "9699",
+    "title": "radio-sf16fmr2 probably buggy - system inconsistent after probe",
+    "path": "drivers/media/radio/radio-sf16fmr2.c",
+    "subsystem": "media",
+    "patch_subsystem": null,
+    "methods": [
+      "fmr2_init"
+    ],
+    "keywords": [
+      "sf16fmr2",
+      "linux",
+      "request_region",
+      "radio",
+      "media",
+      "drivers"
+    ]
+  },
+  {
+    "id": "9643",
+    "title": "/proc/acpi/alarm set error",
+    "path": "drivers/acpi/sleep/proc.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "get_date_field"
+    ],
+    "keywords": [
+      "result",
+      "write",
+      "invalid",
+      "error",
+      "proc",
+      "argument",
+      "null",
+      "echo",
+      "acpi",
+      "bash",
+      "sleep",
+      "drivers"
+    ]
+  },
+  {
+    "id": "9385",
+    "title": "scroll wheel on BTC 8193 doesn't work",
+    "path": "drivers/hid/hid-input.c",
+    "subsystem": "hid",
+    "patch_subsystem": null,
+    "methods": [
+      "hidinput_configure_usage",
+      "hidinput_hid_event"
+    ],
+    "keywords": [
+      "x231",
+      "code",
+      "btn_mouse",
+      "type",
+      "x230",
+      "input_event",
+      "product",
+      "ugly",
+      "input",
+      "x0518",
+      "rel_hwheel",
+      "vendor",
+      "hack",
+      "map_key",
+      "case",
+      "drivers",
+      "x0002",
+      "map_rel",
+      "break",
+      "usage"
+    ]
+  },
+  {
+    "id": "9374",
+    "title": "[ICH7 snd_hda_intel] Volume control broken",
+    "path": "sound/pci/hda/hda_codec.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "hda_set_power_state"
+    ],
+    "keywords": [
+      "eapd_btlenable",
+      "ac_pincap_eapd",
+      "ac_par_pin_cap",
+      "wid_type",
+      "widget",
+      "controls",
+      "snd_hda_param_read",
+      "down",
+      "ac_pwrst_d3",
+      "get_wcaps",
+      "codec",
+      "eapd",
+      "ac_wid_pin",
+      "hda_codec",
+      "ac_wcap_type",
+      "power_state",
+      "power",
+      "sound",
+      "continue",
+      "pincap"
+    ]
+  },
+  {
+    "id": "9327",
+    "title": "2.6.24-rc2 (esthetic?) regression: auto select interrupt bouncing",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ec_read_status",
+      "acpi_ec_read_data",
+      "acpi_ec_write_cmd",
+      "acpi_ec_write_data",
+      "acpi_ec_wait",
+      "acpi_ec_transaction_unlocked",
+      "acpi_ec_transaction",
+      "acpi_ec_gpe_handler",
+      "ec_remove_handlers",
+      "acpi_ec_add",
+      "acpi_ec_ecdt_probe"
+    ],
+    "keywords": [
+      "interrupt",
+      "data_addr",
+      "start",
+      "kern_err",
+      "line",
+      "command",
+      "boot",
+      "missing",
+      "configuring",
+      "pr_debug",
+      "ibf_1",
+      "found",
+      "pr_info",
+      "print",
+      "debug",
+      "mode",
+      "pr_err",
+      "kern_info",
+      "transaction",
+      "failed"
+    ]
+  },
+  {
+    "id": "9272",
+    "title": "kernel BUG at drivers/md/raid5.c:143",
+    "path": "drivers/md/raid5.c",
+    "subsystem": "md",
+    "patch_subsystem": null,
+    "methods": [
+      "handle_stripe5",
+      "handle_stripe6"
+    ],
+    "keywords": [
+      "operations",
+      "prev",
+      "completed",
+      "test_bit",
+      "clear_bit",
+      "biofill",
+      "complete",
+      "pending",
+      "clean",
+      "raid5",
+      "stripe_op_biofill",
+      "drivers"
+    ]
+  },
+  {
+    "id": "9206",
+    "title": "Negative internal write-intent bitmap offset with metadata 1.0 REDUX in raid 6: kernel refuses to start the array",
+    "path": "drivers/md/bitmap.c",
+    "subsystem": "md",
+    "patch_subsystem": null,
+    "methods": [
+      "write_sb_page"
+    ],
+    "keywords": [
+      "prev",
+      "long",
+      "page",
+      "bitmap",
+      "drivers",
+      "page_size",
+      "index"
+    ]
+  },
+  {
+    "id": "9133",
+    "title": "aacraid driver fails with Dell PowerEdge Expandable RAID Controller 3/Di",
+    "path": "drivers/scsi/aacraid/aachba.c",
+    "subsystem": "scsi",
+    "patch_subsystem": null,
+    "methods": [
+      "aac_get_adapter_info"
+    ],
+    "keywords": [
+      "adapter_info",
+      "xffffffffull",
+      "dma_addr_t",
+      "page_shift",
+      "aac_scsi_32_64",
+      "cardtype",
+      "failed",
+      "num_physpages",
+      "aac_scsi_32",
+      "sizeof",
+      "aac_get_driver_ident",
+      "drivers",
+      "scsi_cmnd",
+      "aachba",
+      "aacraid",
+      "quirks",
+      "aac_quirk_31bit",
+      "scsi",
+      "aac_opt_sgmap_host64",
+      "options"
+    ]
+  },
+  {
+    "id": "8995",
+    "title": "/proc/acpi/alarm worked; update to 2.6.22.2 and /sys/class/rtc/rtc0/wakealarm don't",
+    "path": "kernel/power/disk.c",
+    "subsystem": "kernel",
+    "patch_subsystem": null,
+    "methods": [
+      "hibernation_platform_enter"
+    ],
+    "keywords": [
+      "disk",
+      "error",
+      "linux",
+      "orig",
+      "ehci",
+      "make",
+      "here",
+      "some",
+      "boxes",
+      "called",
+      "fixme",
+      "pmsg_suspend",
+      "kernel",
+      "goto",
+      "into",
+      "reboot",
+      "case",
+      "state",
+      "device_shutdown",
+      "sleep"
+    ]
+  },
+  {
+    "id": "8848",
+    "title": "(pata HPT370) UDMA100 mode isn't available since LibATA has been incorporated to the kernel",
+    "path": "drivers/ata/pata_hpt37x.c",
+    "subsystem": "ata",
+    "patch_subsystem": null,
+    "methods": [
+      "hpt370a_filter",
+      "hpt374_pre_reset",
+      " hpt37x_init_one",
+      "info_hpt370_33"
+    ],
+    "keywords": [
+      "enable",
+      "ata_dev_ata",
+      "addition",
+      "linux",
+      "pci_write_config_word",
+      "according",
+      "mcr6",
+      "chip_table",
+      "pdev_0",
+      "pata_hpt37x",
+      "port_no",
+      "x8000",
+      "pci_dev_put",
+      "input",
+      "ata_udma5",
+      "pci_get_slot",
+      "must",
+      "vanilla",
+      "pdev",
+      "iobase"
+    ]
+  },
+  {
+    "id": "8838",
+    "title": "Random data in files created on NFS (over OCFS2 over DRBD)",
+    "path": "fs/ocfs2/file.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "*ocfs2_get_write_source"
+    ],
+    "keywords": [
+      "char",
+      "b_src_buf",
+      "ocfs2",
+      "page_cache_mask",
+      "file",
+      "long"
+    ]
+  },
+  {
+    "id": "8721",
+    "title": "trace dump: \"kobject_add failed for audio with -EEXIST, ...\"",
+    "path": "sound/sound_core.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "sound_insert_unit"
+    ],
+    "keywords": [
+      "sprintf",
+      "orig",
+      "sound_core",
+      "sound_step",
+      "sound",
+      "name"
+    ]
+  },
+  {
+    "id": "8709",
+    "title": "regression: EmbeddedControl AE_TIME errors, /proc/acpi/battery/* not present",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "ec_install_handlers",
+      "acpi_ec_stop"
+    ],
+    "keywords": [
+      "ec_install_handlers",
+      "acpi_remove_gpe_handler",
+      "acpi_install_gpe_handler",
+      "acpi_ec_start",
+      "acpi_install_address_space_handler",
+      "acpi",
+      "kern_debug",
+      "start",
+      "called",
+      "failed",
+      "acpi_ec_stop",
+      "status",
+      "drivers",
+      "acpi_failure",
+      "prefix",
+      "printk"
+    ]
+  },
+  {
+    "id": "8671",
+    "title": "CPU frequency always on highest frequency after wakeup from suspend to disk",
+    "path": "drivers/cpufreq/cpufreq.c",
+    "subsystem": "cpufreq",
+    "patch_subsystem": null,
+    "methods": [
+      "cpufreq_add_dev",
+      "__cpufreq_remove_dev"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "config_hotplug_cpu",
+      "endif",
+      "restoring",
+      "governor",
+      "keeps",
+      "removed",
+      "nr_cpus",
+      "name",
+      "dprintk",
+      "policy",
+      "user_policy",
+      "drivers",
+      "data",
+      "track",
+      "cpufreq_governor",
+      "cpufreq_cpu_governor",
+      "cpufreq",
+      "previously"
+    ]
+  },
+  {
+    "id": "8667",
+    "title": "sky2 crash when return from resume to ram",
+    "path": "drivers/net/sky2.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "sky2_up"
+    ],
+    "keywords": [
+      "tx_init",
+      "opcode",
+      "tx_last_mss",
+      "tx_cons",
+      "hw_owner",
+      "sky2_port",
+      "tx_tcpsum",
+      "tx_addr64",
+      "tx_prod",
+      "addr",
+      "sky2_tx_le",
+      "drivers",
+      "get_tx_le",
+      "sky2",
+      "op_addr64"
+    ]
+  },
+  {
+    "id": "8569",
+    "title": "no touchpad since kernel 2.6.18",
+    "path": "drivers/input/serio/i8042-x86ia64io.h",
+    "subsystem": "input",
+    "patch_subsystem": null,
+    "methods": [
+      "i8042_dmi_noloop_table"
+    ],
+    "keywords": [
+      "matches",
+      "ident",
+      "ev4873",
+      "linux",
+      "properly",
+      "does",
+      "orig",
+      "input",
+      "x86ia64io",
+      "dmi_match",
+      "dmi_product_name",
+      "loop",
+      "dmi_product_version",
+      "i8042",
+      "serio",
+      "drivers",
+      "work",
+      "dmi_sys_vendor"
+    ]
+  },
+  {
+    "id": "8559",
+    "title": "no smartbattery status on Laptop",
+    "path": "drivers/acpi/sbs.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_sbsm_get_info",
+      "acpi_sbs_add",
+      "acpi_sbs",
+      "acpi_sbs_driver"
+    ],
+    "keywords": [
+      "acpi_ec_smbus",
+      "handle",
+      "acpi_handle",
+      "smbus",
+      "acpi_exception",
+      "acpi_evaluate_integer",
+      "acpi_sbsm_get_info",
+      "acpi_sbs_hid",
+      "failed",
+      "acpi0001",
+      "goto",
+      "acpi0005",
+      "result",
+      "null",
+      "sbs_obj",
+      "base",
+      "ae_info",
+      "parent",
+      "status",
+      "long"
+    ]
+  },
+  {
+    "id": "8535",
+    "title": "USB input death then system freeze",
+    "path": "drivers/usb/host/ehci-sched.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "qh_reactivate_split_intr_qhs"
+    ],
+    "keywords": [
+      "nvidia",
+      "linux",
+      "back",
+      "orig",
+      "token",
+      "ehci",
+      "inline",
+      "current_qtd",
+      "reactivate",
+      "cpu_to_le32",
+      "when",
+      "overlay",
+      "list_head",
+      "hw_current",
+      "ehci_qh",
+      "list_for_each_safe",
+      "host",
+      "null",
+      "hw_token",
+      "list_entry"
+    ]
+  },
+  {
+    "id": "8450",
+    "title": "ip6sic causes bug during interrupt handling",
+    "path": "include/net/ip6_fib.h",
+    "subsystem": "include",
+    "patch_subsystem": null,
+    "methods": [
+      "*ip6_dst_idev"
+    ],
+    "keywords": [
+      "ip6_fib",
+      "linux",
+      "orig",
+      "null"
+    ]
+  },
+  {
+    "id": "8381",
+    "title": "(net forcedeth) doesn't wol on suspend",
+    "path": "drivers/net/forcedeth.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "nv_suspend",
+      "fe_priv"
+    ],
+    "keywords": [
+      "get_hwbase",
+      "forcedeth",
+      "nvregphyinterface",
+      "phy_init",
+      "out_disable",
+      "dev_err",
+      "iomem",
+      "pci_disable_device",
+      "txreg",
+      "orig_mac",
+      "netif_device_detach",
+      "save",
+      "readl",
+      "pci_set_power_state",
+      "down",
+      "pdev",
+      "saved",
+      "failed",
+      "adapter",
+      "goto"
+    ]
+  },
+  {
+    "id": "8374",
+    "title": "ACPI: Unable to turn cooling device [c146aec8] 'on'",
+    "path": "drivers/acpi/thermal.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_thermal_active",
+      "acpi_thermal_trip_seq_show"
+    ],
+    "keywords": [
+      "linux",
+      "orig",
+      "acpi_bus_get_device",
+      "thermal",
+      "cooling",
+      "unable",
+      "passive",
+      "handles",
+      "result",
+      "seq_printf",
+      "devices",
+      "turn",
+      "acpi_device",
+      "drivers",
+      "device",
+      "trips",
+      "acpi_device_bid",
+      "acpi",
+      "count",
+      "active"
+    ]
+  },
+  {
+    "id": "8269",
+    "title": "pnp: Failed to activate device 00:0a - Samsung P35 XVM 1600 III",
+    "path": "drivers/pnp/pnpacpi/core.c",
+    "subsystem": "pnp",
+    "patch_subsystem": null,
+    "methods": [
+      "pnpacpi_add_device"
+    ],
+    "keywords": [
+      "linux",
+      "pnp_configurable",
+      "orig",
+      "flags",
+      "capabilities",
+      "drivers",
+      "pnpacpi",
+      "device",
+      "dynamic_status",
+      "core"
+    ]
+  },
+  {
+    "id": "8262",
+    "title": "PCMCIA: socket *** DANGER *** unable to remove socket power",
+    "path": "drivers/pcmcia/cs.c",
+    "subsystem": "pcmcia",
+    "patch_subsystem": null,
+    "methods": [
+      "socket_shutdown"
+    ],
+    "keywords": [
+      "socket_present",
+      "int_module_parm",
+      "shutdown_delay",
+      "socket",
+      "pcmcia",
+      "down",
+      "give",
+      "state",
+      "socket_inuse",
+      "msleep",
+      "centiseconds",
+      "time",
+      "power",
+      "drivers",
+      "some"
+    ]
+  },
+  {
+    "id": "8110",
+    "title": "insanely high temperature on bootup (e.g. 3517 C) - HP/Compaq nx8220, nc6000, nc8000 - 2.6.19 regression",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ec_check_status",
+      "acpi_ec_transaction_unlocked",
+      "acpi_ec_transaction",
+      "ec_transaction",
+      "acpi_ec_gpe_handler",
+      "acpi_ec_add",
+      "acpi_fake_ecdt_callback",
+      "acpi_ec_get_real_ecdt",
+      "acpi_ec_set_intr_mode",
+      "acpi_ec"
+    ],
+    "keywords": [
+      "interrupt",
+      "wdata_len",
+      "inline",
+      "enum",
+      "event_count",
+      "atomic_inc",
+      "atomic_read",
+      "wdata",
+      "event",
+      "mode",
+      "ec_ecdt",
+      "acpi_ec_event_ibf_0",
+      "intr",
+      "polling",
+      "result",
+      "old_count",
+      "rdata",
+      "acpi_ec",
+      "kern_notice",
+      "status"
+    ]
+  },
+  {
+    "id": "7950",
+    "title": "Network traffic stops inexplicably when running at gigabit speed.",
+    "path": "drivers/net/forcedeth.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "phy_reset"
+    ],
+    "keywords": [
+      "desc_ver_2",
+      "orig",
+      "desc_ver_1",
+      "desc_ver",
+      "forcedeth",
+      "retcode",
+      "nv_alloc_rx_optimized",
+      "drivers",
+      "nv_alloc_rx"
+    ]
+  },
+  {
+    "id": "7942",
+    "title": "ohci1394 module broken and cannot be removed",
+    "path": "drivers/ieee1394/nodemgr.c",
+    "subsystem": "ieee1394",
+    "patch_subsystem": null,
+    "methods": [
+      "init_ieee1394_nodemgr",
+      "cleanup_ieee1394_nodemgr",
+      "nodemgr_dev_template_host"
+    ],
+    "keywords": [
+      "error",
+      "linux",
+      "orig",
+      "nodemgr_dev_template_host",
+      "class_unregister",
+      "show",
+      "fail_ml",
+      "goto",
+      "nodemgr",
+      "nodemgr_ud_class",
+      "fail_ud",
+      "drivers",
+      "ieee1394",
+      "driver_unregister",
+      "nodemgr_ne_class",
+      "nodemgr_mid_layer_driver",
+      "driver",
+      "fail_ne",
+      "disable_nodmgr"
+    ]
+  },
+  {
+    "id": "7838",
+    "title": "Missing important feature: libata bus shutdown and device shutdown",
+    "path": "drivers/scsi/sd.c",
+    "subsystem": "scsi",
+    "patch_subsystem": null,
+    "methods": [
+      "sd_probe",
+      "sd_shutdown",
+      "scsi_disk",
+      "sd_disk_attrs"
+    ],
+    "keywords": [
+      "disk",
+      "enable",
+      "driver_byte",
+      "dma_none",
+      "start",
+      "cdev",
+      "disable",
+      "sdkp",
+      "stopping",
+      "sd_max_retries",
+      "eacces",
+      "scsi_print_sense_hdr",
+      "snprintf",
+      "scsi_device",
+      "start_valid",
+      "cap_sys_admin",
+      "scsi_execute_req",
+      "capable",
+      "failed",
+      "sd_timeout"
+    ]
+  },
+  {
+    "id": "7800",
+    "title": "Unable to read DVDs on external IEEE1394 DVD-RW",
+    "path": "drivers/ieee1394/sbp2.c",
+    "subsystem": "ieee1394",
+    "patch_subsystem": null,
+    "methods": [
+      "sbp2scsi_slave_configure"
+    ],
+    "keywords": [
+      "drivers",
+      "sbp2",
+      "linux",
+      "sdev",
+      "orig",
+      "type",
+      "use_10_for_ms",
+      "type_rom",
+      "ieee1394"
+    ]
+  },
+  {
+    "id": "7657",
+    "title": "BUG: NULL pointer dereference in ieee80211softmac_get_network_by_bssid_locked",
+    "path": "net/ieee80211/softmac/ieee80211softmac_assoc.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "ieee80211softmac_assoc_notify_scan",
+      "ieee80211softmac_assoc_notify_auth"
+    ],
+    "keywords": [
+      "softmac",
+      "ieee80211softmac_assoc",
+      "ieee80211",
+      "associnfo",
+      "work",
+      "ieee80211softmac_assoc_work"
+    ]
+  },
+  {
+    "id": "7601",
+    "title": "irq 18: nobody cared - Intel STL2 SCI INT_SRC_OVR",
+    "path": "arch/i386/kernel/acpi/boot.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_sci_ioapic_setup",
+      "acpi_parse_int_src_ovr",
+      "acpi_parse_madt_ioapic_entries"
+    ],
+    "keywords": [
+      "global_irq",
+      "acpi_sci_override_gsi",
+      "polarity",
+      "i386",
+      "acpi_sci_ioapic_setup",
+      "acpi",
+      "mp_override_legacy_irq",
+      "intsrc",
+      "acpi_fadt",
+      "sci_int",
+      "arch",
+      "boot",
+      "trigger",
+      "kernel",
+      "bus_irq"
+    ]
+  },
+  {
+    "id": "7527",
+    "title": "isicom segmentation fault",
+    "path": "drivers/char/isicom.c",
+    "subsystem": "char",
+    "patch_subsystem": null,
+    "methods": [
+      "isicom_close"
+    ],
+    "keywords": [
+      "card",
+      "char",
+      "isicom",
+      "isi_board",
+      "port",
+      "drivers"
+    ]
+  },
+  {
+    "id": "7517",
+    "title": "r8169: Packet corruption on receive for 8111B chip",
+    "path": "drivers/net/r8169.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rtl8169_hw_start"
+    ],
+    "keywords": [
+      "rtl_giga_mac_ver_04",
+      "mmio_addr",
+      "cmdrxenb",
+      "rtl8169_rx_config",
+      "rtl_giga_mac_ver_02",
+      "cp_cmd",
+      "rtl_giga_mac_ver_03",
+      "rtl_w8",
+      "rxconfigmask",
+      "iomem",
+      "register",
+      "chipcmd",
+      "ioaddr",
+      "rxconfig",
+      "cmdtxenb",
+      "txdmashift",
+      "rtl_w32",
+      "pdev",
+      "rtl_r16",
+      "config"
+    ]
+  },
+  {
+    "id": "7487",
+    "title": "(net sundance) driver fails to recognize carrier status",
+    "path": "drivers/net/sundance.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "netdev_error"
+    ],
+    "keywords": [
+      "phy_id",
+      "mdio_wait_link",
+      "advertise_10half",
+      "mii_bmsr",
+      "netdev_private",
+      "advertise_100full",
+      "macctrl0",
+      "x0200",
+      "iowrite16",
+      "ioread16",
+      "ioaddr",
+      "mii_if",
+      "mdio_read",
+      "netif_carrier_on",
+      "sundance",
+      "down",
+      "wait",
+      "kern_info",
+      "speed",
+      "dmbps"
+    ]
+  },
+  {
+    "id": "7462",
+    "title": "hda_intel: insufficient memory for buffer",
+    "path": "sound/pci/hda/hda_intel.c",
+    "subsystem": "sound",
+    "patch_subsystem": null,
+    "methods": [
+      "create_codec_pcm"
+    ],
+    "keywords": [
+      "hda_intel",
+      "sound",
+      "orig"
+    ]
+  },
+  {
+    "id": "7385",
+    "title": "nfs4 broken in vanilla-sources 2.6.19",
+    "path": "fs/nfs/super.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "nfs4_get_sb"
+    ],
+    "keywords": [
+      "super",
+      "nfs_port",
+      "addr",
+      "sin_port",
+      "htons"
+    ]
+  },
+  {
+    "id": "7306",
+    "title": "Yenta-socket causes oops on insertion of any PCMCIA card",
+    "path": "arch/powerpc/kernel/pci-common.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "pci_process_bridge_OF_ranges"
+    ],
+    "keywords": [
+      "list",
+      "memno",
+      "linux",
+      "orig",
+      "last",
+      "isa_hole",
+      "arch",
+      "removing",
+      "hole",
+      "memmove",
+      "matching",
+      "flags",
+      "then",
+      "kern_info",
+      "mem_resources",
+      "kernel",
+      "work",
+      "need",
+      "resource",
+      "common"
+    ]
+  },
+  {
+    "id": "7303",
+    "title": "Dock driver: Scheduling while atomic BUG during docking.",
+    "path": "drivers/acpi/dock.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "dock_add_hotplug_device",
+      "dock_del_hotplug_device",
+      "hotplug_dock_devices",
+      "dock_add",
+      "dock_station"
+    ],
+    "keywords": [
+      "spin_lock",
+      "orig",
+      "mutex",
+      "mutex_unlock",
+      "mutex_lock",
+      "spin_lock_init",
+      "acpi",
+      "mutex_init",
+      "dock",
+      "spinlock_t",
+      "hp_lock",
+      "drivers",
+      "dock_station",
+      "spin_unlock"
+    ]
+  },
+  {
+    "id": "7234",
+    "title": "bttv initialisation hang, may be i2c locking deadlock",
+    "path": "drivers/i2c/i2c-core.c",
+    "subsystem": "i2c",
+    "patch_subsystem": null,
+    "methods": [
+      "i2c_attach_client"
+    ],
+    "keywords": [
+      "client_register",
+      "clist_lock",
+      "linux",
+      "out_unlock",
+      "orig",
+      "client",
+      "mutex_unlock",
+      "addr",
+      "failed",
+      "adapter",
+      "drivers",
+      "goto",
+      "core",
+      "dev_dbg",
+      "name"
+    ]
+  },
+  {
+    "id": "7206",
+    "title": "acpi not recognize residual charge on packard bell easynote S5011",
+    "path": "drivers/acpi/battery.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_battery_read_info",
+      "acpi_battery_read_state",
+      "acpi_battery_read_alarm",
+      "acpi_battery_write_alarm"
+    ],
+    "keywords": [
+      "linux",
+      "flags",
+      "battery",
+      "acpi",
+      "acpi_battery_check",
+      "acpi_battery_check_present",
+      "acpi_battery",
+      "drivers",
+      "present"
+    ]
+  },
+  {
+    "id": "7201",
+    "title": "Connecting Nokia E70 via USB - unregistering non-registered device?",
+    "path": "drivers/usb/net/rndis_host.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "rndis_bind"
+    ],
+    "keywords": [
+      "intf",
+      "linux",
+      "fail_and_release",
+      "orig",
+      "retval",
+      "driver_of",
+      "usb_driver_release_interface",
+      "done",
+      "info",
+      "cdc_state",
+      "goto",
+      "kfree",
+      "null",
+      "fail",
+      "rndis_host",
+      "drivers",
+      "data",
+      "usb_set_intfdata"
+    ]
+  },
+  {
+    "id": "7200",
+    "title": "battery not detected on laptop - nec versa p550",
+    "path": "drivers/acpi/battery.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_battery_read_info",
+      "acpi_battery_read_state",
+      "acpi_battery_read_alarm",
+      "acpi_battery_write_alarm"
+    ],
+    "keywords": [
+      "linux",
+      "flags",
+      "battery",
+      "acpi",
+      "acpi_battery_check",
+      "acpi_battery_check_present",
+      "acpi_battery",
+      "drivers",
+      "present"
+    ]
+  },
+  {
+    "id": "7180",
+    "title": "aic94xx driver locks up on IBM x366 with Calgary IOMMU enabled",
+    "path": "arch/x86_64/kernel/pci-calgary.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "calgary_enable_translation"
+    ],
+    "keywords": [
+      "x000000e000000000",
+      "config_register",
+      "val64",
+      "busnum",
+      "target",
+      "arch",
+      "bbar",
+      "xffffff0fffffffff",
+      "be64_to_cpu",
+      "sets",
+      "iomem",
+      "writeq",
+      "x1110",
+      "x86_64",
+      "calgary_reg",
+      "init",
+      "kernel",
+      "flush",
+      "which",
+      "calgary_disable_sc_timeout"
+    ]
+  },
+  {
+    "id": "7153",
+    "title": "oops on ipmi_msghandler removal for non ipmi systems",
+    "path": "drivers/char/ipmi/ipmi_si_intf.c",
+    "subsystem": "char",
+    "patch_subsystem": null,
+    "methods": [
+      "init_ipmi_si"
+    ],
+    "keywords": [
+      "char",
+      "linux",
+      "orig",
+      "ipmi_si_intf",
+      "ipmi_driver",
+      "drivers",
+      "ipmi",
+      "driver_unregister"
+    ]
+  },
+  {
+    "id": "7062",
+    "title": "nanosleep blocks indefinitely when CONFIG_HPET_TIMER is enabled",
+    "path": "arch/i386/kernel/hpet.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "init_hpet_clocksource"
+    ],
+    "keywords": [
+      "hpet",
+      "hpet_address",
+      "i386",
+      "is_hpet_enabled",
+      "arch",
+      "kernel"
+    ]
+  },
+  {
+    "id": "6965",
+    "title": "Kernel doesn't re-sync usb-raid1 after running mdadm --add",
+    "path": "drivers/md/md.c",
+    "subsystem": "md",
+    "patch_subsystem": null,
+    "methods": [
+      "md_update_sb"
+    ],
+    "keywords": [
+      "back",
+      "mddev",
+      "resync",
+      "sb_dirty",
+      "dangerous",
+      "pointless",
+      "spare",
+      "without",
+      "event_count",
+      "skip",
+      "might",
+      "then",
+      "because",
+      "recovery",
+      "removed",
+      "array",
+      "soon",
+      "more",
+      "both",
+      "happen"
+    ]
+  },
+  {
+    "id": "6921",
+    "title": "cpqarray fails to detect array when built as a module",
+    "path": "drivers/block/cpqarray.c",
+    "subsystem": "block",
+    "patch_subsystem": null,
+    "methods": [
+      "pollcomplete"
+    ],
+    "keywords": [
+      "drivers",
+      "cpqarray",
+      "block"
+    ]
+  },
+  {
+    "id": "6706",
+    "title": "modprobe -r ohci1394 hangs or panics",
+    "path": "drivers/ieee1394/nodemgr.c",
+    "subsystem": "ieee1394",
+    "patch_subsystem": null,
+    "methods": [
+      "nodemgr_bus_match",
+      "init_ieee1394_nodemgr",
+      "nodemgr_dev_template_host"
+    ],
+    "keywords": [
+      "error",
+      "prevents",
+      "linux",
+      "deadlock",
+      "orig",
+      "only",
+      "type",
+      "hpsb_protocol_driver",
+      "ieee1394_bus_type",
+      "dummy",
+      "match",
+      "level",
+      "scans",
+      "scanned",
+      "driver_register",
+      "device_driver",
+      "this_module",
+      "removed",
+      "owner",
+      "while"
+    ]
+  },
+  {
+    "id": "6455",
+    "title": "battery and AC status stops updating - HP Compaq nx6125",
+    "path": "drivers/acpi/ec.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ec_intr_wait",
+      "acpi_ec_gpe_intr_handler"
+    ],
+    "keywords": [
+      "expect_event",
+      "acpi_ec_flag_ibf",
+      "wake_up",
+      "linux",
+      "event",
+      "acpi",
+      "acpi_ec_read_status",
+      "wait",
+      "break",
+      "drivers",
+      "intr",
+      "acpi_interrupt_handled"
+    ]
+  },
+  {
+    "id": "6200",
+    "title": "Linux 2.4.32 keeps hanging",
+    "path": "fs/nfs/inode.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "__nfs_revalidate_inode"
+    ],
+    "keywords": [
+      "linux",
+      "i_sb",
+      "orig",
+      "inode",
+      "s_root",
+      "d_inode",
+      "status",
+      "remove_inode_hash",
+      "estale"
+    ]
+  },
+  {
+    "id": "5992",
+    "title": "r8169 driver - no network connection, hang at shutdown",
+    "path": "drivers/net/r8169.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "rtl8169_get_mac_version",
+      "rtl8169_hw_phy_config",
+      "rtl8169_phy_timer",
+      "rtl8169_delete_timer",
+      "rtl8169_request_timer",
+      "rtl8169_init_one",
+      "rtl8169_init_phy",
+      "rtl8169_set_rx_tx_config_registers",
+      "rtl8169_hw_start",
+      "rtl8169_rx_interrupt",
+      "rtl_chip_info",
+      "mac_version",
+      "RTL8169_registers",
+      "RTL8169_register_content"
+    ],
+    "keywords": [
+      "rtl8169",
+      "eaddrnotavail",
+      "pci_clock_66mhz",
+      "cur_rx",
+      "false",
+      "ioaddr",
+      "cfg9346_lock",
+      "rtl_giga_mac_ver_00",
+      "x00ffffff",
+      "x98000000",
+      "rtl8169sb",
+      "x04000000",
+      "around",
+      "config2",
+      "addr_len",
+      "cfg9346_unlock",
+      "true",
+      "drivers",
+      "array_size",
+      "clk66"
+    ]
+  },
+  {
+    "id": "5553",
+    "title": "speedstep-smi fails to load if CONFIG_CPU_FREQ_DEBUG is not set",
+    "path": "arch/i386/kernel/cpu/cpufreq/speedstep-smi.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "void speedstep_set_state",
+      "SMI_TRIES"
+    ],
+    "keywords": [
+      "orig",
+      "i386",
+      "arch",
+      "shall",
+      "retry",
+      "frequency",
+      "sonnenschein",
+      "waiting",
+      "because",
+      "speedstep",
+      "failed",
+      "previous",
+      "kernel",
+      "while",
+      "result",
+      "easily",
+      "after",
+      "dprintk",
+      "fail",
+      "state"
+    ]
+  },
+  {
+    "id": "5475",
+    "title": "USB mouse freezes in X",
+    "path": "drivers/usb/input/hid-core.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "hid_irq_in"
+    ],
+    "keywords": [
+      "error",
+      "timeout",
+      "input",
+      "urbs",
+      "before",
+      "unplug",
+      "eilseq",
+      "case",
+      "uhci",
+      "failed",
+      "drivers",
+      "core"
+    ]
+  },
+  {
+    "id": "5366",
+    "title": "synchronize_tsc_bp can zero the TSC during a lost ticks measurement",
+    "path": "arch/i386/kernel/timers/timer_tsc.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "mark_offset_tsc_hpet",
+      "mark_offset_tsc"
+    ],
+    "keywords": [
+      "i386",
+      "arch",
+      "init",
+      "timers",
+      "hpet_last",
+      "kernel",
+      "before",
+      "avoid",
+      "late_initcall",
+      "detect_lost_ticks",
+      "compensating",
+      "synched",
+      "unlikely",
+      "start_lost_tick_compensation",
+      "ticks",
+      "offset",
+      "timer_tsc",
+      "hpet_tick",
+      "tscs",
+      "lost"
+    ]
+  },
+  {
+    "id": "5151",
+    "title": "Driver Mouse - Toshiba touchpad after kernel 2.6.11",
+    "path": "drivers/input/mouse/alps.c",
+    "subsystem": "input",
+    "patch_subsystem": null,
+    "methods": [
+      "alps_process_packet"
+    ],
+    "keywords": [
+      "alps_wheel",
+      "linux",
+      "orig",
+      "input",
+      "priv",
+      "flags",
+      "packet",
+      "alps",
+      "drivers",
+      "mouse"
+    ]
+  },
+  {
+    "id": "5105",
+    "title": "lost ticks - hang check - after loading the CPU",
+    "path": "arch/x86_64/kernel/time.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "unsynchronized_tsc"
+    ],
+    "keywords": [
+      "should",
+      "socket",
+      "synchronized",
+      "num_online_cpus",
+      "single",
+      "cpus_weight",
+      "arch",
+      "time",
+      "x86_64",
+      "cpu_core_map",
+      "kernel"
+    ]
+  },
+  {
+    "id": "5093",
+    "title": "atmel_cs needs to keep firmware",
+    "path": "drivers/net/wireless/atmel.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "reset_atmel_card"
+    ],
+    "keywords": [
+      "linux",
+      "wireless",
+      "start",
+      "firmware",
+      "cannot",
+      "success",
+      "kern_alert",
+      "failed",
+      "kmalloc",
+      "name",
+      "atmel",
+      "priv",
+      "memcpy",
+      "drivers",
+      "image",
+      "firmware_length",
+      "size",
+      "fw_entry",
+      "gfp_kernel",
+      "break"
+    ]
+  },
+  {
+    "id": "4781",
+    "title": "Conservative governor makes me lose my USB keyboard",
+    "path": "drivers/cpufreq/cpufreq_conservative.c",
+    "subsystem": "cpufreq",
+    "patch_subsystem": null,
+    "methods": [
+      "dbs_check_cpu"
+    ],
+    "keywords": [
+      "linux",
+      "cpufreq",
+      "cpufreq_conservative",
+      "orig",
+      "null",
+      "per_cpu",
+      "cpu_dbs_info",
+      "nr_cpus",
+      "init_flag",
+      "requested_freq",
+      "for_each_online_cpu",
+      "dbs_info",
+      "cur_policy",
+      "drivers"
+    ]
+  },
+  {
+    "id": "4625",
+    "title": "ub is much slower in writing than usb-storage",
+    "path": "drivers/block/ub.c",
+    "subsystem": "block",
+    "patch_subsystem": null,
+    "methods": [
+      "ub_diag_show",
+      "ub_bd_rq_fn",
+      "ub_bd_rq_fn_1",
+      "ub_cmd_build_block",
+      "ub_cmd_build_packet",
+      "ub_rw_cmd_done",
+      "ub_scsi_urb_compl",
+      "ub_state_sense",
+      "ub_submit_clear_stall",
+      "ub_sync_read_cap",
+      "ub_probe_lun",
+      "ub_scsi_cmd",
+      "struct ub_dev"
+    ],
+    "keywords": [
+      "ub_state_done",
+      "send_bulk_pipe",
+      "ub_cmdst_data",
+      "n_elem",
+      "bounce",
+      "endif",
+      "gendisk",
+      "ub_dev",
+      "work_done",
+      "error_count",
+      "allow",
+      "ub_max_req_sg",
+      "must",
+      "flags",
+      "storage",
+      "failed",
+      "ub_data_start",
+      "buffers",
+      "lock",
+      "usb_fill_bulk_urb"
+    ]
+  },
+  {
+    "id": "4380",
+    "title": "(net via_velocity) receiver hang after setting mtu >1500",
+    "path": "drivers/net/via-velocity.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "velocity_free_rd_ring"
+    ],
+    "keywords": []
+  },
+  {
+    "id": "4364",
+    "title": "S1 suspend/resume resets thermal limits -- TP 600X",
+    "path": "drivers/acpi/thermal.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_thermal_driver"
+    ],
+    "keywords": [
+      "acpi_thermal_resume",
+      "linux",
+      "orig",
+      "acpi_driver_data",
+      "einval",
+      "thermal",
+      "acpi_thermal",
+      "null",
+      "state",
+      "acpi_device",
+      "drivers",
+      "device",
+      "return_value",
+      "resume",
+      "acpi_thermal_check",
+      "ae_ok",
+      "acpi",
+      "acpi_function_trace"
+    ]
+  },
+  {
+    "id": "4359",
+    "title": "With HT off in bios, /proc/cpuinfo shows2 processors, each with 2 siblings",
+    "path": "arch/i386/kernel/smpboot.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "smp_boot_cpus"
+    ],
+    "keywords": [
+      "warning",
+      "kern_warning",
+      "linux",
+      "reporting",
+      "siblings",
+      "i386",
+      "bios",
+      "wrong",
+      "smpboot",
+      "smp_num_siblings",
+      "count",
+      "arch",
+      "resetting",
+      "sibling",
+      "kernel",
+      "printk"
+    ]
+  },
+  {
+    "id": "4351",
+    "title": "acpi_get_firmware_table return an invalid block of memory",
+    "path": "drivers/char/ipmi/ipmi_si_intf.c",
+    "subsystem": "char",
+    "patch_subsystem": null,
+    "methods": [
+      "try_init_acpi"
+    ],
+    "keywords": [
+      "char",
+      "enodev",
+      "ipmi_si_intf",
+      "addr",
+      "spmi",
+      "drivers",
+      "acpi_failure",
+      "ipmi",
+      "register_bit_width"
+    ]
+  },
+  {
+    "id": "4312",
+    "title": "tridentfb: flicker when disk I/O is happening",
+    "path": "drivers/video/tridentfb.c",
+    "subsystem": "video",
+    "patch_subsystem": null,
+    "methods": [
+      "tridentfb_set_par"
+    ],
+    "keywords": [
+      "beed7ce23e1c31df16f16ac54a0db3cd6de583fe",
+      "performance",
+      "uncommitted",
+      "video",
+      "tridentfb",
+      "mode",
+      "write3x4",
+      "drivers"
+    ]
+  },
+  {
+    "id": "4249",
+    "title": "KERNEL: assertion (!atomic_read(&sk->sk_rmem_alloc)) failed at net/netlink/af_netlink.c (122)",
+    "path": "net/netlink/af_netlink.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "netlink_dump"
+    ],
+    "keywords": [
+      "sock_put",
+      "edited",
+      "af_netlink",
+      "sock_hold",
+      "netlink"
+    ]
+  },
+  {
+    "id": "4219",
+    "title": "pcnet32 fiberoptic do not works on Allied Telesyn 2701FTX",
+    "path": "drivers/net/pcnet32.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "pcnet32_get_regs",
+      "pcnet32_get_regs_len",
+      "pcnet32_probe1",
+      "pcnet32_open",
+      "pcnet32_watchdog",
+      "pcnet32_private"
+    ],
+    "keywords": [
+      "pcnet32_port_mii",
+      "handle",
+      "orig",
+      "watchdog",
+      "curr_link",
+      "supporting",
+      "phycount",
+      "ioaddr",
+      "above",
+      "mii_if",
+      "skip",
+      "netif_carrier_ok",
+      "forced",
+      "flags",
+      "c972",
+      "just",
+      "ulong",
+      "lock",
+      "first_phy",
+      "duplex_full"
+    ]
+  },
+  {
+    "id": "3518",
+    "title": "disable event LID blocks SLPB and vice versa on wakeup from S3",
+    "path": "drivers/acpi/sleep/proc.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_system_write_wakeup_device"
+    ],
+    "keywords": [
+      "enable",
+      "orig",
+      "node",
+      "disable",
+      "bus_id",
+      "same",
+      "seperately",
+      "wakeup",
+      "list_for_each_safe",
+      "gpe_number",
+      "found_dev",
+      "wakeup_list",
+      "proc",
+      "enabled",
+      "null",
+      "gpe_device",
+      "state",
+      "acpi_wakeup_device_list",
+      "sleep",
+      "acpi_device"
+    ]
+  },
+  {
+    "id": "3108",
+    "title": "/proc/bus/usb/devices stall",
+    "path": "drivers/usb/core/devio.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "proc_control",
+      "proc_bulk",
+      "proc_resetep",
+      "proc_clearhalt",
+      "proc_getdriver",
+      "proc_connectinfo",
+      "proc_resetdevice",
+      "proc_setintf",
+      "proc_setconfig",
+      "proc_unlinkurb",
+      "proc_reapurbnonblock",
+      "proc_disconnectsignal",
+      "proc_claiminterface",
+      "proc_ioctl"
+    ],
+    "keywords": [
+      "dir_in",
+      "enomem",
+      "orig",
+      "usb_rcvctrlpipe",
+      "ioctl_code",
+      "init_completion",
+      "local_tree",
+      "usb_clear_halt",
+      "usb_sndctrlpipe",
+      "usb_unlink_urb",
+      "ctrl",
+      "ioc_read",
+      "brequesttype",
+      "actconfig",
+      "failed",
+      "usb_fill_bulk_urb",
+      "control",
+      "snoop",
+      "usb_alloc_urb",
+      "null"
+    ]
+  },
+  {
+    "id": "3024",
+    "title": "Tyan Thunder K7 hangs on shutdown / reboot",
+    "path": "drivers/acpi/hardware/hwsleep.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_enter_sleep_state_prep"
+    ],
+    "keywords": [
+      "hwsleep",
+      "acpi_mtx_do_not_lock",
+      "linux",
+      "return_acpi_status",
+      "acpifix",
+      "acpi",
+      "acpi_hw_clear_acpi_status",
+      "status",
+      "drivers",
+      "acpi_failure",
+      "hardware"
+    ]
+  },
+  {
+    "id": "2829",
+    "title": "posix_locks_deadlock() loops infinitely",
+    "path": "fs/locks.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "posix_locks_deadlock"
+    ],
+    "keywords": [
+      "guarantee",
+      "give",
+      "below",
+      "iterations",
+      "file",
+      "tasks",
+      "open",
+      "same",
+      "sharing",
+      "however",
+      "means",
+      "table",
+      "loop",
+      "max_deadlk_iterations",
+      "failure",
+      "hack",
+      "after",
+      "case",
+      "locks",
+      "assumption"
+    ]
+  },
+  {
+    "id": "2638",
+    "title": "kernel parameter acpi_os_name= does not work",
+    "path": "init/main.c",
+    "subsystem": "init",
+    "patch_subsystem": null,
+    "methods": [
+      "unknown_bootoption"
+    ],
+    "keywords": [
+      "whole",
+      "linux",
+      "term",
+      "orig",
+      "back",
+      "quotes",
+      "strlen",
+      "param",
+      "main",
+      "make",
+      "init",
+      "string",
+      "restore",
+      "change"
+    ]
+  },
+  {
+    "id": "2567",
+    "title": "wrong irq rouing on centrino laptop - PIC",
+    "path": "drivers/acpi/pci_link.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_pci_link_allocate"
+    ],
+    "keywords": [
+      "toshiba",
+      "linux",
+      "irq_allowed",
+      "current",
+      "possible_count",
+      "boot",
+      "assume",
+      "active",
+      "validate",
+      "systems",
+      "exists",
+      "pci_link",
+      "correct",
+      "required",
+      "support",
+      "enabled",
+      "note",
+      "aspmy",
+      "blindly",
+      "drivers"
+    ]
+  },
+  {
+    "id": "2443",
+    "title": "Frequent short \"pauses\" corresponding to multiple battery events",
+    "path": "drivers/acpi/events/evxfevnt.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_enable_gpe"
+    ],
+    "keywords": [
+      "enable",
+      "unlock_and_exit",
+      "gpe_event_info",
+      "linux",
+      "evxfevnt",
+      "clear",
+      "before",
+      "acpi",
+      "events",
+      "sure",
+      "patched",
+      "acpi_failure",
+      "status",
+      "drivers",
+      "acpi_hw_clear_gpe",
+      "goto"
+    ]
+  },
+  {
+    "id": "2423",
+    "title": "2.6.4-rc3 OOPSes on insertion/removal of bluetooth dongle",
+    "path": "drivers/usb/core/message.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "usb_set_configuration"
+    ],
+    "keywords": [
+      "intf",
+      "desc",
+      "interface",
+      "usb_interface",
+      "bus_id",
+      "altsetting",
+      "dev_err",
+      "edited",
+      "claim",
+      "probe",
+      "adding",
+      "registering",
+      "setup",
+      "core",
+      "audio",
+      "config",
+      "need",
+      "bnuminterfaces",
+      "device_initialize",
+      "class"
+    ]
+  },
+  {
+    "id": "2200",
+    "title": "uncorrectly enabling GPEs",
+    "path": "drivers/acpi/events/evgpeblk.c",
+    "subsystem": "acpi",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_ev_save_method_info",
+      "acpi_ev_gpe_initialize"
+    ],
+    "keywords": [
+      "find",
+      "acpi_handle",
+      "return_acpi_status",
+      "type",
+      "acpi_allocate_buffer",
+      "acpi_status",
+      "hahah",
+      "level",
+      "acpi_failure",
+      "pointer",
+      "skip",
+      "obj_handle",
+      "max_wakeup_gpes",
+      "acpi_type_device",
+      "acpi_root_object",
+      "acpi_db_info",
+      "evgpeblk",
+      "wakeup",
+      "acpi_uint32_max",
+      "buffer"
+    ]
+  },
+  {
+    "id": "1930",
+    "title": "2.6.1 fails to mount large iso9660 dvd discs with ATAPI drivers, succeeds with SCSI.",
+    "path": "drivers/ide/ide-cd.c",
+    "subsystem": "ide",
+    "patch_subsystem": null,
+    "methods": [
+      "cdrom_read_toc"
+    ],
+    "keywords": [
+      "second",
+      "stat",
+      "tocaddr_as_bcd",
+      "cdrom_config_flags",
+      "multisession",
+      "sense",
+      "format",
+      "char",
+      "minute",
+      "read",
+      "frame",
+      "be32_to_cpu",
+      "sizeof",
+      "information",
+      "drivers",
+      "drive",
+      "cdrom_read_tocentry",
+      "last_session_lba",
+      "ms_tmp",
+      "using"
+    ]
+  },
+  {
+    "id": "1865",
+    "title": "uhci-hcd or hid modules stops working blocking usb mouse and module unloading",
+    "path": "drivers/usb/host/uhci-hcd.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "uhci_urb_enqueue",
+      "uhci_urb_dequeue",
+      "uhci_finish_urb",
+      "uhci_irq"
+    ],
+    "keywords": [
+      "host",
+      "edited",
+      "giveback",
+      "dequeue",
+      "kern_debug",
+      "status",
+      "uhci",
+      "io_addr",
+      "queue",
+      "drivers",
+      "printk"
+    ]
+  },
+  {
+    "id": "1822",
+    "title": "usb-storage borks out with my camera",
+    "path": "drivers/usb/storage/transport.c",
+    "subsystem": "usb",
+    "patch_subsystem": null,
+    "methods": [
+      "usb_stor_CBI_transport"
+    ],
+    "keywords": [
+      "goodness",
+      "edited",
+      "storage",
+      "usb_stor_transport_good",
+      "usb_stor_transport_error",
+      "device",
+      "fake",
+      "drivers",
+      "transport",
+      "weirdo"
+    ]
+  },
+  {
+    "id": "1696",
+    "title": "Centrino's Speedstep is not detected correctly",
+    "path": "arch/i386/kernel/cpu/cpufreq/acpi.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "acpi_cpufreq_cpu_init"
+    ],
+    "keywords": [
+      "cpu_khz",
+      "linux",
+      "i386",
+      "initialization",
+      "current",
+      "search",
+      "arch",
+      "match",
+      "assume",
+      "closest",
+      "later",
+      "states",
+      "speed",
+      "acpi_cpufreq_guess_freq",
+      "kernel",
+      "freqn",
+      "argh",
+      "during",
+      "policy",
+      "state"
+    ]
+  },
+  {
+    "id": "1321",
+    "title": "[8139cp?] 2.6.0-test6 hangs while executing \"make menuconfig\" on a remote computer",
+    "path": "drivers/net/8139cp.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "cp_rx_poll",
+      "cp_interrupt"
+    ],
+    "keywords": [
+      "possible",
+      "unlikely",
+      "cpw16",
+      "close",
+      "dev_close",
+      "netif_rx_complete",
+      "intrmask",
+      "netif_running",
+      "race",
+      "drivers",
+      "local_irq_disable",
+      "local_irq_enable",
+      "goto"
+    ]
+  },
+  {
+    "id": "933",
+    "title": "FTP NAT doesn't work in 2.6.0-test1",
+    "path": "net/ipv4/netfilter/ip_nat_helper.c",
+    "subsystem": "net",
+    "patch_subsystem": null,
+    "methods": [
+      "ip_nat_mangle_tcp_packet"
+    ],
+    "keywords": [
+      "match_len",
+      "ip_nat_helper",
+      "netfilter",
+      "linux",
+      "orig",
+      "ipv4",
+      "rep_len"
+    ]
+  },
+  {
+    "id": "640",
+    "title": "2.5.68-mjb2 stops at activating swap",
+    "path": "arch/i386/mm/fault.c",
+    "subsystem": "arch",
+    "patch_subsystem": null,
+    "methods": [
+      "do_page_fault"
+    ],
+    "keywords": [
+      "shared",
+      "linux",
+      "orig",
+      "i386",
+      "processes",
+      "arch",
+      "since",
+      "endif",
+      "waste",
+      "area",
+      "ifndef",
+      "always",
+      "vmalloc",
+      "config_x86_pae",
+      "kernel",
+      "among",
+      "fault",
+      "pages",
+      "vmal_fault"
+    ]
+  },
+  {
+    "id": "583",
+    "title": "Enabling Coda with Devfs causes Kernel Panic",
+    "path": "fs/coda/psdev.c",
+    "subsystem": "fs",
+    "patch_subsystem": null,
+    "methods": [
+      "init_coda_psdev"
+    ],
+    "keywords": [
+      "linux",
+      "devfs_mk_dir",
+      "orig",
+      "null",
+      "coda",
+      "psdev"
+    ]
+  }
+]

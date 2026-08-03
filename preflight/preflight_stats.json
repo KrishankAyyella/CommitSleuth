@@ -1,0 +1,10 @@
+{
+  "n_bugs": 250,
+  "pct_multi_file": 0.0,
+  "pct_with_crash_signal": 22.0,
+  "crash_names_file_n": 18,
+  "crash_points_elsewhere_pct": 94.4,
+  "crash_func_n": 48,
+  "fixed_func_not_in_trace_pct": 66.7,
+  "component_token_in_fixpath_pct": 48.4
+}
