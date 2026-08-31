@@ -1,0 +1,144 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\subsection{Construct validity}
+
+Two of our four findings are replications. Sections~\ref{sec:leakage}
+and~\ref{sec:reachability} re-establish Kochhar et al.~\citep{kochhar2014} and
+Mills et al.~\citep{mills2018} in a new regime. We present them as such. Their
+value lies in the transfer to LLM agents not being obvious beforehand, and in
+the effect proving larger here than in the original setting.
+
+The underlying technique in \S\ref{sec:method} is likewise
+established~\citep{sisman2012, buglocator2012, ye2014, amalgam2014}. Our claims
+are the kernel application, the combination with agent output, the
+temporal-safety protocol, and the diagnosis that motivates them.
+
+Ground truth is the set of files touched by the fixing commit, which need not be
+the set of files containing the fault~\citep{kimlee2021}. This limitation applies
+to our evaluation exactly as it applies to the benchmark's own.
+
+The entry-point interpretation in \S\ref{sec:dissociation} is inferred from
+where an agent's \emph{final} selection falls in a lexical ranking, not from
+its intermediate tool calls or reasoning trace, which the released predictions
+do not include. The correlation between lexical reachability and success, and
+the dissociation between success and the agent's own text-similarity rank, are
+both directly measured; that agents use reachable text as a literal starting
+point for exploration is our best explanation for that pattern, not something
+we observe directly.
+
+\subsection{Internal validity}
+
+The detector's precision on the 38 flagged reports is 89.5\%, and its recall is
+unmeasured. As argued in \S\ref{sec:leakage}, missed leaks land in the clean
+group and shrink the measured gap, so recall errors bias the estimate downward
+and the reported figure is a lower bound.
+
+Accuracy declines across report eras, which might suggest contamination of model
+training data. We do not draw that conclusion. The \texttt{drivers/} share rises
+across the same eras (67.6\%, 70.9\%, 93.1\%) and the most recent bucket
+contains only 29 bugs. The confound runs against the trend rather than producing
+it, but a clean test requires bugs postdating the models' training cutoff, which
+this benchmark does not supply. We report the observation as suggestive only.
+
+\subsection{External validity}
+
+All results come from a single benchmark and a single codebase, and
+cross-project generalization is untested. This is the principal limitation of
+this work, and we did not attempt to soften it with a partial substitute: no
+second project is evaluated anywhere in this paper.
+
+\paragraph{Why no second benchmark is evaluated}
+The reason is specific rather than circumstantial, and it bears on how much
+weight the limitation should carry. The other kernel benchmarks in
+\S\ref{sec:related} measure a different task. kGym~\citep{kgym},
+RGym~\citep{rgym} and Live-kBench~\citep{livekbench} are keyed on a runnable
+reproducer and a crash log; AutoKFL~\citep{autokfl} reconstructs a Syzkaller
+reproducer per bug; KernelDiag~\citep{kerneldiag} scores KGYM crashes. In all
+of them the system's input is an execution artefact, not human-written report
+prose. Both of this paper's diagnoses are defined over report prose: whether
+the report names the faulty file, and how far the faulty file sits from the
+report in a text ranking. A stack trace names files and symbols by
+construction, so the first question is trivially answered ``almost always''
+there, and the second measures a property of the trace rather than of the
+report. Running those benchmarks would not replicate these findings; it would
+measure something else and invite a comparison the data does not support.
+
+To our knowledge LinuxFLBench is the only public benchmark for report-based
+kernel fault localization, which is why it is the only one used here. That is
+a statement about the state of the field, and it is itself a limitation of the
+field rather than of this study alone.
+
+\paragraph{What replication was possible, and what it showed}
+Within the benchmark, one axis does support replication. The 16 configurations
+differ in input condition, and one family receives a mailing-list summary and
+cause guesses in addition to the report. Section~\ref{sec:crossconfig} re-runs
+both diagnoses separately in each of the four families: the leakage gap holds
+in all four ($+49.6$ to $+58.0$, all intervals excluding zero) and the
+reachability gradient is monotonic in all four, including under the enriched
+input. Neither diagnosis is an artefact of how little the system was given.
+Separately, \S\ref{sec:transfer} re-tests the concentration limitation under a
+report-side taxonomy rather than the answer-derived path prefix, and the
+limitation survives that test as well.
+
+These checks address the objection that the findings depend on one input
+regime or one grouping choice. They do not address cross-project or
+cross-language generalization, which remains untested and which no
+within-benchmark analysis can establish.
+
+Two specific reasons exist to expect other projects to behave differently. The
+method depends on the kernel's commit-subject discipline
+(\S\ref{sec:ablations}), which is unusually strong; a project whose subjects are
+terse or uninformative would supply a much weaker prior. And the kernel's scale
+is what makes the diagnosis interesting in the first place --- at 55{,}054
+candidates the lexical signal is coarse enough for 80\% of files to tie, which is
+not true of a repository two orders of magnitude smaller.
+
+What we can report is the weaker, internal question: whether the result is an
+artefact of one region or era of the kernel. Section~\ref{sec:transfer} answers
+it partly in the affirmative and partly not. The gain survives removing any
+smaller subsystem, and the need for a tight document-frequency cap transfers
+across both subsystem and era partitions. But the gain is concentrated in
+\texttt{drivers/}, and on the 31 non-driver bugs it is not significant. A reader
+should treat the headline improvement as demonstrated for driver code and as
+open elsewhere, including elsewhere in the kernel.
+
+\subsection{Statistical validity}
+
+The evaluable population is 136 bugs, of which 117 are clean and 47 held out. We
+report confidence intervals throughout for this reason.
+
+Subgroup analyses are correspondingly weak. Per-subsystem improvements are
+$+10.5$ for \texttt{drivers}, $+8.3$ for \texttt{fs}, and $+16.7$ for
+\texttt{net}, while \texttt{arch} contains 7 bugs and shows $+0.0$; we do not
+interpret the last. The held-out hyperparameter result rests on 6 bugs helped
+and none harmed.
+
+The improvement on the strongest system is borderline, with an interval touching
+zero, and top-1 on that system is unchanged.
+
+\subsection{Two checks run in response to review}
+
+Two concerns raised during internal review are addressed directly rather than
+acknowledged only in principle. First, that the prior might work by ranking
+popular files rather than by matching report vocabulary: frequency-only and
+recency-only baselines, built with the identical temporal protocol, reach
+R@10 of 1.7\% and 0.0\% respectively against the prior's 38.5\%
+(\S\ref{sec:popularity}) --- popularity is not the mechanism. Second, that the
+cascade's reported top-10 gain might be an artefact of agents returning short
+candidate lists rather than of the prior adding useful candidates beyond a
+complete ranking: it is the former, exactly and by construction, and
+\S\ref{sec:cascade} now states this quantitatively rather than only
+qualitatively. A third baseline, churn (lines changed per file), was not
+computed; the corpus builder discards diff statistics by design, and a direct
+attempt to derive them via \texttt{git log --numstat} over the 1.46M-commit
+history did not complete in a feasible time in this environment. We report
+this as an open baseline, not a result.
+
+\subsection{Scope of the corpus}
+
+The prior uses commit subjects only. Diffs are unexploited, and admission rules
+for body text beyond the first-$N$-terms variant of \S\ref{sec:ablations} are
+untested. The ablation sweeps run at the original document-frequency cap, so
+their absolute values are not comparable to the tuned configuration used in
+\S\ref{sec:cascade}.

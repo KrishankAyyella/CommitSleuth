@@ -1,0 +1,28 @@
+\begin{abstract}
+Fault localization asks which file must change to fix a bug report. On the
+Linux kernel, roughly 55{,}000 candidate files, LLM agents that read and
+reason about source code are the strongest published approach. We ask what
+these agents use to find it, and supply a signal for when they cannot.
+
+Re-analysing 16 published configurations on LinuxFLBench (250 kernel bugs),
+measured accuracy is inflated: systems are correct 89.0\% of the time when the
+report names the faulty file, versus 35.1\% otherwise, a 53.9-point gap in all
+16 configurations. Accuracy on the rest tracks how easily the file is found by
+text matching alone (44.4\% down to 11.6\% across three bands), yet agents'
+own picks sit at median lexical rank 52--229: text similarity starts the
+search, not the choice.
+
+We build a signal independent of shared vocabulary between reports and file
+paths: a prior mined from 874{,}211 kernel commits, associating each file with
+the words developers use when changing it, scored using only commits
+preceding a bug's report. Appending its candidates below an agent's own
+ranking cannot reduce top-1 accuracy.
+
+Top-10 recall improves 10.3--15.4 points on three of four systems (intervals
+exclude zero); on the strongest system the gain is 2.6 points, not
+significant. Reciprocal rank fusion instead degrades the strongest system's
+top-1 accuracy, which is why we use a cascade. The method needs no GPU, API
+keys, kernel build, or crash reproducer, covering the full benchmark rather
+than only its executable subset. Code, labels, and a verification suite are
+released.
+\end{abstract}

@@ -1,0 +1,194 @@
+\section{RQ4: Does the Prior Recover the Failure Regime?}
+\label{sec:results}
+
+Section~\ref{sec:method} built a signal designed to help where text matching
+fails, and showed it retrieves in that regime. This section tests whether adding
+it to a published agent actually improves localization.
+
+\subsection{How the two signals are combined}
+\label{sec:cascade}
+
+\paragraph{Question}
+Does adding the historical prior to a published agent improve localization, and
+if so, at which ranks?
+
+\paragraph{A constraint the diagnosis imposes}
+Section~\ref{sec:dissociation} showed that agents do something the prior cannot
+imitate. Whatever an agent achieves by reading and reasoning about code, a term
+score over commit messages does not reproduce it.
+
+Any combination rule that lets the prior displace the agent's top choice
+therefore risks discarding the more capable signal. The combination must be
+designed so that this cannot happen.
+
+\paragraph{Setup}
+We preserve the agent's ranking exactly and append the prior's candidates below
+it. Top-1 accuracy cannot fall, because nothing above it changes; only recall at
+greater depths can move.
+
+\input{tables/tab_fusion}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_fusion.pdf}
+  \caption{Top-10 recall before and after cascade fusion. Whiskers give the
+  95\% bootstrap interval on the improvement; an asterisk marks
+  intervals excluding zero. The gain on the strongest system is borderline.}
+  \label{fig:fusion}
+\end{figure}
+
+\paragraph{Result}
+Three systems improve by 10.3 to 15.4 points of top-10 recall, with confidence
+intervals clear of zero (Table~\ref{tab:fusion}, Fig.~\ref{fig:fusion}).
+
+The fourth differs, and we state it plainly. On SWE-Agent+LinuxFL+, the
+strongest published system, the gain is 2.6 points and its interval touches
+zero. We do not call this significant. The most probable explanation is a
+ceiling effect: that system already reaches 70.9\% top-10, leaving less room for
+a coarse signal to contribute.
+
+Top-1 rises for two systems, from 25.6\% to 29.1\% and from 25.6\% to 28.2\%.
+This is not the prior outranking agent choices, which the construction forbids.
+It occurs because some agents return short or empty lists, so appended
+candidates fill positions that were previously empty.
+
+\paragraph{Takeaway}
+The prior helps where the diagnosis predicted it would. The one system it barely
+helps is the one with the least room to improve.
+
+\subsection{Why the combination rule matters}
+\label{sec:rrf}
+
+\paragraph{Question}
+Appending candidates below an existing ranking is not the conventional way to
+combine two rankings. Why not use the standard approach?
+
+\paragraph{Setup and result}
+The conventional choice is reciprocal rank fusion, which interleaves rankings by
+score. We tried it first.
+
+Equal-weight reciprocal rank fusion \emph{harmed} the strongest system, dropping
+top-1 from 39.3\% to 29.1\% with an interval of $[-18.8, -1.7]$, while top-10
+recall still rose.
+
+\paragraph{Interpretation and takeaway}
+The cause is not subtle. Equal weighting gives a signal that is right about 10\%
+of the time the same vote as one right 39\% of the time, trading precision for
+recall.
+
+The defect lies in the combination rule rather than in the prior, and the
+cascade eliminates the trade entirely. A reviewer asking why we did not use
+standard rank fusion now has a measured answer rather than an assurance.
+
+\subsection{What the signals achieve without any model}
+\label{sec:standalone}
+
+\paragraph{Question}
+How much of this benchmark's top-10 recall is obtainable with no language model
+at all?
+
+\paragraph{Result}
+Combining path-based retrieval, content-based retrieval, and the historical
+prior yields 18.8\% R@1 and 47.9\% R@10 on clean bugs, against 4.3\% and 17.9\%
+for path-based retrieval alone ($\Delta$R@1 $+11.1$, $\Delta$R@10 $+23.1$, both
+significant).
+
+\paragraph{Interpretation, stated carefully}
+On top-10 recall over the same clean bugs, this model-free retriever matches
+SWE-Agent (47.0\%) and exceeds Agentless (39.3\%) and AutoCodeRover (35.9\%). It
+remains well below LinuxFL+ (70.9\%) and below every agent at top-1.
+
+The point is not that agents are unnecessary. It is that much of what top-10
+recall measures on this benchmark is obtainable without a model, which is
+consistent with the code-blind result in \S\ref{sec:codeblind}.
+
+\paragraph{One qualification}
+This configuration's content-based component indexes the kernel tree at a commit
+later than most benchmark bugs, so file contents may already include the fixes.
+This affects the published BM25 baselines equally and follows from how the
+benchmark was constructed, but it means the content component is not temporally
+safe in the sense of \S\ref{sec:temporal}. The path-based and historical
+components are. No claim about the historical prior rests on this configuration;
+the prior is evaluated separately in \S\ref{sec:complementarity} and
+\S\ref{sec:cascade}.
+
+\subsection{Which design choices matter}
+\label{sec:ablations}
+
+\paragraph{Question}
+Which elements of the prior are doing the work?
+
+\input{tables/tab_ablation}
+
+\paragraph{Result and interpretation}
+Table~\ref{tab:ablation} varies one element at a time. Two results carry weight.
+
+IDF weighting is essential: removing it costs 6.9 points of top-10 recall. This
+confirms the method works by identifying terms specific to a file, not by
+counting how often words co-occur with it.
+
+History depth matters far less than expected. Using only the most recent year
+performs nearly as well as using all sixteen, at 29.1\% versus 27.4\%. The
+method therefore does not require a decades-old repository, which widens the
+range of projects where it could apply.
+
+\paragraph{A rejected hypothesis}
+We expected full commit messages to outperform subjects, since bodies contain
+more text. They do not. Admitting more body text makes results monotonically
+worse: 28.2\%, then 21.4\%, then 17.1\% top-10.
+
+The explanation lies in how kernel commits are written. Subjects are curated
+one-line summaries under an enforced convention, while bodies are explanatory
+prose that inflates document frequency and dilutes IDF. Applying the same tight
+cap to body text recovers the loss, at 35.0\%, showing the benefit belongs to
+the cap rather than to the extra words. We tested a first-$N$-terms admission
+rule; a rule admitting only rare body terms might behave differently, and we did
+not evaluate one.
+
+\paragraph{Scope}
+These sweeps run at the original 25\% cap rather than the tuned cap of
+\S\ref{sec:dfcap}, so their absolute values are not comparable to
+\S\ref{sec:cascade}. They compare variants against the baseline in the first
+row, and we do not claim the ordering would be unchanged at the tuned setting.
+
+\subsection{Why the gains appear in recall and not precision}
+\label{sec:coarse}
+
+\paragraph{Question}
+Every improvement reported above is in recall, and top-1 on the strongest system
+is unchanged. Why?
+
+\paragraph{Result and interpretation}
+The prior places the correct subsystem in its top~10 for 67.5\% of bugs, but the
+correct file for only 27.4\%: a gap of over 40 points. It is a coarse
+instrument. It identifies the region and leaves the choice within that region to
+whatever consumes its output.
+
+This explains the shape of every result in this section. Fusion improves recall
+without improving precision because the prior narrows the search rather than
+concluding it.
+
+\paragraph{Takeaway}
+The finding converges with \S\ref{sec:baserate}, where agent error was likewise
+concentrated in distinguishing files within a subsystem rather than in finding
+the subsystem. The two halves of the paper meet here: the prior supplies the
+capability agents already have, and not the one they lack. That is why the
+honest claim is recall, and why the method composes with agents rather than
+competing with them.
+
+\section{Artifacts and Reproducibility}
+\label{sec:artifacts}
+
+The artifact contains the 874k-commit corpus builder with its pinned SHA, the
+detector used in \S\ref{sec:leakage}, the 38 human-verified labels, the
+code-blind baseline of \S\ref{sec:codeblind}, an independent verification suite,
+and a single reproduction script. It requires no GPU, no API keys, no kernel
+builds, and no reproducers.
+
+Two properties are relevant to a reviewer. The verification suite is an
+independent re-implementation importing none of the analysis code; it reproduces
+the four published anchors and asserts 24 invariants, currently with zero
+failures and one recorded warning concerning the era confound discussed in
+\S\ref{sec:threats}. The reproduction script checks the candidate-set size
+before running and aborts on a mismatch, because a differently pinned kernel
+checkout would change every number without producing an error.

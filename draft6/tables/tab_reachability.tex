@@ -1,0 +1,18 @@
+\begin{table}[t]
+  \caption{Agent accuracy by the lexical rank of the true file, on the 117 clean
+  reports. Accuracy falls monotonically as the file becomes unreachable. Ranks
+  use the conservative tie convention defined in \S\ref{sec:reachability}:
+  files tied on score take the worst position in the tie group.}
+  \label{tab:reachability}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l r r r}
+    \toprule
+    Lexical rank & Bugs & Bugs (\%) & SWE-Agent R@1 (\%) \\
+    \midrule
+    Top 10       & 18 & 15.4 & 44.4 \\
+    11--1000     & 56 & 47.9 & 23.2 \\
+    Beyond 1000  & 43 & \textbf{36.8} & \textbf{11.6} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

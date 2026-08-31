@@ -1,0 +1,154 @@
+\section{RQ4: Does the Prior Recover the Failure Regime?}
+\label{sec:results}
+
+\subsection{Cascade fusion: adding a signal without risking the stronger one}
+\label{sec:cascade}
+
+Section~\ref{sec:dissociation} showed that agents do something the prior cannot
+imitate. Whatever an agent achieves by reading and reasoning about code, a term
+score over commit messages does not reproduce it. Any combination rule that lets
+the prior displace the agent's top choice therefore risks trading a strong
+signal for a weak one.
+
+We avoid that risk structurally rather than empirically. The agent's ranking is
+preserved exactly, and the prior's candidates are appended \emph{below} it. If
+the agent ranked files $a_1, a_2, \ldots, a_k$, the fused ranking is
+$a_1, \ldots, a_k$ followed by the prior's candidates that the agent did not
+already name. Nothing above position $k$ changes, so top-1 accuracy cannot fall;
+only recall at greater depths can move. We call this \emph{cascade fusion}.
+
+\input{tables/tab_fusion}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_fusion.pdf}
+  \caption{Top-10 recall before and after cascade fusion. Whiskers give the
+  95\% bootstrap interval on the improvement; an asterisk marks
+  intervals excluding zero. The gain on the strongest system is borderline.}
+  \label{fig:fusion}
+\end{figure}
+
+Three systems improve by 10.3 to 15.4 points of top-10 recall, with confidence
+intervals clear of zero (Table~\ref{tab:fusion}, Fig.~\ref{fig:fusion}).
+
+The fourth differs, and we state it plainly. On SWE-Agent+LinuxFL+, the
+strongest published system, the gain is 2.6 points and its interval touches
+zero; we do not call this significant. The most probable explanation is a
+ceiling effect, since that system already reaches 70.9\% top-10, leaving less
+room for a coarse signal to contribute.
+
+Top-1 rises for two systems, from 25.6\% to 29.1\% and from 25.6\% to 28.2\%.
+This is not the prior outranking agent choices, which the construction forbids;
+it occurs because some agents return short or empty lists, so appended
+candidates fill positions that were previously empty.
+
+\subsection{Why the combination rule matters}
+\label{sec:rrf}
+
+Appending candidates below an existing ranking is not the conventional way to
+combine rankings. The standard choice is reciprocal rank fusion, which
+interleaves them by score. We tried that first, and the outcome justifies the
+cascade.
+
+Equal-weight reciprocal rank fusion \emph{harmed} the strongest system, dropping
+top-1 from 39.3\% to 29.1\% with an interval of $[-17.1, -2.6]$, while top-10
+recall still rose. It harmed Agentless similarly, from 26.5\% to 17.9\%
+($[-15.4, -2.6]$). The cause is not subtle: equal weighting gives a signal right
+about a sixth of the time the same vote as one right 39\% of the time, trading
+precision for recall. The defect lies in the combination rule rather than the
+prior, and the cascade removes the trade entirely.
+
+\subsection{What the signals achieve without any model}
+\label{sec:standalone}
+
+Adding the historical prior to path-based retrieval --- with no agent and no
+language model --- raises top-1 from 4.3\% to 15.4\% and top-10 from 17.9\% to
+40.2\% on clean bugs ($\Delta$R@1 $+11.1$ $[+5.1,+17.1]$, $\Delta$R@10 $+22.2$
+$[+14.5,+30.8]$, both significant). Adding a content-based component as well
+reaches 43.6\% top-10, and the prior contributes significantly there too
+($\Delta$R@10 $+19.7$ $[+11.1,+28.2]$).
+
+The comparison deserves care. On top-10 recall over the same clean bugs, this
+model-free retriever exceeds Agentless (39.3\%) and AutoCodeRover (35.9\%), but
+falls short of SWE-Agent (47.0\%), remains far below LinuxFL+ (70.9\%), and is
+below every agent at top-1. The point is not that agents are unnecessary --- they
+are clearly doing something a retriever cannot --- but that a substantial share of
+what top-10 recall measures here is obtainable without a model, which is
+consistent with the code-blind result in \S\ref{sec:codeblind}.
+
+One qualification applies to this configuration alone. Its content-based
+component indexes the kernel tree at a commit later than most benchmark bugs, so
+file contents may already include the fixes. This affects the published BM25
+baselines equally and follows from how the benchmark was constructed, but it
+means the content component is not temporally safe in the sense of
+\S\ref{sec:temporal}. The path-based and historical components are. No claim
+about the historical prior rests on this configuration; the prior is evaluated
+separately in \S\ref{sec:complementarity} and \S\ref{sec:cascade}.
+
+\subsection{Which design choices matter}
+\label{sec:ablations}
+
+\input{tables/tab_ablation}
+
+Table~\ref{tab:ablation} varies one element of the prior at a time. Two results
+carry weight. IDF weighting is essential: removing it costs 6.9 points of top-10
+recall, confirming the method works by identifying terms specific to a file
+rather than by counting co-occurrence volume. And history depth matters far less
+than expected --- using only the most recent year performs nearly as well as
+using all sixteen (29.1\% versus 27.4\%), so the method does not require a
+decades-old repository.
+
+We also expected full commit messages to outperform subjects, since bodies
+contain more text. At a fixed cap they do not: admitting more body text makes
+results monotonically worse, at 28.2\%, then 21.4\%, then 17.1\% top-10. The
+explanation lies in how kernel commits are written. Subjects are curated
+one-line summaries under an enforced convention, while bodies are explanatory
+prose that inflates document frequency and dilutes the IDF weighting the method
+depends on.
+
+The instructive control is to hold the cap tight and vary only the corpus. Doing
+so, bodies and subjects become statistically indistinguishable --- both reach
+17.1\% top-1 and 38.5\% top-10, with $\Delta$R@10 $+0.0$ $[-6.8, +7.7]$. What
+looked like a corpus effect is a cap effect. The design choice to use subjects
+therefore costs nothing, and the parameter that matters is the one
+\S\ref{sec:dfcap} tunes. We tested a first-$N$-terms admission rule; a rule
+admitting only rare body terms might behave differently, and we did not
+evaluate one.
+
+Table~\ref{tab:ablation} runs at the original 25\% cap rather than the tuned cap
+of \S\ref{sec:dfcap}, so its absolute values are not comparable to
+\S\ref{sec:cascade}. It compares variants against the baseline in the first row,
+and we do not claim the ordering would be unchanged at the tuned setting.
+
+\subsection{Why the gains appear in recall and not precision}
+\label{sec:coarse}
+
+Every improvement above is in recall, and top-1 on the strongest system is
+unchanged. The reason is that the prior is a coarse instrument: it places the
+correct subsystem in its top~10 for 67.5\% of bugs but the correct file for only
+27.4\%, a gap of over 40 points. It identifies the region and leaves the choice
+within that region to whatever consumes its output.
+
+This converges with \S\ref{sec:baserate}, where agent error was likewise
+concentrated in distinguishing files within a subsystem rather than finding the
+subsystem. The two halves of the paper meet here: the prior supplies the
+capability agents already have, and not the one they lack. That is why the
+honest claim is recall, and why the method composes with agents rather than
+competing with them.
+
+\section{Artifacts and Reproducibility}
+\label{sec:artifacts}
+
+The artifact contains the 874k-commit corpus builder with its pinned SHA, the
+detector of \S\ref{sec:leakage}, the 38 human-verified labels, the code-blind
+baseline of \S\ref{sec:codeblind}, an independent verification suite, and a
+single reproduction script. It requires no GPU, no API keys, no kernel builds,
+and no reproducers.
+
+Two properties are relevant to review. The verification suite is an independent
+re-implementation importing none of the analysis code; it reproduces the four
+published anchors and asserts 24 invariants, currently with zero failures and
+one recorded warning concerning the era confound discussed in
+\S\ref{sec:threats}. The reproduction script checks the candidate-set size
+before running and aborts on a mismatch, because a differently pinned kernel
+checkout would change every number without producing an error.

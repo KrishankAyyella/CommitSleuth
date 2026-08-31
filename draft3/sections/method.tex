@@ -1,0 +1,177 @@
+\section{Designing a Signal That Does Not Depend on Text Overlap}
+\label{sec:method}
+
+Section~\ref{sec:difficulty} established the requirement this section must meet.
+On over a third of bugs the report's words provide no entry point into the tree, and
+agents fail there regardless of how well they reason. A useful intervention must
+therefore connect reports to files \emph{without} relying on the report
+resembling a file path.
+
+\subsection{The intuition}
+
+Commit history offers such a connection. When developers change a file they
+describe the change: what broke, what was fixed, which symptom prompted it.
+Accumulated over years, those descriptions give each file a vocabulary of its
+own, written in the language maintainers use for faults.
+
+That language is much closer to a bug report's than a path is. A path contains
+\texttt{drivers/net/wireless/}; the commit subjects for the same file contain
+words like \texttt{deadlock}, \texttt{firmware}, and \texttt{scan}. A report
+describing a wireless firmware hang shares vocabulary with the second and none
+with the first.
+
+The idea is established rather than new. Version history has been used for
+localization since at least Sisman and Kak~\cite{sisman2012}, and Ye et
+al.~\cite{ye2014} combined history-derived features with text similarity in a
+learning-to-rank model. Our contributions are the setting, the partner signal,
+and the two design decisions below.
+
+\subsection{Building the prior}
+
+We mine 874{,}211 non-merge commits (2005--2021, pinned SHA \texttt{11028ab6})
+into pairs of message terms and changed files; 564{,}356 touch a candidate file
+and share vocabulary with the query set. Each file's \emph{history profile} is
+the distribution of terms across the commits that modified it.
+
+Given a report containing the term multiset $Q$, we score each candidate file
+$f$ as
+
+\begin{equation}
+  s(f) \;=\; \sum_{t \in Q} \operatorname{idf}(t) \cdot
+             \log\!\bigl(1 + c(t, f)\bigr),
+  \label{eq:score}
+\end{equation}
+
+\noindent where $c(t,f)$ counts commits touching $f$ whose subject contains $t$,
+and $\operatorname{idf}(t)$ is inverse document frequency over file history
+profiles. Each component addresses a failure mode. The logarithm prevents a file
+with a very long history from dominating merely because it is touched often. The
+IDF weight ensures a term appearing across thousands of files contributes
+little, since it cannot discriminate between them. Terms appearing in more than
+a fraction $\tau$ of files are discarded outright; $\tau$ is the method's only
+free parameter.
+
+\subsection{Temporal safety: not letting the prior read the answer}
+\label{sec:temporal}
+
+There is an obvious way for this method to look far better than it is. Every bug
+in the benchmark was eventually fixed, and that fix is itself a commit in the
+history we mine. Its subject frequently paraphrases the bug report. Scoring a
+bug against the complete history would therefore let the prior retrieve the
+answer from the very commit that produced the answer, yielding excellent and
+meaningless numbers.
+
+The remedy is to give the prior only the past. We process commits in date order
+and score each bug using only commits strictly preceding its report date
+(Fig.~\ref{fig:tsplit}). The prior never sees the future of the project whose
+bugs it is predicting. We call this the temporal cutoff.
+
+The cutoff also answers a reader who suspects our later gains are themselves
+leakage. If they were, removing the cutoff should improve results. It does the
+opposite: top-1 falls from 10.3\% to 5.1\%. Scoring against the full history
+admits vocabulary from later, unrelated work, which dilutes the term weighting
+the method depends on (\S\ref{sec:ablations}). The temporally safe configuration
+is also the stronger one, so the gains cannot come from future information.
+
+\subsection{Choosing the one parameter without tuning on the evaluation set}
+\label{sec:dfcap}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\columnwidth]{fig_temporal_split.pdf}
+  \caption{Hyperparameter selection protocol. Bugs are ordered by report date;
+  the cap $\tau$ is chosen on the earlier 60\% and evaluated only on
+  the later 40\%, mirroring deployment on future bugs.}
+  \label{fig:tsplit}
+\end{figure}
+
+Selecting $\tau$ on the same bugs used to report results would inflate the
+measured gain. We split on time rather than at random, which also matches how
+the method would be used: a maintainer tunes on bugs already reported and
+applies the result to those arriving next. The earlier 60\% of bugs by report
+date form the tuning set ($n = 70$); the cap is selected there and evaluated
+only on the later 40\% ($n = 47$), never consulted during selection.
+
+\input{tables/tab_dfcap}
+
+The selected cap discards terms appearing in more than 0.2\% of files,
+approximately 110 of them. On the held-out bugs, top-1 improves by 12.8 points
+with a 95\% interval of $[+4.3, +23.4]$, helping 6 bugs and harming none
+(Table~\ref{tab:dfcap}). The R@5 and R@10 changes are not significant and we
+make no claim for them.
+
+\subsection{The prior is weak alone, and strong where agents are not}
+\label{sec:complementarity}
+
+Judged on its own the prior is not competitive: at the tuned cap it reaches
+19.1\% R@1 and 40.4\% R@10 on the 136 evaluable bugs, and at the original cap
+10.3\% and 27.4\% on the 117 clean bugs. Both fall well below the agents, and we
+do not offer the prior as a replacement for anything. Its value lies in
+\emph{where} it succeeds.
+
+\input{tables/tab_complementarity}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_complementarity.pdf}
+  \caption{Retrieval by lexical reachability band. The lexical column is
+  $100/0/0$ by construction, since bands are defined by lexical rank; the
+  informative comparison is the historical prior, which retrieves in precisely
+  the regime where the lexical signal is exhausted.}
+  \label{fig:complementarity}
+\end{figure}
+
+Table~\ref{tab:complementarity} and Fig.~\ref{fig:complementarity} partition the
+clean bugs by lexical reachability. The lexical column reads $100/0/0$ by
+construction, because the bands are themselves defined by lexical rank; the
+second column carries the information. The prior retrieves the target for
+46.4\% of bugs in the middle band and 16.3\% in the hardest --- the regime
+\S\ref{sec:reachability} identified as the failure mode, where the lexical
+signal contributes nothing at all. Two further measurements agree: the rank
+correlation between the two signals is $+0.305$, weak enough that they are not
+substitutes for one another, and of the 56 clean bugs where SWE-Agent misses
+top-10 entirely, the prior recovers 11 (19.6\%). Across all 99 clean bugs that
+lexical retrieval misses, it recovers 33 (33.3\%).
+
+The prior is not a better localizer. It is a differently-shaped one, strong
+precisely where the dominant signal is exhausted, which is what makes combining
+the two worth testing.
+
+\subsection{One bug, end to end}
+\label{sec:walkthrough}
+
+Aggregate numbers hide what the two signals are doing. One case makes it
+concrete. Bug 9385 was reported in November 2007 under the title ``scroll wheel
+on BTC 8193 doesn't work,'' and the fix landed in
+\texttt{drivers/hid/hid-input.c}.
+
+The report never names a file. Of the 130 distinct terms in its text, exactly
+two also appear in the target path: \texttt{hid} and \texttt{input}. Neither
+discriminates --- 339 candidate files have \texttt{hid} somewhere in their path
+and 553 have \texttt{input}, and 282 files sit under \texttt{drivers/hid/}
+alone. The shared vocabulary identifies a neighbourhood and stops there. The
+true file lands at lexical rank 228, squarely in the middle band of
+Table~\ref{tab:reachability}.
+
+SWE-Agent behaves exactly as the neighbourhood reading predicts. Its top three
+choices are \texttt{usbhid/usbkbd.c}, \texttt{usbhid/usbmouse.c} and
+\texttt{usbhid/hid-core.c}: the right subsystem, three plausible files, and the
+wrong answer. The target does not appear in its top ten. This is the failure
+shape \S\ref{sec:baserate} quantified --- the region is found, the file is not.
+
+The historical prior ranks \texttt{hid-input.c} first. Restricting to the
+30{,}076 commits predating the report, the terms carrying the most weight for
+that file are \texttt{hid} (41 commits), \texttt{keyboard} (7),
+\texttt{remote} (3), \texttt{descriptor} (2), and --- with one commit
+each --- \texttt{wheel} and \texttt{genius}. The report mentions a scroll wheel
+and a Genius SlimStar Pro keyboard. Developers used those words when they
+changed this file; the path never could. Fifty-five of the report's terms
+survive the document-frequency cap and contribute.
+
+Cascade fusion then appends the prior's candidates below SWE-Agent's ranking,
+and the bug moves into the top ten without displacing anything the agent chose.
+This is one of the 11 bugs of \S\ref{sec:complementarity} that the prior
+recovers from SWE-Agent's misses, and it shows why the two signals are worth
+combining: the path says where to look, the history says what was being talked
+about.
+

@@ -1,0 +1,16 @@
+\begin{table}[t]
+  \caption{R@10 by lexical reachability band on clean bugs, at the tuned cap the
+  deployed method uses. The lexical column is $100/0/0$ by construction, since
+  the bands are defined by lexical rank.}
+  \label{tab:complementarity}
+  \centering
+  \begin{tabular}{l r r r}
+    \toprule
+    Band & {$n$} & {Lexical (\%)} & {History (\%)} \\
+    \midrule
+    Lexical top 10       & 18 & 100.0 & 66.7 \\
+    Lexical 11--1000     & 56 &   0.0 & \bfseries 46.4 \\
+    Lexical beyond 1000  & 43 &   0.0 & \bfseries 16.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

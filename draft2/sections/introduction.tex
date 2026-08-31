@@ -1,0 +1,116 @@
+\section{Introduction}
+\label{sec:intro}
+
+A kernel developer receives a crash report. Somewhere among roughly 69{,}000
+files and 28 million lines is the one that must change. Finding it is called
+\emph{fault localization}, and every later step waits on it.
+
+That dependency has been quantified. kGym reports its strongest model resolving
+0.72\% of crashes unaided, and 5.38\% once told which files are
+buggy~\cite{kgym}. kAgent reports 65\% with correct file hints~\cite{kagent}. A
+system that cannot find the file never gets the chance to fix it, which is why
+localization is studied separately from repair.
+
+Progress on the task appears rapid. On LinuxFLBench, a benchmark of 250 real
+kernel bugs, reported top-1 accuracy rises from 16.8\% for BM25 to 36.8\% for
+Agentless, 41.6\% for SWE-Agent, and 52.4\% for LinuxFL+~\cite{linuxflbench}.
+Read at face value, that trend says agents are becoming better at understanding
+kernel bugs. This paper asks whether the trend supports that reading.
+
+\subsection{Two established reasons for caution}
+
+The reason to ask is that the information-retrieval literature has already found
+two ways in which localization benchmarks can mislead. Both were established
+before LLM agents existed.
+
+The first concerns reports that give the answer away. A report stating ``this
+panics in \texttt{dev\_ioctl.c}'' requires no localization at all, because the
+file is already named. Answering it correctly demonstrates nothing about finding
+faults, yet it contributes to accuracy exactly as a hard case does. Kochhar et
+al.~\cite{kochhar2014} identified such reports as one of three biases distorting
+the evaluation of IR-based bug localization.
+
+The second concerns the opposite situation. Many reports share almost no
+vocabulary with the file that must change, and Mills et al.~\cite{mills2018}
+showed that text retrieval performs poorly on precisely those reports. A third
+concern, from Kim and Lee~\cite{kimlee2021}, is that ground truth itself can be
+wrong: across 41{,}754 reports they found roughly 18.6\% linked to files that do
+not contain the fault.
+
+Together these results mean that a single accuracy figure can reflect properties
+of the benchmark rather than the ability of the system being measured.
+
+\subsection{Why the question is open rather than settled}
+
+Those findings were all established for classical retrieval on Java projects,
+and there is a principled reason to expect they might not transfer.
+
+An LLM agent does not compute text similarity. It opens files, follows
+references, runs searches, and reasons about what it reads. A system working
+that way could plausibly be indifferent to whether a report contains a filename.
+If so, both biases would be artifacts of an older technique and of no relevance
+to current work.
+
+That possibility has not been tested. It matters because the field is currently
+reporting leaderboard progress without controlling for either property.
+
+\subsection{What this paper does}
+
+We test the question where retrieval is hardest. The Linux kernel presents a
+candidate set two orders of magnitude larger than the Java projects used in the
+original studies, and its reports are crash dumps and mailing-list prose rather
+than structured issue entries. Rather than running agents ourselves, we
+re-analyse the per-bug predictions that LinuxFLBench released for 16 published
+system configurations, which lets us measure properties of published results
+directly.
+
+\subsection*{Research questions}
+
+\begin{itemize}
+  \item \textbf{RQ1.} Do reports that name the faulty file inflate the measured
+        accuracy of LLM agents, as they do for classical retrieval?
+        (\S\ref{sec:leakage})
+  \item \textbf{RQ2.} Among the remaining reports, what determines whether an
+        agent succeeds? (\S\ref{sec:reachability})
+  \item \textbf{RQ3.} Do agents succeed by matching text?
+        (\S\ref{sec:dissociation})
+  \item \textbf{RQ4.} If text matching is the binding constraint, can a signal
+        that does not rely on it recover part of the failure regime?
+        (\S\ref{sec:method}--\S\ref{sec:results})
+\end{itemize}
+
+\subsection*{What is new, and what is not}
+
+Two of our four findings replicate known results in a new setting. We state this
+before the findings appear rather than leaving a reviewer to discover it.
+Table~\ref{tab:contributions} classifies every claim in the paper.
+
+\input{tables/tab_contributions}
+
+\subsection*{Contributions}
+
+\begin{enumerate}
+  \item Evidence that the bias identified by Kochhar et
+        al.~\cite{kochhar2014} persists for LLM agents and is larger at kernel
+        scale than originally reported (\S\ref{sec:leakage}).
+  \item A characterization of how far the correct file sits from the report in a
+        text ranking, and how strongly that distance predicts agent success,
+        extending Mills et al.~\cite{mills2018} from retrieval to agents
+        (\S\ref{sec:reachability}); together with a localizer that never reads
+        source code, quantifying how much accuracy requires none
+        (\S\ref{sec:codeblind}).
+  \item The observation that agents depend on text similarity without performing
+        it: the files they choose sit at median rank 46--111 in the ranking that
+        predicts their success (\S\ref{sec:dissociation}).
+  \item A prior mined from commit history, evaluated under a protocol that
+        prevents it from reading the fixes it predicts, and combined with agent
+        output so that top-1 accuracy cannot fall
+        (\S\ref{sec:method}--\S\ref{sec:results}).
+  \item An artifact containing the 874k-commit corpus builder, the detector, 38
+        human-verified labels, an independent verification suite, and
+        single-command reproduction (\S\ref{sec:artifacts}).
+\end{enumerate}
+
+The next section reviews what is already known about these two biases, so that
+the results in \S\ref{sec:leakage} onward can be read against the correct
+baseline.

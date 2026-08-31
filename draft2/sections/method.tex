@@ -1,0 +1,161 @@
+\section{Designing a Signal That Does Not Depend on Text Overlap}
+\label{sec:method}
+
+\subsection{The requirement the diagnosis produces}
+
+Section~\ref{sec:difficulty} established two things that together define what a
+useful intervention must do. First, on a third of bugs the report's words
+provide no route to the file that must change. Second, agents fail in that
+regime regardless of how well they reason, because they depend on that route to
+begin searching.
+
+Anything that helps must therefore connect reports to files \emph{without}
+relying on the report resembling a file path. That is the design requirement,
+and the rest of this section describes a signal meeting it.
+
+\subsection{The intuition behind the signal}
+
+Commit history offers such a connection. When developers change a file they
+describe the change: what broke, what was fixed, which symptom prompted it.
+Accumulated over years, those descriptions give each file a vocabulary of its
+own, written in the language maintainers use to describe faults.
+
+That language is much closer to the language of a bug report than a path is.
+A path contains \texttt{drivers/net/wireless/}; the commit subjects for the same
+file contain words like \texttt{deadlock}, \texttt{firmware}, and \texttt{scan}.
+A report describing a wireless firmware hang shares vocabulary with the second
+and none with the first.
+
+This idea is established rather than new. Version history has been used for
+localization since at least Sisman and Kak~\cite{sisman2012}, and Ye et
+al.~\cite{ye2014} combined history-derived features with text similarity in a
+learning-to-rank model. Our contribution is the setting, the partner signal, and
+the evaluation protocol described below, not the idea of using history.
+
+\subsection{Building the prior}
+
+We mine 874{,}211 non-merge commits (2005--2021, pinned SHA \texttt{11028ab6})
+into pairs of message terms and changed files. Of these, 564{,}356 touch a
+candidate file and share vocabulary with the query set. Each file's
+\emph{history profile} is the distribution of terms across the commits that
+modified it.
+
+Given a report containing the term multiset $Q$, we score each candidate file
+$f$ as
+
+\begin{equation}
+  s(f) \;=\; \sum_{t \in Q} \operatorname{idf}(t) \cdot
+             \log\!\bigl(1 + c(t, f)\bigr),
+  \label{eq:score}
+\end{equation}
+
+\noindent where $c(t,f)$ is the number of commits touching $f$ whose subject
+contains $t$, and $\operatorname{idf}(t)$ is inverse document frequency computed
+over file history profiles.
+
+Each component addresses a specific failure mode. The logarithm prevents a file
+with a very long history from dominating merely because it has been touched
+often. The IDF weight ensures that a term appearing across thousands of files
+contributes little, since such a term cannot discriminate between them. Terms
+appearing in more than a fraction $\tau$ of files are discarded outright; this
+cap is the method's only free parameter, and \S\ref{sec:dfcap} explains how it
+is chosen.
+
+\subsection{Preventing the history from revealing the answer}
+\label{sec:temporal}
+
+\paragraph{The problem}
+There is an obvious way for this method to appear far better than it is. Every
+bug in the benchmark was eventually fixed, and that fix is itself a commit in
+the history we mine. Its subject frequently paraphrases the bug report.
+
+Scoring a bug against the complete history would therefore let the prior
+retrieve the answer from the very commit that produced the answer. The resulting
+numbers would be excellent and meaningless.
+
+\paragraph{The protocol}
+We process commits in date order and score each bug using only commits strictly
+preceding its report date (Fig.~\ref{fig:tsplit}). The prior never sees the
+future of the project whose bugs it is predicting.
+
+\paragraph{Why this also answers a natural objection}
+A reader may suspect the gains reported in \S\ref{sec:results} are themselves a
+form of leakage. If they were, removing the cutoff should improve results.
+
+It does the opposite: top-1 falls from 10.3\% to 5.1\%. Scoring against the full
+history admits vocabulary from later, unrelated work, which dilutes the term
+weighting the method depends on (\S\ref{sec:ablations}). The temporally safe
+configuration is also the stronger one, so the gains cannot be attributed to
+future information.
+
+\subsection{Choosing the cap without tuning on the evaluation set}
+\label{sec:dfcap}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\columnwidth]{fig_temporal_split.pdf}
+  \caption{Hyperparameter selection protocol. Bugs are ordered by report date;
+  the cap $\tau$ is chosen on the earlier 60\% and evaluated only on
+  the later 40\%, mirroring deployment on future bugs.}
+  \label{fig:tsplit}
+\end{figure}
+
+Selecting the cap $\tau$ on the same bugs used to report results would inflate
+the measured gain. We split on time rather than at random, which also matches
+how the method would be used in practice: a maintainer tunes on bugs already
+reported and applies the result to those arriving next.
+
+The earlier 60\% of bugs by report date form the tuning set ($n = 70$). The cap
+is selected there, then evaluated only on the later 40\% ($n = 47$), which is
+never consulted during selection.
+
+\input{tables/tab_dfcap}
+
+The selected cap discards terms appearing in more than 0.2\% of files,
+approximately 110 of them. On the held-out bugs, top-1 improves significantly,
+helping 6 bugs and harming none (Table~\ref{tab:dfcap}). The R@5 and R@10
+changes are not significant and we make no claim for them.
+
+\subsection{The prior is weak alone, and strong where agents are not}
+\label{sec:complementarity}
+
+\paragraph{Result}
+Judged on its own the prior is not competitive. At the tuned cap it reaches
+19.1\% R@1 and 40.4\% R@10 on the 136 evaluable bugs; at the original cap,
+10.3\% and 27.4\% on the 117 clean bugs. Both fall well below the agents, and we
+do not offer the prior as a replacement for anything.
+
+Its value lies in \emph{where} it succeeds, which is not where text matching
+succeeds.
+
+\input{tables/tab_complementarity}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_complementarity.pdf}
+  \caption{Retrieval by lexical reachability band. The lexical column is
+  $100/0/0$ by construction, since bands are defined by lexical rank; the
+  informative comparison is the historical prior, which retrieves in precisely
+  the regime where the lexical signal is exhausted.}
+  \label{fig:complementarity}
+\end{figure}
+
+Table~\ref{tab:complementarity} and Fig.~\ref{fig:complementarity} partition the
+clean bugs by lexical reachability, the measure defined in
+\S\ref{sec:reachability}. The lexical column reads $100/0/0$ by construction,
+because the bands are themselves defined by lexical rank; the second column
+carries the information.
+
+The prior retrieves the target for roughly a third of bugs in the middle band
+and a ninth in the hardest band. That is exactly the regime
+\S\ref{sec:reachability} identified as the failure mode.
+
+Two further measurements support the same reading. The rank correlation between
+the two signals is $+0.178$, low enough that they are not substitutes for one
+another. And of the 56 clean bugs where SWE-Agent misses the top-10 entirely,
+the prior recovers 11, or 19.6\%.
+
+\paragraph{Takeaway}
+The prior is not a better localizer. It is a differently-shaped one, strong
+precisely where the dominant signal is exhausted. That is what makes combining
+the two worth testing, which is the subject of the next section.

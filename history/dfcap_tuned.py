@@ -153,14 +153,29 @@ print(f"  {'original cap (25%)':<28} R@1={b1:5.1f}%  R@5={b5:5.1f}%  R@10={b10:5
 print(f"  {'tuned cap (' + format(best*100,'.2f') + '%)':<28} R@1={t1:5.1f}%  R@5={t5:5.1f}%  R@10={t10:5.1f}%  MRR={tm:.3f}")
 
 rng = np.random.default_rng(0)
-a = np.array([res[best][i] <= 10 for i in test_ids], float)
-bb = np.array([res[0.25][i] <= 10 for i in test_ids], float)
-d = a - bb
-mm = d[rng.integers(0, len(d), (5000, len(d)))].mean(1) * 100
-lo, hi = np.percentile(mm, [2.5, 97.5])
-print(f"\n  held-out dR@10 = {d.mean()*100:+.1f} [{lo:+.1f},{hi:+.1f}]"
-      f"{'   SIGNIFICANT' if lo > 0 else '   not significant'}")
-print("\n  This is the number to report: cap chosen on past bugs, evaluated on future ones.")
+
+
+def paired_ci(k):
+    """Paired bootstrap on the held-out set for recall at depth k."""
+    a_ = np.array([res[best][i] <= k for i in test_ids], float)
+    b_ = np.array([res[0.25][i] <= k for i in test_ids], float)
+    d_ = a_ - b_
+    mm_ = d_[rng.integers(0, len(d_), (5000, len(d_)))].mean(1) * 100
+    lo_, hi_ = np.percentile(mm_, [2.5, 97.5])
+    return d_, d_.mean() * 100, lo_, hi_
+
+
+for k in (1, 5, 10):
+    d, dm, lo, hi = paired_ci(k)
+    helped = int((d > 0).sum())
+    hurt = int((d < 0).sum())
+    print(f"\n  held-out dR@{k:<2} = {dm:+.1f} [{lo:+.1f},{hi:+.1f}]"
+          f"{'   SIGNIFICANT' if lo > 0 else '   not significant'}"
+          f"   ({helped} bugs helped, {hurt} hurt)")
+
+print("\n  These are the numbers to report: cap chosen on past bugs, evaluated")
+print("  on future ones. R@1 is the claim; R@5 and R@10 are reported but are")
+print("  not significant and no claim rests on them.")
 
 json.dump({"selected_cap": best,
            "test_ids": test_ids,

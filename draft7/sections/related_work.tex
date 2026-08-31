@@ -1,0 +1,120 @@
+\section{Background and Related Work}
+\label{sec:related}
+
+We place related work before the study because two of our four findings
+re-establish results that already exist, and a reader should know which before
+encountering them.
+
+\subsection{How bug localization has been evaluated}
+
+Research on IR-based bug localization has repeatedly found that evaluation
+setups can flatter the techniques they measure. Three studies define the
+baseline for our first two findings.
+
+Kochhar et al.~\citep{kochhar2014} examined three distortions: reports
+misclassified as bugs, reports that already name the buggy file, and ground
+truth not corresponding to the fault. Their second category is the subject of
+\S\ref{sec:leakage}. Mills et al.~\citep{mills2018} approached the problem from
+the query side, showing that a full bug report is often a poor query and that
+performance collapses when a report contains no hint about where to look; that
+result is the subject of \S\ref{sec:reachability}. Kim and Lee~\citep{kimlee2021}
+audited datasets across 50 studies, finding a substantial fraction of
+ground-truth links point to files not containing the fault --- a concern that
+applies to our evaluation exactly as it applies to the benchmark we analyse
+(\S\ref{sec:threats}).
+
+Within the LLM era, CoHiKer~\citep{cohiker} reports the same kind of inflation on
+kGym, with one system's accuracy falling to zero once leaked instances are
+removed. That work is concurrent and reaches a compatible conclusion on a
+different benchmark.
+
+One distinction deserves care, because the two are easily conflated.
+Live-kBench~\citep{livekbench} addresses contamination of model training data by
+benchmark content. That is a different problem: a report naming its own fix file
+inflates accuracy whether or not the model saw that bug during pretraining,
+because the information is present in the input at inference time.
+
+\subsection{Using version history to localize}
+
+Our method draws on a second, equally established literature. Sisman and
+Kak~\citep{sisman2012} built version-history priors for IR-based localization;
+BugLocator~\citep{buglocator2012} exploited similarity to previously fixed
+reports; Ye et al.~\citep{ye2014} trained a learning-to-rank model combining text
+similarity with how recently and often each file had been fixed, measuring each
+feature's contribution; AmaLgam~\citep{amalgam2014} combined version history,
+similar reports, and code structure.
+
+Our signal differs in what it extracts --- which words co-occur with which files
+in commit messages, rather than counts of recency or frequency --- but the
+strategy of combining a history-derived prior with text retrieval belongs to
+this literature, and we claim no novelty for it. What differs is the setting
+(kernel-scale C), what the prior is combined with (LLM agent output rather than
+a retrieval ranker), the finding that \emph{how} the two are combined
+materially changes the outcome (\S\ref{sec:rrf}), and the protocol in
+\S\ref{sec:temporal}. That protocol was unnecessary in the classical work, which
+did not face a benchmark whose fix commits sit inside the mined history.
+
+\subsection{Fault localization and repair in the kernel}
+
+LinuxFLBench~\citep{linuxflbench} supplies the benchmark and, in its LinuxFL+
+variant, the strongest published system. CoHiKer~\citep{cohiker} improves kernel
+localization through contrastive reasoning over mutated test cases and
+hierarchical context analysis; kGym~\citep{kgym}, kAgent~\citep{kagent} and
+RGym~\citep{rgym} address repair.
+
+One practical constraint runs through this work and shapes what our method must
+avoid: nearly all of it requires a runnable reproducer and virtualization
+infrastructure. kGym orchestrates kernel builds and reproducer execution on
+cloud VMs~\citep{kgym}; RGym replaces that with local Docker and QEMU but still
+requires both, and restricts its dataset to the 143 bugs whose crashes could be
+reproduced at the fix commit's parent~\citep{rgym}; CoHiKer's contrastive
+reasoning is built on mutating passing and failing test
+cases~\citep{cohiker}. Each of these is a real engineering advance, and each
+inherits the same precondition: the bug must be made to fail on demand.
+
+Our method requires neither a reproducer nor a running kernel. It reads the
+report text and the commit log, which is why it applies to the whole benchmark
+rather than to the executable subset.
+
+Two recent systems make the reproducer requirement explicit and report
+substantially higher accuracy than the benchmark we re-analyse.
+AutoKFL~\citep{autokfl} reconstructs a Syzkaller reproducer and QEMU
+environment for each of 208 Syzbot crashes before localizing against the
+resulting crash trace (file-level Recall@1 0.77); its authors note the
+approach "may not be directly applicable to kernel bugs with incomplete
+reports, unreliable reproducers, or environment-specific failures" ---
+precisely the population LinuxFLBench's human-filed reports are drawn from.
+KernelDiag~\citep{kerneldiag} evaluates an evidence-graph agent on 279 KGym
+crashes, reporting large gains over LinuxFL+ and Agentless.
+
+Neither result contradicts \S\ref{sec:reachability}: a reconstructed crash
+trace or execution log is itself a strong lexical entry point, so what these
+systems buy with reproducer infrastructure is closer to what a leaked file
+name buys in our data than to evidence that the underlying search problem is
+solved for reports that lack one. We do not attempt a head-to-head comparison
+against their reported numbers, since neither runs on LinuxFLBench and their
+artifact/log inputs are exactly what our benchmark's report-only bugs do not
+have.
+
+This difference in input is also why none of these benchmarks is used to
+replicate our results. Our diagnoses are defined over human-written report
+prose, and every kernel benchmark above is keyed on an execution artefact
+instead; the questions we ask do not transfer to them unchanged.
+Section~\ref{sec:threats} sets out that argument and reports the replication
+that \emph{was} possible within LinuxFLBench.
+
+\subsection{Localization outside the kernel}
+
+SweRank~\citep{swerank}, LocAgent~\citep{locagent}, OrcaLoca~\citep{orcaloca},
+Agentless~\citep{agentless}, and AgentFL~\citep{agentfl} localize at repository
+scale, mostly on Python. The contrast is informative: LocAgent reports 92.7\%
+file-level accuracy on its benchmarks, while the same class of technique reaches
+41.6\% top-1 on the kernel. The difference is not technique but context ---
+55{,}054 candidate files, crash-dump reports, and no test suite to execute.
+
+\subsection{What remains open}
+
+Both biases above are established for classical retrieval on Java. Whether they
+persist for systems that read and reason about code, on a codebase two orders of
+magnitude larger, has not been measured. That gap is what the next sections
+address.

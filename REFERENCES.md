@@ -51,14 +51,27 @@ Living list. **Verification status is explicit** so nothing enters the paper unc
 | Adoption of CLI AI coding agents (Microsoft rollout study) | [arXiv:2607.01418](https://arxiv.org/pdf/2607.01418) | ✅ |
 | AwesomeLLM4SE — survey/link collection | [GitHub](https://github.com/iSEngLab/AwesomeLLM4SE) | ✅ |
 
-## Tier 5 — Classics (⚠️ verify before citing)
+## Tier 0 — MUST CITE (found in adversarial lit audit, 2026-08-05 — see `LIT_AUDIT.md`)
+
+*These are classical IR-BL papers that directly precede our claims. Omitting them is the most
+likely cause of a "the authors missed the key prior work" rejection.*
+
+| Paper | Overlaps | Where to cite | Status |
+|---|---|---|---|
+| **Potential Biases in Bug Localization: Do They Matter?** — Pavneet Singh Kochhar, Yuan Tian, David Lo, **ASE 2014**, doi:10.1145/2642937.2642997 | **Our §3 leakage finding.** Names "already localized reports" — bug reports that explicitly specify the buggy file. **Critical.** | Abstract, §3 opening, §8 | ✅ |
+| **Learning to Rank Relevant Files for Bug Reports Using Domain Knowledge** — Xin Ye, Razvan Bunescu, Chang Liu, **FSE 2014**; extended as *Mapping Bug Reports to Relevant Files*, **TSE 2016** | **Our §5 method.** LTR fusing lexical similarity with bug-fixing recency/frequency (history features) + feature ablation. | §5 opening, §5.5, §8 | ✅ |
+| **Are Bug Reports Enough for Text Retrieval-Based Bug Localization?** — Chris Mills, Jevgenija Pantiuchina, Esteban Parra, Gabriele Bavota, Sonia Haiduc, **ICSME 2018** (TCSE Distinguished Paper) | **Our §4.1 lexical reachability** = their "localization hints"; also bears on §4.3 code-blind. | §4.1 definition, §4.3, §8 | ✅ |
+| Are datasets for IR-based bug localization techniques trustworthy? — Kim & Lee, **EMSE 2021** | Ground-truth quality (~18.6% of reports linked to non-buggy files). Supports our §6 threat. Lower severity. | §6 | ✅ |
+
+## Tier 5 — Classics (verified 2026-08-05)
 
 | Paper | Note | Status |
 |---|---|---|
-| **CrashLocator: Locating Crashing Faults Based on Crash Stacks** — Wu, Zhang, Cheung, Lyu, ISSTA 2014 | The project's namesake; call-graph expansion from crash stacks. **Verify authors/venue.** | ⚠️ |
-| **BugLocator** — Zhou, Zhang, Lo, "Where should the bugs be fixed?", ICSE 2012 | Canonical IR-based FL baseline. **Note:** the old `paper_draft.md` cited this as ISSTA with wrong authors — fix that. | ⚠️ |
-| BLUiR — Saha et al., ASE 2013 | Structured IR baseline used by LinuxFLBench. | ⚠️ |
-| Okapi BM25 — Robertson & Walker, SIGIR 1994 | Scoring function. | ⚠️ |
+| **CrashLocator: Locating Crashing Faults Based on Crash Stacks** — Rongxin Wu, Hongyu Zhang, Shing-Chi Cheung, **Sunghun Kim**, ISSTA 2014, doi:10.1145/2610384.2610386 | Call-graph expansion from crash stacks; ACM SIGSOFT Distinguished Paper. **Corrected:** the fourth author was previously listed as "Lyu" — that was wrong. It is **Sunghun Kim**. | ✅ |
+| **BugLocator** — Jian Zhou, Hongyu Zhang, David Lo, "Where should the bugs be fixed? More accurate information retrieval-based bug localization based on bug reports", **ICSE 2012, pp. 14–24** | Canonical IR-based FL baseline (rVSM + similar-bug evidence). Venue/authors confirmed. | ✅ |
+| **BLUiR** — Ripon K. Saha, Matthew Lease, Sarfraz Khurshid, Dewayne E. Perry, "Improving bug localization using structured information retrieval", **ASE 2013** | Structured IR baseline used by LinuxFLBench. Full author list confirmed. | ✅ |
+| Okapi BM25 — Robertson & Walker, SIGIR 1994, "Some simple effective approximations to the 2-Poisson model for probabilistic weighted retrieval" | Scoring function. Standard citation; confirm exact page range at typesetting time. | ✅ |
+| **AmaLgam** — Shaowei Wang, David Lo, "Version history, similar report, and structure: putting them together for improved bug localization", **ICPC 2014, pp. 53–63** | **The closest prior art to our method.** Must be cited prominently and conceded in the abstract. | ✅ |
 
 ---
 

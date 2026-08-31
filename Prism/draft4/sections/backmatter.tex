@@ -1,0 +1,68 @@
+\section*{Data Availability}
+
+All code, data and labels required to reproduce every number in this paper are
+available at \url{https://github.com/DevilHunter695/CommitSleuth}. %% TODO
+%% (author): archive a tagged release on Zenodo before submission and add
+%% its DOI here -- Elsevier expects a persistent, versioned archive
+%% alongside the live GitHub URL, not the GitHub URL alone.
+
+The artifact contains the commit-corpus builder with its pinned kernel SHA
+(\texttt{11028ab6}), the leakage detector, the 38 human-verified leakage labels,
+the code-blind baseline, the historical prior and fusion implementations, an
+independent verification suite of 24 assertions, and a single reproduction
+script that checks the candidate-set size before running and aborts on a
+mismatch. Reproduction requires no GPU, no API keys, no kernel build and no
+crash reproducers.
+
+The LinuxFLBench dataset and the published per-bug predictions we re-analyse are
+the property of their original authors~\citep{linuxflbench} and are obtained from
+their public release rather than redistributed here.
+
+\section*{Funding}
+
+This research received no external funding, and no grant, commercial or
+institutional sponsor influenced the study design, analysis, or reporting.
+
+\section*{Conflicts of Interest and Ethics}
+
+The authors declare no conflicts of interest. This study involves no human
+participants, no personal data, and no interaction with running systems. It
+re-analyses publicly released bug reports, published model predictions, and the
+public Linux kernel commit history. Bug reporters' names appear in the public
+Bugzilla records that constitute the benchmark; we neither extract nor analyse
+any attribute of the reporters, and no individual is identified in this paper.
+The one report quoted in \S\ref{sec:walkthrough} is cited by its public bug
+identifier only.
+
+\section*{Author Contributions}
+
+\textbf{K.\ Ayyella}: conceptualisation, methodology, software, formal analysis,
+investigation, data curation, validation, visualisation, writing --- original
+draft. \textbf{S.\ Bollavarapu}: supervision, methodology, validation, writing
+--- review and editing. Both authors read and approved the final manuscript.
+
+\section*{Use of Generative AI}
+
+% ---------------------------------------------------------------------------
+% This paragraph reflects how the AI assistant was actually used during this
+% project's development, to the best of the corresponding author's account.
+% Read it before submission and correct anything that does not match your own
+% recollection -- JSS requires this disclosure to be accurate, not generic.
+% ---------------------------------------------------------------------------
+A generative AI assistant (Anthropic Claude) was used substantially during the
+preparation of this manuscript and its accompanying analysis code. Its use
+spanned: drafting and revising prose throughout the manuscript; implementing
+the data-processing, statistical, and figure-generation scripts used to
+produce the reported numbers; assisting with literature search and reference
+verification; and assisting with \LaTeX{} formatting. The research questions,
+the choice of what to measure and how, the interpretation of results, and the
+decision to report the negative reciprocal-rank-fusion result and the
+region-concentration limitation in \S\ref{sec:transfer} rather than omit them
+were the corresponding author's, made under the supervising author's
+guidance. Every numeric value reported in this paper was cross-checked against
+an independently written verification suite (24 assertions, described in
+\S\ref{sec:artifacts}) that does not import the AI-assisted analysis code, so
+that no reported number depends solely on unverified AI-generated
+implementation. The corresponding author reviewed all AI-assisted output,
+takes responsibility for its correctness, and is prepared to explain and
+defend every claim, script, and number in this paper on that basis.

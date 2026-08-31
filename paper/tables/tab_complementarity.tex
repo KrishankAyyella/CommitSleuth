@@ -1,0 +1,15 @@
+\begin{table}[t]
+  \caption{R@10 by lexical reachability band on clean bugs. The lexical column is
+  $100/0/0$ by construction, since the bands are defined by lexical rank.}
+  \label{tab:complementarity}
+  \centering
+  \begin{tabular}{l r r r}
+    \toprule
+    Band & {$n$} & {Lexical (\%)} & {History (\%)} \\
+    \midrule
+    Lexical top 10       & 18 & 100.0 & 50.0 \\
+    Lexical 11--1000     & 56 &   0.0 & \bfseries 32.1 \\
+    Lexical beyond 1000  & 43 &   0.0 & \bfseries 11.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,67 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The preceding sections established four results. This section draws out what
+they imply for how the field measures progress and where effort should go next.
+
+\subsection{What a leaderboard number means on this benchmark}
+
+Roughly 14\% of LinuxFLBench reports name their own fix file, and systems score
+89.0\% on those against 35.1\% elsewhere (\S\ref{sec:leakage}). A single
+accuracy figure therefore mixes two very different populations.
+
+The consequence for system comparison is direct. When two systems are compared
+on aggregate accuracy alone, part of what is being compared is how much of the
+easy subset each happens to solve. That is not the quantity anyone intends to
+measure.
+
+Reporting accuracy separately for the two groups costs nothing beyond the
+labels, which we release, and it changes what the number means.
+
+\subsection{Why better reasoning has limited reach}
+
+Section~\ref{sec:dissociation} places a constraint on what further agent
+engineering can achieve, and the constraint is worth stating explicitly.
+
+Agents succeed where the report's vocabulary provides a route into the relevant
+region of the tree, and fail where it does not. Yet the files they finally
+choose sit far down the text ranking, so they are plainly not selecting by
+textual similarity. The consistent reading is that this similarity functions as
+an entry point rather than as a ranking criterion.
+
+If that reading is right, improving the reasoning that follows the entry point
+cannot help on the third of bugs that provide no entry point. That regime is
+where the residual error is concentrated. Progress there depends on supplying an
+alternative route into the tree, not on traversing an absent one more skilfully.
+
+\subsection{Why commit history is a reasonable alternative route}
+
+The history-based prior addresses that gap for a straightforward reason. Commit
+subjects describe symptoms and mechanisms in the vocabulary maintainers use,
+which overlaps the vocabulary of bug reports far more than file paths do. The
+signal requires only version control: no reproducer, no virtual machine, and no
+per-query cost.
+
+Its limitation is granularity. As \S\ref{sec:coarse} shows, it identifies
+neighbourhoods rather than files, which is why it complements agents instead of
+competing with them.
+
+The complementarity is measurable rather than assumed. The rank correlation
+between the two signals is $+0.178$, and the prior's recoveries concentrate
+where text matching has been exhausted.
+
+\subsection{Practical implications}
+
+For those constructing benchmarks, reports that name their own answer should be
+identified and results reported separately for the two groups. The sensitivity
+analysis in \S\ref{sec:leakage} indicates the conclusion is robust to how
+strictly that property is defined.
+
+For those building tools, appending a weak signal below an existing ranking is a
+low-risk way to use it, since the existing ranking cannot be degraded. The
+contrast with equal-weight rank fusion in \S\ref{sec:rrf}, which actively harmed
+the strongest system, shows this choice is not merely conservative.
+
+For practitioners, the ablation in \S\ref{sec:ablations} indicates that one year
+of history is nearly as useful as sixteen, so the approach does not depend on a
+long project lifetime.

@@ -1,0 +1,112 @@
+\section{Introduction}
+\label{sec:intro}
+
+A kernel developer receives a crash report. Somewhere among roughly 69{,}000
+files and 28 million lines is the one that must change. Finding it is called
+\emph{fault localization}, and every later step waits on it. kGym reports its
+strongest model resolving 0.72\% of crashes unaided and 5.38\% once told which
+files are buggy~\citep{kgym}; kAgent reports 65\% with correct file
+hints~\citep{kagent}. A system that cannot find the file never gets to fix it.
+
+Progress on the task appears rapid. On LinuxFLBench, a benchmark of 250 real
+kernel bugs, reported top-1 accuracy rises from 16.8\% for BM25 to 36.8\% for
+Agentless, 41.6\% for SWE-Agent, and 52.4\% for LinuxFL+~\citep{linuxflbench}.
+Read at face value, the trend says agents are getting better at understanding
+kernel bugs. This paper asks whether it supports that reading.
+
+\subsection{Two established reasons for caution}
+
+The information-retrieval literature has already identified two ways in which
+localization benchmarks mislead, both predating LLM agents.
+
+The first concerns reports that give the answer away. A report stating ``this
+panics in \texttt{dev\_ioctl.c}'' requires no localization, because the file is
+already named; answering it correctly demonstrates nothing about finding faults,
+yet it contributes to accuracy exactly as a hard case does. Kochhar et
+al.~\citep{kochhar2014} identified such reports as one of three biases distorting
+IR-based localization evaluation.
+
+The second concerns the opposite case. Many reports share almost no vocabulary
+with the file that must change, and Mills et al.~\citep{mills2018} showed that
+retrieval performs poorly on precisely those. A third concern, from Kim and
+Lee~\citep{kimlee2021}, is that ground truth can itself be wrong: across 41{,}754
+reports, roughly 18.6\% were linked to files not containing the fault. Together
+these mean a single accuracy figure can reflect properties of the benchmark
+rather than the ability of the system measured.
+
+\subsection{Why the question is open}
+
+All three findings were established for classical retrieval on Java, and there
+is a principled reason they might not transfer. An LLM agent does not compute
+text similarity: it opens files, follows references, runs searches, and reasons
+about what it reads. Such a system could plausibly be indifferent to whether a
+report contains a filename, in which case these biases are artifacts of an older
+technique and irrelevant to current work. That possibility has not been tested,
+and it matters, because the field is reporting leaderboard progress without
+controlling for either property.
+
+We test it where retrieval is hardest. The kernel offers a candidate set two
+orders of magnitude larger than the Java projects used originally, and its
+reports are crash dumps and mailing-list prose rather than structured issue
+entries. Rather than running agents ourselves, we re-analyse the per-bug
+predictions LinuxFLBench released for 16 published system configurations.
+
+\subsection*{Research questions}
+
+\begin{itemize}
+  \item \textbf{RQ1.} Do reports that name the faulty file inflate the measured
+        accuracy of LLM agents, as they do for classical retrieval?
+        (\S\ref{sec:leakage})
+  \item \textbf{RQ2.} Among the remaining reports, what determines whether an
+        agent succeeds? (\S\ref{sec:reachability})
+  \item \textbf{RQ3.} Do agents succeed by matching text?
+        (\S\ref{sec:dissociation})
+  \item \textbf{RQ4.} If text matching is the binding constraint, can a signal
+        that does not rely on it recover part of the failure regime?
+        (\S\ref{sec:method}--\S\ref{sec:results})
+\end{itemize}
+
+\subsection*{The central finding}
+
+RQ2 and RQ3 have answers that appear contradictory until read together. Agent
+success is strongly predicted by how easily the correct file can be found by
+text matching. Yet the files agents actually select sit far down that same text
+ranking. Both statements are measured directly; the reading we offer of their
+conjunction is the paper's main result: \textbf{text similarity plausibly
+functions as an entry point for exploration rather than as a ranking
+criterion.} We do not observe agents' intermediate steps, so this is our
+interpretation of the pattern rather than a direct trace of what an agent
+does --- see \S\ref{sec:threats} for what is measured versus inferred. Under
+that interpretation, agents depend on lexical similarity to begin searching
+and then proceed by other means; where no entry point exists, the reasoning
+that would have followed has nothing to act upon, which is what
+\S\ref{sec:method} sets out to address.
+
+\subsection*{What is new, and what is not}
+
+Two of our four findings replicate known results in a new setting. We state this
+before the findings appear rather than leaving a reviewer to discover it;
+Table~\ref{tab:contributions} classifies every claim.
+
+\input{tables/tab_contributions}
+
+\subsection*{Contributions}
+
+\begin{enumerate}
+  \item Evidence that Kochhar et al.'s bias~\citep{kochhar2014} persists for LLM
+        agents and is larger at kernel scale than originally reported
+        (\S\ref{sec:leakage}).
+  \item A characterization of how far the correct file sits from the report in a
+        text ranking and how strongly that distance predicts agent success,
+        extending Mills et al.~\citep{mills2018} from retrieval to agents
+        (\S\ref{sec:reachability}), with a localizer that never reads source
+        code quantifying how much accuracy requires none (\S\ref{sec:codeblind}).
+  \item The entry-point finding stated above (\S\ref{sec:dissociation}).
+  \item A prior mined from commit history, evaluated under a protocol preventing
+        it from reading the fixes it predicts, and combined with agent output so
+        that top-1 accuracy cannot fall
+        (\S\ref{sec:method}--\S\ref{sec:results}).
+  \item An artifact: the 874k-commit corpus builder, the detector, 38
+        human-verified labels, an independent verification suite, and
+        single-command reproduction (\S\ref{sec:artifacts}).
+\end{enumerate}

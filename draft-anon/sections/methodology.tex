@@ -1,0 +1,48 @@
+\section{Study Design}
+\label{sec:design}
+
+Our analyses re-use predictions that others have published rather than running
+agents ourselves. This section states what those predictions are, what we score
+them against, and how we established that our scoring is correct before drawing
+any conclusion from it.
+
+\paragraph{Benchmark}
+LinuxFLBench~\cite{linuxflbench} contains 250 Linux kernel bugs taken from
+Bugzilla. Each bug has a natural-language report and, as ground truth, the file
+or files modified by the patch that fixed it. The benchmark is not ours.
+
+\paragraph{Systems}
+For each bug, the benchmark releases the files that each system predicted. This
+covers SWE-Agent, Agentless, AutoCodeRover, and their LinuxFL+ variants across
+19 files, of which 16 are valid prediction files. The remaining three are
+retrieval intermediates with no ground truth and are excluded.
+
+\paragraph{Candidate set}
+A localizer must choose from every file it could plausibly name. We take that to
+be all 55{,}054 \texttt{.c} and \texttt{.h} files in the kernel tree at pinned
+commit \texttt{11028ab6}.
+
+Pinning matters more than it may appear. The candidate set determines every
+number in this paper, and checking out a different kernel revision would change
+all of them without producing any error. Our reproduction script therefore
+counts the candidate files and refuses to run if the count differs.
+
+\paragraph{Which bugs can be scored}
+A bug is scorable only if its ground-truth file exists in the pinned tree, which
+holds for 136 of the 250 bugs. Removing the reports that name their own answer
+(\S\ref{sec:leakage}) leaves 117. These two populations are not
+interchangeable, and each analysis below states which one it uses.
+
+\paragraph{Metrics}
+We report Recall@$\{1,5,10\}$ and MRR. Confidence intervals are paired bootstrap
+with 5{,}000 resamples at seed~0. A system that returns no prediction is scored
+as a miss rather than dropped, since dropping such cases would reward a system
+for declining to answer.
+
+\paragraph{Establishing that the pipeline is correct}
+Every claim in this paper depends on our scoring code, so we validated it before
+using it. Our pipeline reproduces four published numbers exactly: SWE-Agent
+41.6\%, Agentless 36.8\%, AutoCodeRover 38.8\%, and SWE-Agent+LinuxFL+ 52.4\%.
+A second implementation, written independently and sharing no code with the
+analysis scripts, confirms these through 24 assertions with zero failures
+(\S\ref{sec:artifacts}).

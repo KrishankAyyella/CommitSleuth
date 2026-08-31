@@ -1,0 +1,54 @@
+\section{Study Design}
+\label{sec:design}
+
+The previous section established that two known biases have not been tested for
+LLM agents. Measuring them requires per-bug predictions from published systems,
+a definition of what counts as a correct answer, and confidence that our scoring
+matches the scoring those systems were originally evaluated under. This section
+supplies all three.
+
+\paragraph{Benchmark}
+LinuxFLBench~\cite{linuxflbench} contains 250 Linux kernel bugs drawn from
+Bugzilla. Each bug provides a natural-language report and, as ground truth, the
+file or files modified by the patch that fixed it. The benchmark is not ours; we
+analyse results published on it.
+
+\paragraph{Systems analysed}
+For each bug the benchmark releases the files each system predicted. This covers
+SWE-Agent, Agentless, AutoCodeRover, and their LinuxFL+ variants across 19
+files, of which 16 are valid prediction files. The remaining three are retrieval
+intermediates with no ground truth and are excluded.
+
+\paragraph{Candidate set}
+A localizer must choose from every file it could plausibly name. We define that
+as all 55{,}054 \texttt{.c} and \texttt{.h} files in the kernel tree at pinned
+commit \texttt{11028ab6}.
+
+Pinning matters more than it may appear. The candidate set determines every
+number in this paper, and checking out a different kernel revision would change
+all of them silently, without producing any error. Our reproduction script
+therefore counts the candidate files and refuses to run if the count differs.
+
+\paragraph{Which bugs can be scored}
+A bug is scorable only if its ground-truth file exists in the pinned tree, which
+holds for 136 of the 250. Removing the reports that name their own answer, a
+procedure defined in \S\ref{sec:leakage}, leaves 117.
+
+These two populations are not interchangeable, and mixing them would make
+results incomparable. Each analysis below states which one it uses.
+
+\paragraph{Metrics}
+We report Recall@$\{1,5,10\}$ and MRR. Confidence intervals are paired bootstrap
+with 5{,}000 resamples at seed~0. A system returning no prediction is scored as
+a miss rather than dropped, because dropping such cases would reward a system
+for declining to answer.
+
+\paragraph{Establishing that our scoring is correct}
+Every claim in this paper depends on our scoring code, so we validated it before
+using it for anything else. Our pipeline reproduces four published numbers
+exactly: SWE-Agent 41.6\%, Agentless 36.8\%, AutoCodeRover 38.8\%, and
+SWE-Agent+LinuxFL+ 52.4\%.
+
+A second implementation, written independently and sharing no code with the
+analysis scripts, confirms these through 24 assertions with zero failures
+(\S\ref{sec:artifacts}). With the scoring established, we can turn to RQ1.

@@ -1,0 +1,19 @@
+\begin{table}[t]
+  \caption{Ablations of the historical prior, at the original 25\%
+  document-frequency cap. Values are relative to the baseline in the first row
+  and are not comparable to Table~\ref{tab:fusion}.}
+  \label{tab:ablation}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l r r}
+    \toprule
+    Configuration & R@1 (\%) & R@10 (\%) \\
+    \midrule
+    IDF, no decay (baseline)     & 10.3 & 27.4 \\
+    IDF + 1-year half-life       &  9.4 & \textbf{29.9} \\
+    Raw counts, no IDF           &  6.8 & 20.5 \\
+    Min.\ document frequency 3   &  8.5 & 24.8 \\
+    Only last 1 year of history  &  9.4 & \textbf{29.1} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

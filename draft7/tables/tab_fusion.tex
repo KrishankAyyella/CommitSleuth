@@ -1,0 +1,26 @@
+\begin{table*}[t]
+  \caption{Cascade fusion results on clean bugs ($n=117$). The agent ranking is
+  preserved and history candidates are appended below it, so R@1 cannot fall by
+  construction. Three systems improve with 95\% bootstrap intervals
+  excluding zero; the gain on the strongest system is borderline, its interval
+  touching zero, and is not claimed as significant.}
+  \label{tab:fusion}
+  \centering
+  \begin{tabular}{l r r c r r c c}
+    \toprule
+    \multirow{2}{*}{System}
+      & \multicolumn{2}{c}{Agent alone}
+      & \phantom{ab}
+      & \multicolumn{2}{c}{+ historical prior}
+      & \phantom{ab}
+      & \multirow{2}{*}{$\Delta$R@10 [95\% CI]} \\
+    \cmidrule{2-3}\cmidrule{5-6}
+      & {R@1 (\%)} & {R@10 (\%)} & & {R@1 (\%)} & {R@10 (\%)} & & \\
+    \midrule
+    SWE-Agent             & 25.6 & 47.0 & & 29.1 & \bfseries 58.1 & & $+11.1$\, [$+6.0$, $+17.1$] \\
+    Agentless             & 26.5 & 39.3 & & 26.5 & \bfseries 49.6 & & $+10.3$\, [$+5.1$, $+16.2$] \\
+    AutoCodeRover         & 25.6 & 35.9 & & 28.2 & \bfseries 51.3 & & $+15.4$\, [$+9.4$, $+22.2$] \\
+    SWE-Agent + LinuxFL+  & 39.3 & 70.9 & & 39.3 & \bfseries 73.5 & & $+2.6$\, [$+0.0$, $+6.0$] \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

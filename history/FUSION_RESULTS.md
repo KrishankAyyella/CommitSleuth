@@ -6,20 +6,25 @@ Reproduce: `python3 history/fusion_v2.py`
 
 ---
 
-## THE ANSWER: yes, significantly, on every system including the state of the art
+## THE ANSWER: yes for three systems; borderline on the state of the art
+
+*Numbers below are the current canonical values, regenerated from `history/prior.py` at the
+tuned df cap (0.2%) and verified against `RESULTS.md`. An earlier version of this file reported
+the pre-tuning run (56.4 / 47.9 / 47.0 / 74.4); those values are superseded — do not cite them.*
 
 ### Cascade fusion — agent ranking preserved, history appended below
 
 | System | R@1 | R@5 | R@10 | → R@1 | R@5 | **R@10** | ΔR@10 [95% CI] |
 |---|---|---|---|---|---|---|---|
-| SWE-Agent | 25.6% | 43.6% | 47.0% | 27.4% | 49.6% | **56.4%** | **+9.4** [+4.3,+15.4] ✓ |
-| Agentless | 26.5% | 37.6% | 39.3% | 26.5% | 41.0% | **47.9%** | **+8.5** [+4.3,+13.7] ✓ |
-| AutoCodeRover | 25.6% | 35.9% | 35.9% | 26.5% | 40.2% | **47.0%** | **+11.1** [+6.0,+17.1] ✓ |
-| **SWE-Agent + LinuxFL+ (SOTA)** | 39.3% | 66.7% | 70.9% | 39.3% | 68.4% | **74.4%** | **+3.4** [+0.9,+6.8] ✓ |
+| SWE-Agent | 25.6% | 43.6% | 47.0% | 29.1% | 49.6% | **58.1%** | **+11.1** [+6.0,+17.1] ✓ |
+| Agentless | 26.5% | 37.6% | 39.3% | 26.5% | 41.0% | **49.6%** | **+10.3** [+5.1,+16.2] ✓ |
+| AutoCodeRover | 25.6% | 35.9% | 35.9% | 28.2% | 43.6% | **51.3%** | **+15.4** [+9.4,+22.2] ✓ |
+| **SWE-Agent + LinuxFL+ (SOTA)** | 39.3% | 66.7% | 70.9% | 39.3% | 67.5% | **73.5%** | **+2.6** [+0.0,+6.0] borderline |
 
-**All four significant** (every CI excludes zero). Clean bugs only, n=117, paired bootstrap.
+**Three of four significant.** The SOTA gain is **borderline — its CI touches zero** and must not
+be described as significant. Clean bugs only, n=117, paired bootstrap.
 
-**R@1 cannot fall** — the agent's ranking is preserved verbatim and history is only appended below it. In practice R@1 slightly *rises* for two systems (25.6→27.4, 25.6→26.5), because history supplies an answer when the agent returned a short or empty list.
+**R@1 cannot fall** — the agent's ranking is preserved verbatim and history is only appended below it. In practice R@1 slightly *rises* for two systems (25.6→29.1, 25.6→28.2), because history supplies an answer when the agent returned a short or empty list.
 
 ### Standalone retriever — no agent, no LLM, no API cost
 
@@ -33,7 +38,7 @@ Reproduce: `python3 history/fusion_v2.py`
 Adding history to lexical: **ΔR@1 +11.1** [+5.1,+17.1] ✓ · **ΔR@10 +23.1** [+15.4,+30.8] ✓
 Adding history to lex+content: **ΔR@10 +23.9** [+16.2,+31.6] ✓
 
-A retriever that costs nothing per query reaches **47.9% R@10** — competitive with GPT-4o agents (47.0–56.4%) on the same bugs.
+A retriever that costs nothing per query reaches **47.9% R@10** — competitive with GPT-4o agents (35.9–47.0% unfused) on the same bugs.
 
 ---
 
@@ -50,7 +55,7 @@ That was a defect of the *fusion rule*, not the signal — the same run showed R
 ## Honest scope of the claim
 
 **What we can say:**
-- Historical priors add **significant recall** (+3.4 to +11.1 pp R@10) to four systems including SOTA, at zero precision cost and near-zero compute cost.
+- Historical priors add **significant recall** (+10.3 to +15.4 pp R@10) to three systems at zero precision cost and near-zero compute cost; on SOTA the gain is +2.6 pp and **borderline (CI touches zero)**.
 - They are **near-independent** of lexical retrieval (rank correlation +0.178) and rescue **19.6%** of bugs GPT-4o agents miss entirely.
 - A **fully offline** fused retriever reaches 47.9% R@10, competitive with GPT-4o agents on the same bugs.
 

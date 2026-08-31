@@ -1,0 +1,123 @@
+{
+  "n_clean": 117,
+  "zero_score_share_mean": 0.8041762570952096,
+  "conventions": {
+    "optimistic": {
+      "bands": [
+        {
+          "band": "top10",
+          "n": 21,
+          "share": 17.9,
+          "swe_r1": 42.9,
+          "hist_r10": 71.4
+        },
+        {
+          "band": "mid",
+          "n": 56,
+          "share": 47.9,
+          "swe_r1": 21.4,
+          "hist_r10": 42.9
+        },
+        {
+          "band": "far",
+          "n": 40,
+          "share": 34.2,
+          "swe_r1": 12.5,
+          "hist_r10": 15.0
+        }
+      ],
+      "dissociation": {
+        "sweagent_4o": {
+          "in_top10": 33.0,
+          "median_rank": 49.0
+        },
+        "agentless_4o": {
+          "in_top10": 29.9,
+          "median_rank": 72.0
+        },
+        "autocoderover_4o": {
+          "in_top10": 21.3,
+          "median_rank": 180.0
+        }
+      }
+    },
+    "average": {
+      "bands": [
+        {
+          "band": "top10",
+          "n": 18,
+          "share": 15.4,
+          "swe_r1": 44.4,
+          "hist_r10": 66.7
+        },
+        {
+          "band": "mid",
+          "n": 58,
+          "share": 49.6,
+          "swe_r1": 22.4,
+          "hist_r10": 46.6
+        },
+        {
+          "band": "far",
+          "n": 41,
+          "share": 35.0,
+          "swe_r1": 12.2,
+          "hist_r10": 14.6
+        }
+      ],
+      "dissociation": {
+        "sweagent_4o": {
+          "in_top10": 29.5,
+          "median_rank": 51.25
+        },
+        "agentless_4o": {
+          "in_top10": 27.8,
+          "median_rank": 77.0
+        },
+        "autocoderover_4o": {
+          "in_top10": 19.1,
+          "median_rank": 212.5
+        }
+      }
+    },
+    "pessimistic": {
+      "bands": [
+        {
+          "band": "top10",
+          "n": 18,
+          "share": 15.4,
+          "swe_r1": 44.4,
+          "hist_r10": 66.7
+        },
+        {
+          "band": "mid",
+          "n": 56,
+          "share": 47.9,
+          "swe_r1": 23.2,
+          "hist_r10": 46.4
+        },
+        {
+          "band": "far",
+          "n": 43,
+          "share": 36.8,
+          "swe_r1": 11.6,
+          "hist_r10": 16.3
+        }
+      ],
+      "dissociation": {
+        "sweagent_4o": {
+          "in_top10": 29.5,
+          "median_rank": 51.5
+        },
+        "agentless_4o": {
+          "in_top10": 27.8,
+          "median_rank": 78.0
+        },
+        "autocoderover_4o": {
+          "in_top10": 19.1,
+          "median_rank": 229.0
+        }
+      }
+    }
+  }
+}

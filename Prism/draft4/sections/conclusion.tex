@@ -1,0 +1,32 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Two concerns about how bug localization is evaluated were established a decade
+ago for classical retrieval on Java. We asked whether they still apply to LLM
+agents at kernel scale. They do, and more strongly: reports naming their own fix
+file inflate accuracy by 53.9 points across all 16 published configurations
+examined, and among the remaining reports success is governed by whether the
+correct file is reachable from the report by text alone --- a condition that
+fails for over a third of bugs.
+
+The mechanism is not what those results first suggest. Agents do not succeed by
+matching text; their selections sit at median rank 52 to 229 in the ranking that
+predicts their success. Text similarity gives them somewhere to start rather
+than something to rank by, and where that starting point is absent, better
+reasoning has nothing to act upon.
+
+Acting on that diagnosis, we mined commit history into a prior connecting
+reports to files through the words developers use when changing them. Scored
+under a cutoff that prevents it from reading the fixes it predicts, and appended
+below agent output so it cannot displace an agent's judgement, it improves
+top-10 recall by 10.3 to 15.4 points for three of four published systems; on the
+strongest the gain is 2.6 points with an interval touching zero. The prior finds
+the neighbourhood rather than the file, which is both why the improvement
+appears in recall and why it composes with agents rather than replacing them.
+
+The wider implication is methodological. A single accuracy figure, computed over
+a benchmark whose reports differ in whether they contain the answer, is a poor
+instrument for assessing code understanding. Separating the two populations is
+inexpensive, and the artifact accompanying this paper supplies the detector, the
+labels, the corpus, and an independent verification suite so that future systems
+on this benchmark can be assessed that way.

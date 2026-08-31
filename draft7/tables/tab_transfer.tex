@@ -1,0 +1,23 @@
+\begin{table}[t]
+  \caption{Leave-one-region-out cascade fusion, $\Delta$R@10 in points. Removing
+  any single small region leaves the gain intact. Removing \texttt{drivers/} ---
+  74\% of the clean bugs --- reduces it sharply on every system and eliminates it
+  on the strongest. Intervals are 95\% paired bootstrap; $\ast$ excludes zero.}
+  \label{tab:transfer}
+  \centering
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{l r r r r}
+    \toprule
+    Held out & SWE-Ag. & Agentless & AutoCR & LinuxFL+ \\
+    \midrule
+    (none), $n{=}117$      & $+11.1^\ast$ & $+10.3^\ast$ & $+15.4^\ast$ & $+2.6$ \\
+    \midrule
+    \texttt{fs}, $n{=}105$      & $+12.4^\ast$ & $+11.4^\ast$ & $+16.2^\ast$ & $+2.9$ \\
+    \texttt{arch}, $n{=}110$    & $+11.8^\ast$ & $+10.9^\ast$ & $+16.4^\ast$ & $+2.7$ \\
+    \texttt{net}, $n{=}111$     & $+10.8^\ast$ & $\phantom{0}+9.9^\ast$ & $+15.3^\ast$ & $+2.7$ \\
+    \texttt{mm}, $n{=}115$      & $+11.3^\ast$ & $+10.4^\ast$ & $+15.7^\ast$ & $+2.6$ \\
+    \midrule
+    \textbf{\texttt{drivers}}, $n{=}31$ & $\phantom{0}+3.2$ & $\phantom{0}+3.2$ & $\phantom{0}+9.7$ & $\phantom{0}+0.0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{abstract}
+Fault localization asks which of roughly 55{,}000 Linux kernel files must
+change to fix a bug report; LLM agents that read and reason about code are the
+strongest approach. We ask what these agents use to find the file, and supply
+a signal for when they cannot.
+
+Re-analysing 16 published configurations on LinuxFLBench (250 kernel bugs),
+measured accuracy is inflated: systems score 89.0\% when the report names the
+faulty file, versus 35.1\% otherwise, a 53.9-point gap in every
+configuration. Accuracy on the rest tracks text-matching difficulty, yet
+agents' own picks sit at median rank 52--229 in that same text ranking: it
+starts the search, not the choice.
+
+We build a signal independent of shared report--path vocabulary: a prior mined
+from 874{,}211 kernel commits, associating each file with the words used when
+changing it, scored using only commits preceding a bug's report.
+Appended below an agent's ranking, it cannot reduce top-1 accuracy;
+top-10 recall improves 10.3--15.4 points on three of four systems (intervals
+exclude zero), but on the strongest system the gain is 2.6 points, not
+significant, and top-1 is unchanged. The gain concentrates in
+\texttt{drivers/} (74\% of clean bugs), is not significant on the 31
+non-driver bugs, and generalization beyond this benchmark is untested. Rank fusion instead degrades top-1 accuracy on the strongest system, which is
+why we use a cascade. The method needs no GPU, API keys, kernel
+build, or crash reproducer, covering the full benchmark, not only its
+executable subset. Code, labels, and a verification suite are released.
+\end{abstract}

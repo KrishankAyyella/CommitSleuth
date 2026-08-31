@@ -1,0 +1,31 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The results above have three implications that do not follow from any one of
+them alone.
+
+\paragraph{A single accuracy figure is the wrong unit of comparison}
+Roughly 14\% of LinuxFLBench reports name their own fix file, and systems score
+89.0\% on those against 35.1\% elsewhere. When two systems are compared on
+aggregate accuracy, part of what is compared is how much of the easy subset each
+happens to solve --- which is not the quantity anyone intends to measure.
+Reporting the two groups separately costs nothing beyond the labels, which we
+release. The sensitivity analysis in \S\ref{sec:leakage} indicates the
+conclusion is robust to how strictly the property is defined.
+
+\paragraph{Reasoning improvements have a bounded reach}
+If text similarity supplies an entry point rather than a ranking criterion
+(\S\ref{sec:dissociation}), then improving the reasoning that follows the entry
+point cannot help on the third of bugs that provide none. That regime is where
+residual error concentrates. Progress there requires supplying an alternative
+route into the tree, not traversing an absent one more skilfully. This is a
+claim about where effort is productive, not about the quality of existing
+agents.
+
+\paragraph{Weak signals should be added conservatively}
+Appending a weak signal below an existing ranking cannot degrade it, whereas
+equal-weight rank fusion demonstrably can: it cost the strongest system 10.3
+points of top-1 (\S\ref{sec:rrf}). For practitioners, the ablations carry a
+second practical implication --- one year of history performs nearly as well as
+sixteen (\S\ref{sec:ablations}), so the approach does not require a long project
+lifetime.

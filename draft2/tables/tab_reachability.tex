@@ -1,0 +1,16 @@
+\begin{table}[t]
+  \caption{Agent accuracy by the lexical rank of the true file, on clean
+  reports. Accuracy falls monotonically as the file becomes unreachable.}
+  \label{tab:reachability}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l r r}
+    \toprule
+    Lexical rank & Bugs (\%) & SWE-Agent R@1 (\%) \\
+    \midrule
+    Top 10       & 17.9 & 42.9 \\
+    11--1000     & 47.9 & 21.4 \\
+    Beyond 1000  & \textbf{34.2} & \textbf{12.5} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

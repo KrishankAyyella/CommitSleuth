@@ -96,10 +96,10 @@ Between May 2025 and July 2026, six papers landed on kernel FL (LinuxFLBench/ACL
 
 | System | R@10 before | after | Δ [95% CI] |
 |---|---|---|---|
-| SWE-Agent | 47.0% | 56.4% | +9.4 [+4.3,+15.4] ✓ |
-| Agentless | 39.3% | 47.9% | +8.5 [+4.3,+13.7] ✓ |
-| AutoCodeRover | 35.9% | 47.0% | +11.1 [+6.0,+17.1] ✓ |
-| SWE-Agent + LinuxFL+ (SOTA) | 70.9% | 74.4% | +3.4 [+0.9,+6.8] ✓ |
+| SWE-Agent | 47.0% | 58.1% | +11.1 [+6.0,+17.1] ✓ |
+| Agentless | 39.3% | 49.6% | +10.3 [+5.1,+16.2] ✓ |
+| AutoCodeRover | 35.9% | 51.3% | +15.4 [+9.4,+22.2] ✓ |
+| SWE-Agent + LinuxFL+ (SOTA) | 70.9% | 73.5% | +2.6 [+0.0,+6.0] borderline (CI touches 0) |
 
 Standalone retriever (no LLM, no API cost): lex+content+history = **18.8% R@1 / 47.9% R@10** vs lexical alone 4.3% / 17.9%.
 

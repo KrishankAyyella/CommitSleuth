@@ -1,0 +1,169 @@
+%% ---------------------------------------------------------------------------
+%%  Diagnosing and Mitigating Lexical Blind Spots in LLM-Based Fault
+%%  Localization for the Linux Kernel
+%%
+%%  Target venue: Journal of Systems and Software (Elsevier)
+%%
+%%  Build:  pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
+%%
+%%  The document targets Elsevier's elsarticle class. Where elsarticle.cls is
+%%  not installed (as in this sandbox) the preamble falls back to a plain
+%%  single-column article with equivalent title-page markup, so the source
+%%  always compiles; the fallback is for local checking only. Elsevier's
+%%  Editorial Manager typesets from the .tex/.bib source directly, so
+%%  elsarticle.cls does not have to be present locally as long as the source
+%%  itself is unambiguous -- open this project in Overleaf (which ships
+%%  elsarticle.cls) for a true preview before submission.
+%%
+%%  Citation style: author--year via natbib (\citep), per JSS's Guide for
+%%  Authors. All in-text citations were converted from IEEEtran's numeric
+%%  style on 19 Aug 2026; re-read the prose near each \citep for phrasing that
+%%  assumed a numeric bracket (e.g. "the technique of [12]") before
+%%  submission -- the conversion was mechanical and did not rewrite sentences.
+%% ---------------------------------------------------------------------------
+
+\newif\ifels
+\IfFileExists{elsarticle.cls}{\elstrue}{\elsfalse}
+
+\ifels
+  % elsarticle's "authoryear" class option loads natbib internally with the
+  % correct [round,authoryear] options and wires up author-year citation
+  % commands -- do NOT \usepackage{natbib} separately below, or LaTeX raises
+  % "Option clash for package natbib" because it would be loaded twice with
+  % conflicting options ([numbers] from the class default, then
+  % [round,authoryear] from us).
+  \documentclass[preprint,12pt,authoryear]{elsarticle}
+  \usepackage{lineno}
+  \modulolinenumbers[5]
+\else
+  \documentclass[11pt,letterpaper]{article}
+  \usepackage[margin=1in]{geometry}
+  \usepackage{times}
+  \renewcommand{\baselinestretch}{1.15}
+  % Minimal shims so the body text and title block are class-agnostic.
+  \newcommand{\corref}[1]{$^{*}$}
+  \newcommand{\cortext}[2]{}
+  \newcommand{\ead}[1]{\par\small\textit{Email address:} \texttt{#1}}
+  \newcommand{\fnref}[1]{}
+\fi
+
+% --- encoding & fonts -------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% --- maths ------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- tables -----------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{multirow}
+
+% --- graphics ---------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% --- citations (author--year, per JSS Guide for Authors) --------------------
+% Under elsarticle, the [authoryear] class option above already loads natbib
+% with the right options -- loading it again here is what caused the option
+% clash. Only load it ourselves in the plain-article fallback branch.
+\ifels\else
+  \usepackage[round,authoryear]{natbib}
+  \bibpunct{(}{)}{;}{a}{}{,}
+\fi
+
+% --- text -------------------------------------------------------------------
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% --- housekeeping -----------------------------------------------------------
+\hyphenation{Auto-Code-Rover Linux-FL-Bench}
+
+% Percent sign used in running prose and table headers.
+\newcommand{\pc}{\%}
+
+\begin{document}
+
+\ifels
+% ---------------------------------------------------------------------------
+% elsarticle does NOT use plain \title/\author + \maketitle -- that is an
+% article-class idiom. Every piece of front matter (title, authors, address,
+% abstract, keywords) belongs inside \begin{frontmatter}...\end{frontmatter};
+% elsarticle typesets the title block itself at \end{frontmatter}. Mixing the
+% two idioms (as an earlier pass here did) leaves elsarticle's own
+% frontmatter machinery never triggered, which is what was producing the
+% broken margins/spacing: everything after the abstract was flowing through
+% layout parameters the class never got the chance to set up correctly.
+% ---------------------------------------------------------------------------
+\begin{frontmatter}
+
+\title{Diagnosing and Mitigating Lexical Blind Spots in\\
+LLM-Based Fault Localization for the Linux Kernel}
+
+\author[mpstme]{Krishank Ayyella\corref{cor1}}
+\ead{krishankayella001@gmail.com}
+\author[mpstme]{Swarnalata Bollavarapu}
+\address[mpstme]{Mukesh Patel School of Technology Management \& Engineering
+(MPSTME), SVKM's NMIMS University, Bhakti Vedant Swami Marg, Near Cooper
+Hospital, JVPD Scheme, Vile Parle (West), Mumbai, Maharashtra 400056, India}
+\cortext[cor1]{Corresponding author.}
+
+\input{sections/abstract}
+
+\begin{keyword}
+software fault localization \sep large language model agents \sep
+benchmark validity \sep empirical software engineering \sep
+information retrieval \sep mining software repositories \sep Linux kernel
+\end{keyword}
+
+\end{frontmatter}
+
+\else
+
+\title{Diagnosing and Mitigating Lexical Blind Spots in\\
+LLM-Based Fault Localization for the Linux Kernel}
+
+\author{Krishank Ayyella\corref{cor1} \and Swarnalata Bollavarapu\\[4pt]
+\small Mukesh Patel School of Technology Management \& Engineering (MPSTME),
+SVKM's NMIMS University,\\
+\small Bhakti Vedant Swami Marg, Near Cooper Hospital, JVPD Scheme, Vile
+Parle (West), Mumbai, Maharashtra 400056, India\\
+\ead{krishankayella001@gmail.com}}
+\date{}
+
+\maketitle
+
+\input{sections/abstract}
+
+\begin{center}
+\parbox{0.9\textwidth}{\small\noindent\textbf{Keywords:} software fault
+localization; large language model agents; benchmark validity; empirical
+software engineering; information retrieval; mining software repositories;
+Linux kernel}
+\end{center}
+\vspace{6pt}
+
+\fi
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methodology}
+\input{sections/diagnosis}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/threats}
+\input{sections/conclusion}
+\input{sections/backmatter}
+
+% elsarticle's own author-year bibliography style formats references the way
+% JSS actually typesets them; plainnat is a reasonable stand-in only in the
+% no-elsarticle fallback branch.
+\ifels
+  \bibliographystyle{elsarticle-harv}
+\else
+  \bibliographystyle{plainnat}
+\fi
+\bibliography{references}
+
+\end{document}

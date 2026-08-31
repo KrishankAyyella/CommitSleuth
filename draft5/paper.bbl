@@ -1,0 +1,174 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2025)]{locagent}
+Zhaoling Chen et~al.
+\newblock {LocAgent}: Graph-guided {LLM} agents for code localization.
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, 2025.
+\newblock \doi{10.48550/arXiv.2503.09089}.
+\newblock arXiv:2503.09089.
+
+\bibitem[Gururangan et~al.(2018)Gururangan, Swayamdipta, Levy, Schwartz,
+  Bowman, and Smith]{gururangan2018}
+Suchin Gururangan, Swabha Swayamdipta, Omer Levy, Roy Schwartz, Samuel~R.
+  Bowman, and Noah~A. Smith.
+\newblock Annotation artifacts in natural language inference data.
+\newblock In \emph{Proceedings of the Conference of the North American Chapter
+  of the Association for Computational Linguistics (NAACL-HLT)}, pages
+  107--112, 2018.
+\newblock \doi{10.18653/v1/N18-2017}.
+
+\bibitem[Huang et~al.(2026)Huang, Mathai, Yu, Nogikh, Maniatis,
+  Ivan{\v{c}}i{\'c}, Wu, Kaffes, Yang, and Ray]{livekbench}
+Chenxi Huang, Alex Mathai, Feiyang Yu, Aleksandr Nogikh, Petros Maniatis,
+  Franjo Ivan{\v{c}}i{\'c}, Eugene Wu, Kostis Kaffes, Junfeng Yang, and
+  Baishakhi Ray.
+\newblock Outrunning {LLM} cutoffs: A live kernel crash resolution benchmark
+  for all, 2026.
+
+\bibitem[Kim and Lee(2021)]{kimlee2021}
+Misoo Kim and Eunseok Lee.
+\newblock Are datasets for information retrieval-based bug localization
+  techniques trustworthy?
+\newblock \emph{Empirical Software Engineering}, 26\penalty0 (3):\penalty0 35,
+  2021.
+\newblock \doi{10.1007/s10664-021-09946-8}.
+
+\bibitem[Kochhar et~al.(2014)Kochhar, Tian, and Lo]{kochhar2014}
+Pavneet~Singh Kochhar, Yuan Tian, and David Lo.
+\newblock Potential biases in bug localization: Do they matter?
+\newblock In \emph{Proceedings of the 29th ACM/IEEE International Conference on
+  Automated Software Engineering (ASE)}, pages 803--814. ACM, 2014.
+\newblock \doi{10.1145/2642937.2642997}.
+
+\bibitem[Mathai et~al.(2025)Mathai, Huang, Ma, Kim, Mitchell, Nogikh, Maniatis,
+  Ivan{\v{c}}i{\'c}, Yang, and Ray]{kagent}
+Alex Mathai, Chenxi Huang, Suwei Ma, Jihwan Kim, Hailie Mitchell, Aleksandr
+  Nogikh, Petros Maniatis, Franjo Ivan{\v{c}}i{\'c}, Junfeng Yang, and
+  Baishakhi Ray.
+\newblock {kAgent}: An execution-guided crash resolution agent for the linux
+  kernel, 2025.
+
+\bibitem[Mathai et~al.(2024)]{kgym}
+Alex Mathai et~al.
+\newblock {KGym}: A platform and dataset to benchmark large language models on
+  linux kernel crash resolution.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2024.
+\newblock \doi{10.48550/arXiv.2407.02680}.
+\newblock arXiv:2407.02680.
+
+\bibitem[Mills et~al.(2018)Mills, Pantiuchina, Parra, Bavota, and
+  Haiduc]{mills2018}
+Chris Mills, Jevgenija Pantiuchina, Esteban Parra, Gabriele Bavota, and Sonia
+  Haiduc.
+\newblock Are bug reports enough for text retrieval-based bug localization?
+\newblock In \emph{Proceedings of the IEEE International Conference on Software
+  Maintenance and Evolution (ICSME)}, pages 381--392. IEEE, 2018.
+\newblock \doi{10.1109/ICSME.2018.00046}.
+
+\bibitem[Park et~al.(2026)Park, Kang, Jeon, and Hwang]{autokfl}
+JungWoo Park, Minju Kang, Seungho Jeon, and Seong~Oun Hwang.
+\newblock {AUTOKFL}: Linux kernel fault localization via {ReAct}-based
+  multi-agent framework with dynamic crash reproduction.
+\newblock \emph{Sensors}, 26\penalty0 (13):\penalty0 4129, 2026.
+\newblock \doi{10.3390/s26134129}.
+\newblock Received 3 May 2026; accepted 26 June 2026; published 30 June 2026.
+
+\bibitem[Qin et~al.(2024)]{agentfl}
+Yihao Qin et~al.
+\newblock {AgentFL}: Scaling {LLM}-based fault localization to project-level
+  context, 2024.
+
+\bibitem[Reddy et~al.(2025)Reddy, Suresh, Doo, Liu, Nguyen, Zhou, Yavuz, Xiong,
+  Ji, and Joty]{swerank}
+Revanth~Gangi Reddy, Tarun Suresh, JaeHyeok Doo, Ye~Liu, Xuan~Phi Nguyen,
+  Yingbo Zhou, Semih Yavuz, Caiming Xiong, Heng Ji, and Shafiq Joty.
+\newblock {SweRank}: Software issue localization with code ranking, 2025.
+
+\bibitem[Shehada et~al.(2025)Shehada, Feng, Kumfert, Wu, Iyer, Ding, and
+  Qian]{rgym}
+Kareem Shehada, Wyatt~D. Feng, Gryphon Kumfert, Yifan Wu, Adithya Iyer,
+  Yangruibo Ding, and Zhiyun Qian.
+\newblock Rethinking kernel program repair: Benchmarking and enhancing {LLMs}
+  with {RGym}, 2025.
+
+\bibitem[Sisman and Kak(2012)]{sisman2012}
+Bunyamin Sisman and Avinash~C. Kak.
+\newblock Incorporating version histories in information retrieval based bug
+  localization.
+\newblock In \emph{Proceedings of the 9th IEEE Working Conference on Mining
+  Software Repositories (MSR)}, pages 50--59. IEEE, 2012.
+\newblock \doi{10.1109/MSR.2012.6224299}.
+
+\bibitem[Wang et~al.(2026{\natexlab{a}})Wang, Yu, Pang, Zhao, Chen, Jiang, and
+  Wang]{cohiker}
+Haichi Wang, Ruiguo Yu, Yesong Pang, Yingquan Zhao, Junjie Chen, Jiajun Jiang,
+  and Zan Wang.
+\newblock Towards better linux kernel fault localization: Leveraging
+  contrastive reasoning and hierarchical context analysis.
+\newblock In \emph{Proceedings of the IEEE/ACM 48th International Conference on
+  Software Engineering (ICSE)}, 2026{\natexlab{a}}.
+\newblock \doi{10.1145/3744916.3787792}.
+\newblock arXiv:2607.00562.
+
+\bibitem[Wang and Lo(2014)]{amalgam2014}
+Shaowei Wang and David Lo.
+\newblock Version history, similar report, and structure: Putting them together
+  for improved bug localization.
+\newblock In \emph{Proceedings of the 22nd International Conference on Program
+  Comprehension (ICPC)}, pages 53--63. ACM, 2014.
+\newblock \doi{10.1145/2597008.2597148}.
+
+\bibitem[Wang et~al.(2026{\natexlab{b}})Wang, Wang, Wang, Wang, and
+  Chen]{kerneldiag}
+Weijing Wang, Zan Wang, Dong Wang, Haichi Wang, and Junjie Chen.
+\newblock {KernelDiag}: Agent-based root cause diagnosis for kernel crashes,
+  2026{\natexlab{b}}.
+
+\bibitem[Xia et~al.(2024)Xia, Deng, Dunn, and Zhang]{agentless}
+Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
+\newblock Agentless: Demystifying {LLM}-based software engineering agents,
+  2024.
+
+\bibitem[Ye et~al.(2014)Ye, Bunescu, and Liu]{ye2014}
+Xin Ye, Razvan Bunescu, and Chang Liu.
+\newblock Learning to rank relevant files for bug reports using domain
+  knowledge.
+\newblock In \emph{Proceedings of the 22nd ACM SIGSOFT International Symposium
+  on Foundations of Software Engineering (FSE)}, pages 689--699. ACM, 2014.
+\newblock \doi{10.1145/2635868.2635874}.
+\newblock Extended as ``Mapping Bug Reports to Relevant Files: A Ranking Model,
+  a Fine-Grained Benchmark, and Feature Evaluation'', IEEE TSE, 2016.
+
+\bibitem[Yu et~al.(2025)]{orcaloca}
+Zhongming Yu et~al.
+\newblock {OrcaLoca}: An {LLM} agent framework for software issue localization.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning (ICML)}, 2025.
+\newblock \doi{10.48550/arXiv.2502.00350}.
+\newblock arXiv:2502.00350.
+
+\bibitem[Zhou et~al.(2012)Zhou, Zhang, and Lo]{buglocator2012}
+Jian Zhou, Hongyu Zhang, and David Lo.
+\newblock Where should the bugs be fixed? more accurate information
+  retrieval-based bug localization based on bug reports.
+\newblock In \emph{Proceedings of the 34th International Conference on Software
+  Engineering (ICSE)}, pages 14--24. IEEE, 2012.
+\newblock \doi{10.1109/ICSE.2012.6227210}.
+
+\bibitem[Zhou et~al.(2026)]{linuxflbench}
+Xu~Zhou et~al.
+\newblock Benchmarking and enhancing {LLM} agents in localizing linux kernel
+  bugs.
+\newblock In \emph{Proceedings of the Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, 2026.
+\newblock \doi{10.18653/v1/2026.acl-long.862}.
+\newblock arXiv:2505.19489.
+
+\end{thebibliography}

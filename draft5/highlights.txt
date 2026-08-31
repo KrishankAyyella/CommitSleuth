@@ -1,0 +1,14 @@
+Highlights
+==========
+JSS requires this as a separate file at submission: 3-5 bullet points,
+85 characters maximum each (including spaces), summarizing the core
+results of the paper in plain language, no citations or abbreviations
+that haven't been defined. Copy these five lines as-is into the
+"Highlights" upload slot in Editorial Manager (or into a one-page Word
+file, if Editorial Manager insists on a specific file type).
+
+- LLM fault localization: 89.0% accurate when reports leak the file, vs 35.1%
+- All 16 published system configurations show the same 53.9-point leakage gap
+- Agents pick files ranked median 52-229 by text match, trailing plain search
+- A commit-history word prior lifts top-10 recall 10.3-15.4 pts, top-1 safe
+- No GPU, API keys, kernel build, or crash reproducer; covers full benchmark

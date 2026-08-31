@@ -89,6 +89,6 @@ No API keys, no GPUs, no kernel builds, no reproducers. **Anyone can rerun this 
 
 GPT's advice is right and the data now supports it precisely:
 
-> **Claim:** a temporally-safe historical prior, mined from commit messages, is complementary to lexical and agent-based retrieval, and adds significant **recall** (+3.4 to +11.1 pp R@10 across four systems including SOTA) at zero precision cost and near-zero compute cost.
+> **Claim:** a temporally-safe historical prior, mined from commit messages, is complementary to lexical and agent-based retrieval, and adds significant **recall** (+10.3 to +15.4 pp R@10 across three systems; +2.6 pp and borderline on SOTA) at zero precision cost and near-zero compute cost.
 
 **Not** "we beat SOTA." The prior is coarse by construction (67.5% subsystem vs 27.4% file), which is *why* the contribution is recall — and we can now prove that rather than assert it.

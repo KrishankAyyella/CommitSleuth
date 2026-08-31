@@ -1,0 +1,29 @@
+\begin{table}[t]
+  \caption{Ablations of the historical prior. The upper block varies term
+  weighting and history window at the original 25\% document-frequency cap; its
+  values are relative to the baseline in its first row and are not comparable to
+  Table~\ref{tab:fusion}. The lower block varies corpus and cap together, and
+  isolates which of the two the benefit belongs to.}
+  \label{tab:ablation}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l r r}
+    \toprule
+    Configuration & R@1 (\%) & R@10 (\%) \\
+    \midrule
+    \multicolumn{3}{l}{\itshape Term weighting and history window (25\% cap)} \\
+    IDF, no decay (baseline)     & 10.3 & 27.4 \\
+    IDF + 1-year half-life       &  9.4 & \textbf{29.9} \\
+    Raw counts, no IDF           &  6.8 & 20.5 \\
+    Min.\ document frequency 3   &  8.5 & 24.8 \\
+    Only last 1 year of history  &  9.4 & \textbf{29.1} \\
+    \midrule
+    \multicolumn{3}{l}{\itshape Corpus and cap} \\
+    Subjects, 25\% cap           & 10.3 & 28.2 \\
+    Full messages, $\le$8 terms, 25\% cap  &  3.4 & 21.4 \\
+    Full messages, $\le$30 terms, 25\% cap &  2.6 & 17.1 \\
+    Subjects, 0.2\% cap          & \textbf{17.1} & \textbf{38.5} \\
+    Full messages, 0.2\% cap     & \textbf{17.1} & \textbf{38.5} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

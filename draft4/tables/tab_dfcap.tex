@@ -1,0 +1,20 @@
+\begin{table}[t]
+  \caption{Document-frequency cap selected on the earlier 60\% of bugs and
+  evaluated on the later 40\% ($n=47$), never seen during selection. Only the
+  R@1 improvement is significant.}
+  \label{tab:dfcap}
+  \centering
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l r r r r}
+    \toprule
+    Configuration & R@1 & R@5 & R@10 & MRR \\
+    \midrule
+    Original cap (25\%)  &  8.5 & 19.1 & 27.7 & 0.147 \\
+    Tuned cap (0.2\%)    & \textbf{21.3} & 25.5 & 31.9 & \textbf{0.249} \\
+    \midrule
+    $\Delta$             & \textbf{+12.8} & +6.4$^{\dagger}$ & +4.3$^{\dagger}$ & \\
+    \bottomrule
+    \multicolumn{5}{l}{\footnotesize 95\% CI on $\Delta$R@1: $[+4.3, +23.4]$.
+      $^{\dagger}$not significant.}
+  \end{tabular}
+\end{table}

@@ -1,0 +1,102 @@
+%% ---------------------------------------------------------------------------
+%%  What Do LLM Agents Actually Localize in the Linux Kernel?
+%%  Classical Bug-Localization Biases at Kernel Scale, and a
+%%  Temporally-Safe Historical Prior
+%%
+%%  Build:  latexmk -pdf paper.tex
+%%  (or)    pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
+%%
+%%  The document targets IEEEtran (conference mode). Where IEEEtran.cls is not
+%%  installed the preamble falls back to a two-column article so the source
+%%  always compiles; the fallback is for local checking only, and camera-ready
+%%  output should be produced with IEEEtran.
+%% ---------------------------------------------------------------------------
+
+\newif\ifieee
+\IfFileExists{IEEEtran.cls}{\ieeetrue}{\ieeefalse}
+
+\ifieee
+  \documentclass[conference]{IEEEtran}
+\else
+  \documentclass[10pt,twocolumn,letterpaper]{article}
+  \usepackage[margin=0.75in]{geometry}
+  \usepackage{times}
+  % Minimal shims so the body text is class-agnostic.
+  \newenvironment{IEEEkeywords}{\par\vspace{2pt}\noindent\textbf{Keywords---}}{\par}
+  \newcommand{\IEEEauthorblockN}[1]{#1\\}
+  \newcommand{\IEEEauthorblockA}[1]{\small #1}
+\fi
+
+% --- encoding & fonts -------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% --- maths ------------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- tables -----------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{multirow}
+
+% --- graphics ---------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% --- text -------------------------------------------------------------------
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% --- housekeeping -----------------------------------------------------------
+\hyphenation{Auto-Code-Rover Linux-FL-Bench}
+
+% Percent sign used in running prose and table headers.
+\newcommand{\pc}{\%}
+
+\begin{document}
+
+\title{What Do LLM Agents Actually Localize in the Linux Kernel?\\
+\large Classical Bug-Localization Biases at Kernel Scale, and a
+Temporally-Safe Historical Prior}
+
+\ifieee
+\author{
+\IEEEauthorblockN{Krishank Ayyella}
+\IEEEauthorblockA{\textit{Mukesh Patel School of Technology Management \& Engineering}\\
+\textit{NMIMS University}, Mumbai, India}
+\and
+\IEEEauthorblockN{Swarnalata Bollavarapu}
+\IEEEauthorblockA{\textit{Department of Computer Engineering}\\
+\textit{MPSTME, NMIMS University}, Mumbai, India}
+}
+\else
+\author{Krishank Ayyella \and Swarnalata Bollavarapu\\
+MPSTME, NMIMS University, Mumbai, India}
+\date{}
+\fi
+
+\maketitle
+
+\input{sections/abstract}
+
+\begin{IEEEkeywords}
+fault localization, Linux kernel, LLM agents, benchmark validity,
+information retrieval, mining software repositories
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methodology}
+\input{sections/diagnosis}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/threats}
+\input{sections/conclusion}
+
+% IEEEtran.bst ships with the IEEEtran bundle; fall back to a stock style when
+% the bundle is absent so the source still builds for local checking.
+\IfFileExists{IEEEtran.bst}{\bibliographystyle{IEEEtran}}{\bibliographystyle{plain}}
+\bibliography{references}
+
+\end{document}

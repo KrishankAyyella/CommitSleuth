@@ -1,0 +1,39 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Two concerns about how bug localization is evaluated were established a decade
+ago for classical retrieval on Java projects. We asked whether they still apply
+to LLM agents working at kernel scale. They do, and more strongly.
+
+Reports that name their own fix file inflate accuracy by 53.9 points, a gap
+present in all 16 published configurations we examined. Among the remaining
+reports, success is governed by whether the correct file can be reached from the
+report by text alone, which fails for a third of bugs. A localizer that never
+opens a source file recovers 42.9\% of one agent's top-1 accuracy.
+
+Agents do not overcome this by matching text. Their selections sit at median
+rank 46 to 111 in the ranking that predicts whether they will succeed. Text
+similarity appears to give them somewhere to start rather than something to rank
+by, and where that starting point is absent, better reasoning has nothing to act
+upon.
+
+Acting on that diagnosis, we mined commit history into a prior connecting
+reports to files through the words developers use when changing them, rather
+than through file paths. Scored under a cutoff preventing it from reading the
+fixes it predicts, and appended below agent output so that it cannot displace an
+agent's own judgement, it improves top-10 recall by 10.3 to 15.4 points for
+three of four published systems. On the strongest system the gain is 2.6 points
+with an interval touching zero.
+
+The prior is coarse: it finds the neighbourhood rather than the file. That is
+both why the improvement appears in recall and why it composes with agents
+rather than replacing them.
+
+The wider implication concerns measurement. A single accuracy figure, computed
+over a benchmark whose reports differ in whether they contain the answer, is a
+poor instrument for assessing code understanding, and the field's reported
+trajectory is partly a trajectory over a favourable subset. Separating the two
+populations is inexpensive and changes what the numbers mean. The artifact
+accompanying this paper supplies the detector, the labels, the corpus, and an
+independent verification suite so that this separation can be applied to future
+systems on this benchmark.

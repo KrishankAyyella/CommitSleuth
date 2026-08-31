@@ -1,0 +1,63 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\subsection{Construct validity}
+
+Two of our four findings are replications. Sections~\ref{sec:leakage}
+and~\ref{sec:reachability} re-establish Kochhar et al.~\cite{kochhar2014} and
+Mills et al.~\cite{mills2018} in a new regime. We present them as such. Their
+value lies in the transfer to LLM agents not being obvious beforehand, and in
+the effect proving larger here than in the original setting.
+
+The underlying technique in \S\ref{sec:method} is likewise
+established~\cite{sisman2012, buglocator2012, ye2014, amalgam2014}. Our claims
+are the kernel application, the combination with agent output, the
+temporal-safety protocol, and the diagnosis that motivates them.
+
+Ground truth is the set of files touched by the fixing commit, which need not be
+the set of files containing the fault~\cite{kimlee2021}. This limitation applies
+to our evaluation exactly as it applies to the benchmark's own.
+
+\subsection{Internal validity}
+
+The detector's precision on the 38 flagged reports is 89.5\%, and its recall is
+unmeasured. As argued in \S\ref{sec:leakage}, missed leaks land in the clean
+group and shrink the measured gap, so recall errors bias the estimate downward
+and the reported figure is a lower bound.
+
+Accuracy declines across report eras, which might suggest contamination of model
+training data. We do not draw that conclusion. The \texttt{drivers/} share rises
+across the same eras (67.6\%, 70.9\%, 93.1\%) and the most recent bucket
+contains only 29 bugs. The confound runs against the trend rather than producing
+it, but a clean test requires bugs postdating the models' training cutoff, which
+this benchmark does not supply. We report the observation as suggestive only.
+
+\subsection{External validity}
+
+All results come from a single benchmark, and we make no claim beyond it and the
+codebase it targets. Cross-benchmark generalization is untested and is the
+principal limitation of this work. The method's dependence on the kernel's
+commit-subject discipline, established in \S\ref{sec:ablations}, is a specific
+reason to expect that behaviour on other projects may differ.
+
+\subsection{Statistical validity}
+
+The evaluable population is 136 bugs, of which 117 are clean and 47 held out. We
+report confidence intervals throughout for this reason.
+
+Subgroup analyses are correspondingly weak. Per-subsystem improvements are
+$+10.5$ for \texttt{drivers}, $+8.3$ for \texttt{fs}, and $+16.7$ for
+\texttt{net}, while \texttt{arch} contains 7 bugs and shows $+0.0$; we do not
+interpret the last. The held-out hyperparameter result rests on 6 bugs helped
+and none harmed.
+
+The improvement on the strongest system is borderline, with an interval touching
+zero, and top-1 on that system is unchanged.
+
+\subsection{Scope of the corpus}
+
+The prior uses commit subjects only. Diffs are unexploited, and admission rules
+for body text beyond the first-$N$-terms variant of \S\ref{sec:ablations} are
+untested. The ablation sweeps run at the original document-frequency cap, so
+their absolute values are not comparable to the tuned configuration used in
+\S\ref{sec:cascade}.

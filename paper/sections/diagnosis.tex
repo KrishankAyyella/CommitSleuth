@@ -1,0 +1,256 @@
+\section{RQ1: Do Reports That Name the Answer Inflate Accuracy?}
+\label{sec:leakage}
+
+\paragraph{Question}
+When a bug report already names the file that must change, does that inflate the
+accuracy reported for LLM agents?
+
+\paragraph{Why it matters}
+If it does, then a single accuracy figure blends two populations: cases
+requiring localization and cases requiring only that the system copy a filename
+out of the report. Comparisons between systems would then depend partly on how
+much of the easy population each happens to solve. Kochhar et
+al.~\cite{kochhar2014} demonstrated exactly this for classical retrieval;
+whether it survives the move to systems that read and reason about code is what
+we test.
+
+\paragraph{Hypothesis}
+The bias does \emph{not} persist. An agent that opens files and follows
+references has no obvious reason to care whether the report contains a filename,
+so a reasoning-based system might be expected to perform similarly on both
+groups.
+
+\paragraph{Setup: identifying the reports}
+We test whether a report contains the ground-truth path, its basename, or a
+distinctive stem from the filename. A stem counts as distinctive when it is
+compound or at least eight characters and is not a generic word. This flags 38
+of the 250 reports.
+
+\paragraph{Setup: checking the flags by hand}
+Automated matching cannot tell whether a filename-like token is genuinely a
+hint, so we inspected all 38 flagged reports manually. Thirty-four were
+confirmed and four rejected, giving 89.5\% precision.
+
+The rejections show why the manual pass is necessary. One report contains
+\texttt{mac80211}, but only because that module name appears in a crash dump's
+workqueue line. The token is present; the hint is not. The reporter was not
+indicating where to look.
+
+\input{tables/tab_leakage}
+
+\paragraph{Result}
+The hypothesis is wrong. Table~\ref{tab:leakage} and Fig.~\ref{fig:leakage}
+give the mean over 16 configurations, computed on the 34 reports naming the file
+and the 216 that do not. Accuracy is 89.0\% on the first group and 35.1\% on the
+second, a gap of 53.9 points at top-1. The gap appears in all 16 configurations
+individually, the four agent families each survive Holm--Bonferroni correction
+at $p = 0.0002$, and the two strongest configurations answer 100\% of the naming
+reports correctly.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_leakage.pdf}
+  \caption{Accuracy on reports that name the faulty file versus the remainder,
+  averaged over 16 published system configurations. The gap is 53.9 points at
+  top-1 and persists at greater recall depths.}
+  \label{fig:leakage}
+\end{figure}
+
+\paragraph{Ruling out alternative explanations}
+A gap this large invites the suspicion that it comes from how the data was split
+rather than from the property tested. Three checks argue otherwise. A
+permutation test over 10{,}000 shuffles gives $p = 0.0001$. Two hundred random
+splits of the same sizes produce a mean gap of $+0.29$ points, the largest
+reaching 21.0, so the observed 53.9 exceeds every one. And the two groups are
+balanced on properties that could act as proxies: report era (mean year 2008 in
+both), \texttt{drivers/} share (76.5\% versus 72.2\%), and metadata availability
+(88.2\% versus 90.3\%).
+
+\paragraph{Sensitivity to where the line is drawn}
+Deciding that a report ``names the file'' requires a threshold, and a different
+threshold might give a different answer. We swept six definitions, from strict
+full-path matching, which flags 2 reports, to permissive stem matching, which
+flags 141. The gap remains significant throughout. As the definition loosens,
+the clean-group score falls monotonically from 41.9\% to 26.4\% --- which is
+what the next paragraph predicts.
+
+\paragraph{Why an imperfect detector still yields a usable estimate}
+We know the detector's precision but not its recall. Unmeasured recall would
+normally undermine a headline number. It does not here, for a structural reason.
+
+A leak the detector misses is not discarded; it is placed in the clean group.
+Reports that name the answer are easy, so every missed leak raises the clean
+group's mean and narrows the measured gap. Detector misses can only push the
+estimate down. The 53.9-point gap is therefore a lower bound rather than a point
+estimate, which is what permits reporting it without hand-labelling all 250
+reports.
+
+\paragraph{Interpretation}
+The phenomenon is Kochhar et al.'s~\cite{kochhar2014}, established for classical
+retrieval on Java. What is new is that it survives a change of technique that
+might reasonably have removed it. Systems that read and reason about source code
+are not merely still affected: the gap is larger than in the original setting,
+and the two strongest kernel systems saturate on the affected subset.
+
+\paragraph{Takeaway}
+Aggregate accuracy on this benchmark cannot be read as a measure of
+localization ability without separating the two groups. The intuitive
+expectation, that a reasoning system would be insensitive to a surface property
+of the report, does not hold.
+
+\section{RQ2 and RQ3: What Makes a Bug Hard, and What Agents Actually Do}
+\label{sec:difficulty}
+
+Setting aside the reports that give the answer away leaves 117 bugs. What
+separates the ones agents solve from the ones they do not?
+
+\subsection{RQ2: How far the answer sits from the report}
+\label{sec:reachability}
+
+\paragraph{Question}
+Among reports that do not name the answer, what predicts whether an agent
+succeeds?
+
+\paragraph{Why it matters}
+Knowing which bugs are hard, and why, determines where further effort should go.
+If difficulty is arbitrary, the field should keep improving agents broadly. If it
+follows a specific structural property, that property identifies what any
+improvement must address.
+
+\paragraph{Setup}
+One plausible predictor is whether the report's words resemble the target file's
+path. If a report about USB enumeration mentions \texttt{usb} and the fix lands
+in a path containing \texttt{usb}, there is an obvious route from question to
+answer. If the report describes a symptom using vocabulary appearing nowhere in
+the relevant path, there is not.
+
+We make this precise by ranking all 55{,}054 files by text similarity between
+the report and each file path, then recording where the true file lands. We call
+that position the file's \emph{lexical reachability}: rank~1 means the answer is
+the closest textual match, and rank~5000 means it is buried.
+
+\input{tables/tab_reachability}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_reachability.pdf}
+  \caption{Agent accuracy falls monotonically as the true file becomes lexically
+  unreachable (bars, left axis). The dashed line (right axis) gives the share of
+  bugs in each band: a third lie beyond rank 1000.}
+  \label{fig:reachability}
+\end{figure}
+
+\paragraph{Result}
+Accuracy declines monotonically across the three bands, by a factor of 3.4 from
+nearest to farthest (Table~\ref{tab:reachability}, Fig.~\ref{fig:reachability}).
+The distribution matters as much as the gradient: 34.2\% of bugs sit beyond rank
+1000, where the report offers essentially no textual route to the answer.
+
+\paragraph{Interpretation}
+This is the agent-era counterpart of Mills et al.~\cite{mills2018}, who found
+that retrieval degrades when a report lacks hints about where to look. The same
+pattern holds for agents, on a codebase two orders of magnitude larger.
+
+\paragraph{Takeaway}
+Difficulty is not arbitrary. It tracks a measurable property of the report, and
+a third of the benchmark falls in the regime where that property is absent.
+
+\subsection{RQ3: Do agents succeed by matching text?}
+\label{sec:dissociation}
+
+\paragraph{Question}
+Section~\ref{sec:reachability} shows agent success tracks how well text matching
+would work. Is that because agents are, in effect, matching text?
+
+\paragraph{Why it matters}
+The answer determines what the previous result implies. If agents are text
+matchers with extra steps, the finding is unsurprising and the remedy is better
+retrieval. If they are not, then agents depend on a signal they do not use, and
+the remedy lies elsewhere.
+
+\paragraph{Hypothesis}
+Agents are performing text matching. Under this hypothesis, the files they
+select should be the ones a text ranking places near the top.
+
+\paragraph{Setup}
+We locate each agent's chosen file within the same text ranking used in
+\S\ref{sec:reachability}.
+
+\input{tables/tab_dissociation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_dissociation.pdf}
+  \caption{Agents depend on lexical reachability without exploiting it. Roughly
+  two thirds of selections fall outside the lexical top~10, and the median
+  selection sits at rank 46 or worse in the ranking that predicts success.}
+  \label{fig:dissociation}
+\end{figure}
+
+\paragraph{Result}
+The hypothesis fails. Roughly two thirds of agent selections fall outside the
+text ranking's top~10, and the median selection sits at rank 46, 52, or 111
+depending on the system (Table~\ref{tab:dissociation},
+Fig.~\ref{fig:dissociation}). Agent success is predicted by a ranking that
+agents are evidently not consulting.
+
+\paragraph{Interpretation}
+The result separates a precondition from a procedure. Where a report shares
+vocabulary with the target region, an agent has somewhere to begin: a file worth
+opening, a symbol worth searching, a directory worth exploring. What follows is
+its own reasoning, which is why the file it finally names bears little relation
+to the text ranking. Where that shared vocabulary is absent, the exploration has
+no starting point, and the quality of the reasoning that would have followed
+becomes irrelevant.
+
+We did not find this pattern reported in the work surveyed in
+\S\ref{sec:related}.
+
+\paragraph{Takeaway}
+On the third of bugs with no starting point, improving an agent's reasoning
+cannot help. What is missing is not reasoning but a way in --- which is the
+requirement \S\ref{sec:method} sets out to meet.
+
+\subsection{How much accuracy requires no source code}
+\label{sec:codeblind}
+
+\paragraph{Question}
+If agents rely on the report's vocabulary to get started, how much of the
+reported accuracy is available from that vocabulary alone?
+
+\paragraph{Setup}
+We built a localizer that never opens a source file. It compares report text
+against path strings and applies cross-validated priors, and does nothing else.
+
+\paragraph{Result}
+It recovers 42.9\% of SWE-Agent's top-1 accuracy and 61.1\% of its top-10.
+
+\paragraph{Interpretation and takeaway}
+This mirrors the annotation-artifact argument from natural language
+inference~\cite{gururangan2018}, where models scored well by exploiting surface
+properties of the data rather than performing the task. The conclusion is not
+that agents are unnecessary. It is that aggregate accuracy on this benchmark is
+a weak instrument for measuring code understanding, because a substantial
+fraction of it is obtainable without reading any code.
+
+\subsection{Why subsystem-level accuracy needs a baseline}
+\label{sec:baserate}
+
+\paragraph{Question}
+Reports of localization performance often note that a system at least finds the
+right subsystem. How much does that demonstrate?
+
+\paragraph{Setup and result}
+Subsystems are not equally likely. In this benchmark 72.2\% of bugs lie in
+\texttt{drivers/}, so a system answering \texttt{drivers} unconditionally scores
+72.2\% subsystem accuracy while localizing nothing. Measured against that
+baseline rather than against zero, SWE-Agent's advantage at top-level
+granularity is $+7.4$ points. At the finer granularity of 37 subsystems it is
+$+49.5$ points, which is the defensible form of the claim.
+
+\paragraph{Takeaway}
+Regional metrics require a majority-class baseline to be interpretable. The
+residual error is also informative: even when a system selects the correct
+subsystem, it chooses the wrong file within it 46--60\% of the time. Difficulty
+is concentrated in telling neighbouring files apart, not in finding the
+neighbourhood --- a point \S\ref{sec:coarse} returns to.

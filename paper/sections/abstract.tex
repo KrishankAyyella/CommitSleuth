@@ -1,0 +1,46 @@
+\begin{abstract}
+Fault localization asks a simple question: given a bug report, which source file
+must be changed to fix it? Two long-standing concerns complicate how the answer
+is measured. Some bug reports already state the answer, naming the faulty file
+outright, which inflates measured accuracy~\cite{kochhar2014}. Other reports
+share almost no vocabulary with the file that must be changed, and text
+retrieval performs poorly on them~\cite{mills2018}. Both concerns were
+established for classical information-retrieval techniques on Java projects.
+
+Whether they still apply to LLM agents is not obvious. An agent does not match
+text; it reads files, follows references, and forms hypotheses. A system that
+reasons about code might well be indifferent to whether the report happens to
+contain a filename. We test this on LinuxFLBench~\cite{linuxflbench}, a
+benchmark of 250 Linux kernel bugs, by re-analysing the released per-bug
+predictions of 16 published system configurations.
+
+Both concerns turn out to apply, and more strongly than in the original setting.
+Systems answer correctly 89.0\% of the time when the report names the faulty
+file, and 35.1\% of the time otherwise: a gap of 53.9 points, significant in all
+16 configurations. Among the remaining reports, accuracy is governed by how
+easily the correct file can be found by text matching alone, declining from
+42.9\% to 12.5\% across three bands; for 34.2\% of bugs, text matching offers no
+route to the answer at all. A localizer that never opens a source file recovers
+42.9\% of one agent's top-1 accuracy.
+
+Agents nonetheless are not doing text matching. The files they select sit at
+median rank 46 to 111 in the very ranking that predicts whether they will
+succeed. Text similarity appears to act as an entry point into the search rather
+than as the search itself.
+
+This diagnosis suggests what is missing: a way of connecting reports to files
+that does not depend on shared vocabulary with file paths. We mine 874{,}211
+kernel commits into a prior that associates each file with the words developers
+use when changing it. To keep the evaluation honest, each bug is scored using
+only commits that precede its report. The prior is combined with agent output by
+appending its candidates below the agent's own ranking, which cannot reduce
+top-1 accuracy. Top-10 recall improves by 10.3 to 15.4 points for three of four
+systems; for the strongest published system the gain is 2.6 points and its
+confidence interval touches zero.
+
+Using version history for localization is not new~\cite{sisman2012,
+buglocator2012, ye2014, amalgam2014}. What we contribute is its application to
+kernel fault localization, its combination with LLM agent output, a protocol
+that prevents the history from revealing the answers it is meant to predict, and
+the finding that agents depend on text similarity without performing it.
+\end{abstract}

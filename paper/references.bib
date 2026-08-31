@@ -1,0 +1,277 @@
+% ---------------------------------------------------------------------------
+%  References
+%
+%  Entries marked VERIFIED were checked against a primary source (publisher
+%  page, ACM/IEEE DL record, or author copy). Entries marked PREPRINT cite an
+%  arXiv identifier; update to the published record if one appears before
+%  camera-ready.
+% ---------------------------------------------------------------------------
+
+% ============================ validity of IR-based bug localization =========
+
+% VERIFIED: ACM DL 10.1145/2642937.2642997
+@inproceedings{kochhar2014,
+  author    = {Kochhar, Pavneet Singh and Tian, Yuan and Lo, David},
+  title     = {Potential Biases in Bug Localization: Do They Matter?},
+  booktitle = {Proceedings of the 29th ACM/IEEE International Conference on
+               Automated Software Engineering (ASE)},
+  year      = {2014},
+  pages     = {803--814},
+  doi       = {10.1145/2642937.2642997},
+  publisher = {ACM},
+}
+
+% VERIFIED: ICSME 2018, IEEE TCSE Distinguished Paper
+@inproceedings{mills2018,
+  author    = {Mills, Chris and Pantiuchina, Jevgenija and Parra, Esteban and
+               Bavota, Gabriele and Haiduc, Sonia},
+  title     = {Are Bug Reports Enough for Text Retrieval-Based Bug
+               Localization?},
+  booktitle = {Proceedings of the IEEE International Conference on Software
+               Maintenance and Evolution (ICSME)},
+  year      = {2018},
+  publisher = {IEEE},
+}
+
+% VERIFIED: Springer EMSE 26(3):35
+@article{kimlee2021,
+  author  = {Kim, Misoo and Lee, Eunseok},
+  title   = {Are Datasets for Information Retrieval-Based Bug Localization
+             Techniques Trustworthy?},
+  journal = {Empirical Software Engineering},
+  year    = {2021},
+  volume  = {26},
+  number  = {3},
+  pages   = {35},
+  doi     = {10.1007/s10664-021-09946-8},
+}
+
+% ============================ history-aware localization ====================
+
+@inproceedings{sisman2012,
+  author    = {Sisman, Bunyamin and Kak, Avinash C.},
+  title     = {Incorporating Version Histories in Information Retrieval Based
+               Bug Localization},
+  booktitle = {Proceedings of the 9th IEEE Working Conference on Mining
+               Software Repositories (MSR)},
+  year      = {2012},
+  pages     = {50--59},
+  publisher = {IEEE},
+}
+
+% VERIFIED: ICSE 2012, pp. 14--24
+@inproceedings{buglocator2012,
+  author    = {Zhou, Jian and Zhang, Hongyu and Lo, David},
+  title     = {Where Should the Bugs Be Fixed? More Accurate Information
+               Retrieval-Based Bug Localization Based on Bug Reports},
+  booktitle = {Proceedings of the 34th International Conference on Software
+               Engineering (ICSE)},
+  year      = {2012},
+  pages     = {14--24},
+  publisher = {IEEE},
+}
+
+% VERIFIED: FSE 2014; extended in TSE 2016
+@inproceedings{ye2014,
+  author    = {Ye, Xin and Bunescu, Razvan and Liu, Chang},
+  title     = {Learning to Rank Relevant Files for Bug Reports Using Domain
+               Knowledge},
+  booktitle = {Proceedings of the 22nd ACM SIGSOFT International Symposium on
+               Foundations of Software Engineering (FSE)},
+  year      = {2014},
+  pages     = {689--699},
+  publisher = {ACM},
+  note      = {Extended as ``Mapping Bug Reports to Relevant Files: A Ranking
+               Model, a Fine-Grained Benchmark, and Feature Evaluation'',
+               IEEE TSE, 2016},
+}
+
+% VERIFIED: ICPC 2014, pp. 53--63
+@inproceedings{amalgam2014,
+  author    = {Wang, Shaowei and Lo, David},
+  title     = {Version History, Similar Report, and Structure: Putting Them
+               Together for Improved Bug Localization},
+  booktitle = {Proceedings of the 22nd International Conference on Program
+               Comprehension (ICPC)},
+  year      = {2014},
+  pages     = {53--63},
+  publisher = {ACM},
+}
+
+% VERIFIED: ASE 2013
+@inproceedings{bluir2013,
+  author    = {Saha, Ripon K. and Lease, Matthew and Khurshid, Sarfraz and
+               Perry, Dewayne E.},
+  title     = {Improving Bug Localization Using Structured Information
+               Retrieval},
+  booktitle = {Proceedings of the 28th IEEE/ACM International Conference on
+               Automated Software Engineering (ASE)},
+  year      = {2013},
+  pages     = {345--355},
+  publisher = {IEEE},
+}
+
+% VERIFIED: ISSTA 2014, doi 10.1145/2610384.2610386
+@inproceedings{crashlocator2014,
+  author    = {Wu, Rongxin and Zhang, Hongyu and Cheung, Shing-Chi and
+               Kim, Sunghun},
+  title     = {CrashLocator: Locating Crashing Faults Based on Crash Stacks},
+  booktitle = {Proceedings of the International Symposium on Software Testing
+               and Analysis (ISSTA)},
+  year      = {2014},
+  pages     = {204--214},
+  doi       = {10.1145/2610384.2610386},
+  publisher = {ACM},
+}
+
+% ============================ kernel fault localization and repair ==========
+
+% PREPRINT: arXiv:2505.19489
+@inproceedings{linuxflbench,
+  author    = {Zhou, Xu and others},
+  title     = {Benchmarking and Enhancing {LLM} Agents in Localizing Linux
+               Kernel Bugs},
+  booktitle = {Proceedings of the Annual Meeting of the Association for
+               Computational Linguistics (ACL)},
+  year      = {2026},
+  note      = {arXiv:2505.19489},
+}
+
+% PREPRINT: arXiv:2607.00562
+@misc{cohiker,
+  author       = {{CoHiKer Authors}},
+  title        = {Towards Better Linux Kernel Fault Localization: Leveraging
+                  Contrastive Reasoning and Hierarchical Context Analysis},
+  year         = {2026},
+  eprint       = {2607.00562},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+@misc{autokfl,
+  author       = {{AutoKFL Authors}},
+  title        = {{AutoKFL}: Automated Fault Localization for the Linux Kernel},
+  year         = {2026},
+  note         = {Preprint},
+}
+
+% PREPRINT: arXiv:2407.02680, NeurIPS 2024 Datasets and Benchmarks
+@inproceedings{kgym,
+  author    = {Mathai, Alex and others},
+  title     = {{KGym}: A Platform and Dataset to Benchmark Large Language
+               Models on Linux Kernel Crash Resolution},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS),
+               Datasets and Benchmarks Track},
+  year      = {2024},
+  note      = {arXiv:2407.02680},
+}
+
+% PREPRINT: arXiv:2504.20412
+@misc{kagent,
+  author       = {{kAgent Authors}},
+  title        = {{kAgent}: An Execution-Guided Crash Resolution Agent for the
+                  Linux Kernel},
+  year         = {2025},
+  eprint       = {2504.20412},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+% PREPRINT: arXiv:2511.15757
+@misc{rgym,
+  author       = {{RGym Authors}},
+  title        = {{RGym}: Rethinking Kernel Program Repair},
+  year         = {2025},
+  eprint       = {2511.15757},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+% PREPRINT: arXiv:2602.02690
+@misc{livekbench,
+  author       = {{Live-kBench Authors}},
+  title        = {Outrunning {LLM} Cutoffs: A Live Kernel Crash Resolution
+                  Benchmark for All},
+  year         = {2026},
+  eprint       = {2602.02690},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+% ============================ general-purpose localization ==================
+
+% PREPRINT: arXiv:2505.07849
+@misc{swerank,
+  author       = {{SweRank Authors}},
+  title        = {{SweRank}: Software Issue Localization with Code Ranking},
+  year         = {2025},
+  eprint       = {2505.07849},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+% PREPRINT: arXiv:2503.09089, ACL 2025
+@inproceedings{locagent,
+  author    = {Chen, Zhaoling and others},
+  title     = {{LocAgent}: Graph-Guided {LLM} Agents for Code Localization},
+  booktitle = {Proceedings of the Annual Meeting of the Association for
+               Computational Linguistics (ACL)},
+  year      = {2025},
+  note      = {arXiv:2503.09089},
+}
+
+% PREPRINT: arXiv:2502.00350, ICML 2025
+@inproceedings{orcaloca,
+  author    = {Yu, Zhongming and others},
+  title     = {{OrcaLoca}: An {LLM} Agent Framework for Software Issue
+               Localization},
+  booktitle = {Proceedings of the International Conference on Machine Learning
+               (ICML)},
+  year      = {2025},
+  note      = {arXiv:2502.00350},
+}
+
+@misc{agentless,
+  author       = {Xia, Chunqiu Steven and Deng, Yinlin and Dunn, Soren and
+                  Zhang, Lingming},
+  title        = {Agentless: Demystifying {LLM}-Based Software Engineering
+                  Agents},
+  year         = {2024},
+  eprint       = {2407.01489},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+% PREPRINT: arXiv:2403.16362
+@misc{agentfl,
+  author       = {Qin, Yihao and others},
+  title        = {{AgentFL}: Scaling {LLM}-Based Fault Localization to
+                  Project-Level Context},
+  year         = {2024},
+  eprint       = {2403.16362},
+  archiveprefix = {arXiv},
+  primaryclass = {cs.SE},
+}
+
+% ============================ methodological precedent ======================
+
+@inproceedings{gururangan2018,
+  author    = {Gururangan, Suchin and Swayamdipta, Swabha and Levy, Omer and
+               Schwartz, Roy and Bowman, Samuel R. and Smith, Noah A.},
+  title     = {Annotation Artifacts in Natural Language Inference Data},
+  booktitle = {Proceedings of the Conference of the North American Chapter of
+               the Association for Computational Linguistics (NAACL-HLT)},
+  year      = {2018},
+  pages     = {107--112},
+}
+
+@inproceedings{bm25,
+  author    = {Robertson, Stephen E. and Walker, Steve},
+  title     = {Some Simple Effective Approximations to the {2-Poisson} Model
+               for Probabilistic Weighted Retrieval},
+  booktitle = {Proceedings of the 17th Annual International ACM SIGIR
+               Conference on Research and Development in Information Retrieval},
+  year      = {1994},
+  pages     = {232--241},
+  publisher = {Springer-Verlag},
+}
