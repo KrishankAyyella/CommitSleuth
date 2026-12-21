@@ -49,6 +49,20 @@ independent regeneration.
   `|| true` on the cache builders, swallowing failures. It now loops until the miner reports
   completion and fails loudly otherwise.
 
+> **Correction, 2026-12-21.** The hardening above was right, but the SHA it was later paired
+> with was wrong. `REPRODUCE.sh` went on to instruct cloning *both* `data/linux` and
+> `linux-history` at `11028ab6`, calling them "the SAME pinned commit". `11028ab6`
+> (2026-07-29) contains **63,815** `.c`/`.h` files, so those instructions tripped the
+> script's own 55,054 assertion — the script contradicted itself and could not have run for
+> anyone following it. The candidate tree is actually **`79b7e67bb974`** (2022-08-05), the
+> unique commit carrying exactly 55,054; no release tag matches (v5.19 = 54,499,
+> v6.0 = 55,191). The two pins are now separate and individually asserted. Verified by
+> `git ls-tree` on a fresh clone, not from these notes.
+>
+> The "Candidate set 55,054 — matches" row above therefore describes the tree that was on
+> disk in August, which was correct; it does **not** certify the SHA that was later written
+> into the script.
+
 ---
 
 ## 2. Number consistency: one contradiction found and resolved
