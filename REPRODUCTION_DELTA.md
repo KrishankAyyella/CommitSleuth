@@ -40,7 +40,52 @@ never threatened it. This is the paper's headline contribution and it is solid.
 
 ## Part II — the prior. Reproduces DIRECTIONALLY. Populations disagree.
 
-### The core discrepancy: n=136 vs n=117
+### RESOLVED: the two populations come from two different candidate sets
+
+The arithmetic is not in dispute and the paper is internally consistent. The committed
+`history/prior_ranks.json` holds exactly **136** bugs, of which **19** are
+human-confirmed leaked, giving **117** clean — the paper's population, exactly, with no
+double-subtraction.
+
+The question was why current `prior.py` yields 159 evaluable instead of 136. It is not a
+code change. **`prior_ranks.json` was generated against a different kernel tree than the
+rest of the pipeline.**
+
+| Candidate set | `.c`/`.h` | Evaluable | Clean |
+|---|---|---|---|
+| `79b7e67bb974` (2022-08-05) — the 55,054 tree | 55,054 | **159** | 136 |
+| `11028ab6` (2026-07-29) — the history pin | 63,815 | **138** | — |
+| committed `prior_ranks.json` | — | **136** | **117** |
+
+The committed set is a strict **subset** of the 2022 evaluable set, and matches the 2026
+tree to within 2 bugs. The 23 bugs newly evaluable on the 2022 tree have ground-truth
+paths that exist in 2022 but **not** in 2026 — `fs/cifs/transport.c` (moved to
+`fs/smb/client/` in 6.4), `fs/reiserfs/super.c` (removed in 6.13),
+`sound/pci/hda/patch_realtek.c`, `drivers/platform/x86/thinkpad_acpi.c` and 11 others:
+**15 of the 17 distinct paths are absent from `11028ab6`**.
+
+So the published pipeline mixed two candidate sets:
+
+- Lexical / BM25 / content cache → the 2022 tree, **55,054** files (reproduced exactly).
+- The historical prior, and therefore the entire fusion table → a **~2026** tree of
+  **63,815** files.
+
+This is the `data/linux` hazard actually realized, and it is worse than a wrong tree: it
+is *two* trees in one set of numbers, with no error anywhere. The paper's abstract says
+the task ranks "roughly 55,000 Linux kernel files." The fusion table's prior ranked over
+roughly 63,800.
+
+**Direction of the error is favourable.** A larger candidate set is a harder task, so the
+prior's published figures are conservative rather than inflated. No result is overstated
+by this. But n, and therefore every interval in the fusion table, belongs to a population
+the paper does not describe.
+
+**This is the decision to make, and it is not a choice between 136 and 117.** Both are
+correct for the 2026 tree. Pinning the candidate set to the 55,054 tree the paper claims
+yields **159 evaluable / 136 clean**, and the fusion table must be regenerated at that
+population — which is what the measured column below reports.
+
+### The reported discrepancy: n=136 vs n=117
 
 Every committed script reports **n = 136**. `RESULTS.md` and `PAPER.md` report **n = 117**.
 
@@ -121,9 +166,13 @@ settled.
 
 ## What must be decided before submission
 
-1. **Fix the population.** Decide whether the fusion table is n=136 (human-verified
-   clean) or n=117 (also removing detector flags), then make one script emit it and
-   have `REPRODUCE.sh` run that script.
+1. **Regenerate `prior_ranks.json` on the pinned 55,054 tree.** It is currently the only
+   committed artifact built on the 2026 tree, and the whole fusion table descends from
+   it. After that the population is **159 evaluable / 136 clean**, and §5.4, the
+   transfer table, the abstract's n, and every interval must be restated at it. The
+   alternative — keeping n=117 — means stating in the paper that the prior ranked over
+   63,815 files, which contradicts the abstract's "roughly 55,000."
+   This is the one item that must not be resolved by choosing a number.
 2. **Correct the corpus size** in the abstract: 874,211 does not regenerate.
 3. **Label `history/RESULTS.md:16`** as the original 25% cap. `PAPER.md:370` already
    labels it and needs no change.
