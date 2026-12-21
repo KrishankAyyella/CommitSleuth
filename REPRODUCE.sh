@@ -99,7 +99,7 @@ echo "== 0e. bootstrap human-verified leakage labels =="
 # labels/labels_verified.csv. The analysis scripts read /tmp/labels_clean.csv, so we
 # stage them here. Without this step the audit and fusion scripts cannot run.
 cp labels/labels_verified.csv /tmp/labels_clean.csv
-echo "   staged $(grep -c ',' labels/labels_verified.csv) rows -> /tmp/labels_clean.csv"
+echo "   staged $(( $(grep -c ',' labels/labels_verified.csv) - 1 )) labels -> /tmp/labels_clean.csv"
 
 echo "== 1. mine commit history (resumable; loops until complete) =="
 # mine.py processes a chunk per invocation and is resumable. Loop until it reports
