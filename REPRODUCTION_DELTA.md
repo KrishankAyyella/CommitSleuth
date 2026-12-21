@@ -87,9 +87,17 @@ The commits delta is *not* explained by an unpinned corpus: at the project's own
 unpinned HEAD the count was 874,912, so pinning moved it from +701 to +280 but did not
 close it. The published figure came from a third, slightly earlier HEAD.
 
-The prior-alone delta is the df-cap contradiction. 14.7/36.8 is the **tuned** cap
-(0.002, live in `prior.py:129`); 10.3/27.4 is the pre-tuning cap, still cited at
-`PAPER.md:370` and `history/RESULTS.md:16`.
+The prior-alone delta is the df-cap contradiction, and the two figures are measuring
+different configurations rather than disagreeing:
+
+- 14.7/36.8 is the **tuned** cap (0.002, live at `prior.py:129`) on the 136 clean bugs.
+- 10.3/27.4 is the **original 25% cap**. `history/dfcap_tuned.py` measures that config at
+  **10.9 / 27.3** and `history/ablate2.py` at **11.8 / 27.2** — so it reproduces to within
+  ~0.6pp on R@10 and is not a stale artifact.
+
+`PAPER.md:370` labels it correctly ("the original cap"). **`history/RESULTS.md:16` does
+not** — it presents 10.3 / 19.7 / 27.4 as the prior's headline row for n=117 with no
+indication that it is the pre-tuning configuration. That row is the one to fix.
 
 The BM25 index figures reproduce bit-identically to an earlier independent run on a
 different container, so the documented 648k/7.4M is simply wrong, not unstable.
@@ -117,6 +125,6 @@ settled.
    clean) or n=117 (also removing detector flags), then make one script emit it and
    have `REPRODUCE.sh` run that script.
 2. **Correct the corpus size** in the abstract: 874,211 does not regenerate.
-3. **Retire 10.3/27.4** from `PAPER.md:370` and `history/RESULTS.md:16`, or label them
-   as the untuned cap.
+3. **Label `history/RESULTS.md:16`** as the original 25% cap. `PAPER.md:370` already
+   labels it and needs no change.
 4. **Correct 648k/7.4M** to 629,790/7,281,389.
