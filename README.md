@@ -59,7 +59,6 @@ history/        the method: mining, prior, fusion, ablations
   prior.py        temporally-safe historical prior
   fusion_v2.py    cascade + weighted fusion vs 4 published systems
   dfcap_tuned.py  honest (temporal-split) selection of the df cap
-crossproject/   SWE-bench generalization setup (pending data)
 RESULTS.md      canonical results
 PAPER.md        paper draft
 REPRODUCE.sh    end-to-end

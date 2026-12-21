@@ -328,7 +328,7 @@ Signals near-independent (rank corr **+0.178**). Of 56 bugs SWE-Agent misses ent
 | "History-based BL is old (AmaLgam)" | Conceded in the abstract. Novelty = kernel application + agent fusion + diagnosis + protocol |
 | "Only recall improves" | Stated as the claim, with a *mechanistic* explanation (coarse prior: 67.5% vs 27.4%) |
 | "The fix commit leaks" | Ablation: removing the cutoff makes results *worse* |
-| "Single benchmark" | Conceded; cross-project prepared |
+| "Single benchmark" | Conceded; cross-project planned, not started |
 | "Small n" | CIs everywhere; 16 configurations; negative controls |
 | "You tuned on test" | df cap selected on a temporal split, held-out result reported |
 
@@ -372,7 +372,7 @@ Verification     ████████████████████ 10
 Ablations        ██████████████████░░  90%
 Repo/reproduce   ████████████████████ 100%
 Literature       ████████████████████ 100%
-Cross-project    ███░░░░░░░░░░░░░░░░░  15%  (setup done, awaiting data)
+Cross-project    ░░░░░░░░░░░░░░░░░░░░   0%  (planned, not started)
 Paper            ████████░░░░░░░░░░░░  40%  (full draft exists, needs polish)
 Submission       ░░░░░░░░░░░░░░░░░░░░   0%
 ```
@@ -408,7 +408,8 @@ Submission       ░░░░░░░░░░░░░░░░░░░░   
 
 ## 🔲 KRISHANK
 - [ ] **Meet professor** with this dossier — ask the three questions
-- [ ] Download SWE-bench Lite + 11 repos (`crossproject/SETUP.md`) — optional but highest-value
+- [ ] Download SWE-bench Lite + 11 repos — optional but highest-value. NOTE: `crossproject/`
+      does not exist; there is no `SETUP.md`. Nothing has been built. Step one is writing it.
 - [ ] Rotate the Gemini key into `.env` (for optional LLM reranking)
 - [ ] Read CoHiKer §4.1.1 + Table 4, and skim AmaLgam (2014)
 - [ ] Create the GitHub repo (private until arXiv)

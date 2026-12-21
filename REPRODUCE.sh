@@ -37,7 +37,13 @@ echo "== 0b. ASSERT candidate set matches the published evaluation =="
 # The candidate set defines every reported number. If data/linux is checked out at a
 # different commit, results shift silently. Fail loudly instead.
 if [ -d data/linux ]; then
-  N_CAND=$(find data/linux \( -name '*.c' -o -name '*.h' \) -type f | wc -l | tr -d ' ')
+  # -type f alone is WRONG here and silently undercounts by 13. The tree carries 13
+  # committed symlinks with .c/.h names (mode 120000, e.g. include/dt-bindings/input/
+  # linux-event-codes.h). audit/audit.py builds the candidate set with os.walk, which
+  # lists symlinks-to-files in `fnames`, so the pipeline counts them and the published
+  # figure is 55,054. With -type f this assertion reported 55,041 and aborted on a
+  # CORRECT tree -- a false alarm on the one check meant to catch a wrong tree.
+  N_CAND=$(find data/linux \( -name '*.c' -o -name '*.h' \) \( -type f -o -type l \) | wc -l | tr -d ' ')
   echo "   candidate .c/.h files: $N_CAND (expected $EXPECTED_CANDIDATES)"
   if [ "$N_CAND" -ne "$EXPECTED_CANDIDATES" ]; then
     echo "   ERROR: candidate-set mismatch. data/linux is NOT at $KERNEL_SHA."

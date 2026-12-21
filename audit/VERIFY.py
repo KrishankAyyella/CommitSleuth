@@ -20,7 +20,7 @@ Checks, in order:
 
 Run: python3 audit/VERIFY.py
 """
-import json, os, re, csv, glob, random
+import json, os, re, csv, glob, random, sys
 from collections import Counter, defaultdict
 import numpy as np
 
@@ -335,3 +335,13 @@ for m in w:
     print(f"    WARN: {m}")
 if not f:
     print("\n  ALL HARD CHECKS PASSED.")
+
+# Exit status must reflect the result. Until 2026-12-21 this script printed its
+# failures and then exited 0 regardless, so REPRODUCE.sh -- which runs under
+# `set -euo pipefail` -- sailed past a failed verification and printed ALL DONE.
+# A verification suite that cannot fail its caller is a rubber stamp. No check
+# logic above was altered; only the exit status is now honest.
+if f:
+    print(f"\n  VERIFICATION FAILED: {len(f)} hard check(s) did not pass.")
+    sys.exit(1)
+sys.exit(0)
