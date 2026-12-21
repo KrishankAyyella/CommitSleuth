@@ -21,3 +21,4 @@ __pycache__/
 
 # os
 .DS_Store
+audit/check_sheet_blank.csv

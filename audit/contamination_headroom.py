@@ -114,13 +114,9 @@ for i in range(len(BASE)):
 
 # save the hard core for the failure taxonomy (Track 2.2)
 hard = [b for b in clean if max(sysres[n][b] for n in BASE) == 0]
-out = os.path.join(ROOT, "TAXONOMY_SHEET.csv")
-with open(out, "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    w.writerow(["bug_id", "correct_answer_file", "component", "report_excerpt",
-                "WHY_IS_THIS_HARD? (cross-subsystem/timing/hardware/vague/other)"])
-    for b in hard[:40]:
-        d = bugs[b]
-        txt = " ".join(f"{d.get('title','')} {d.get('description','')}".split())[:500]
-        w.writerow([b, d["paths"][0], d.get("Component", ""), txt, ""])
-print(f"\n   wrote {min(len(hard),40)} unsolved bugs -> TAXONOMY_SHEET.csv (Track 2.2)")
+# The failure-taxonomy worksheet is NOT written any more. Track 2.2 was cancelled,
+# so the file was a dead artifact that reappeared in the repo root on every run.
+# The hard core is still computed and its size reported, so nothing downstream of
+# this script changes; only the blank worksheet is gone.
+print(f"\n   {len(hard)} bugs unsolved by every baseline "
+      f"(taxonomy worksheet not written; Track 2.2 was cancelled)")

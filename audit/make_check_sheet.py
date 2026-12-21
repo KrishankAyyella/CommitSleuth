@@ -10,7 +10,13 @@ import json, os, re, csv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data/LinuxFLBench/dataset/LINUXFLBENCH_dataset.jsonl")
-OUT  = os.path.join(ROOT, "CHECK_THIS.csv")
+# Writes the BLANK check sheet, not the filled-in labels. It used to land at
+# CHECK_THIS.csv in the repo root, where it sat next to -- and was easily confused
+# with -- the completed 38 labels. The completed labels are the irreplaceable
+# artifact and live at labels/labels_verified.csv (staged by REPRODUCE.sh) and
+# audit/human_labels.csv. This script regenerates only the empty worksheet, so it
+# writes somewhere that cannot be mistaken for them.
+OUT  = os.path.join(ROOT, "audit/check_sheet_blank.csv")
 
 GENERIC = {"core","main","file","time","init","base","test","util","utils","data",
            "list","hash","lock","page","node","port","link","user","mode","type",

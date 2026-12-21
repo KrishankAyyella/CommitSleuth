@@ -96,16 +96,12 @@ print("4. RECALL CHECK - sample of bugs the detector called CLEAN")
 print("=" * 74)
 random.seed(0)
 sample = random.sample([b for b in bugs if b not in flagged], 30)
-out = os.path.join(ROOT, "CHECK_THIS_ROUND2.csv")
-with open(out, "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    w.writerow(["bug_id", "correct_answer_file", "report_excerpt",
-                "DOES_REPORT_NAME_THE_FILE? (Y/N)"])
-    for b in sample:
-        d = bugs[b]
-        txt = f"{d.get('title','')} {d.get('description','')}"
-        txt = " ".join(txt.split())[:600]
-        w.writerow([b, d["paths"][0], txt, ""])
-print(f"   wrote 30 'clean' bugs to CHECK_THIS_ROUND2.csv for recall verification")
+# The round-2 recall worksheet is NOT written any more. That labelling round was
+# cancelled, so the file was a dead artifact that reappeared in the repo root on
+# every run of this script and invited confusion with the completed 38 labels.
+# The sample is still computed and reported below, so the analysis is unchanged;
+# only the blank worksheet is gone.
+print(f"   sampled {len(sample)} bugs the detector called CLEAN "
+      f"(worksheet not written; round-2 labelling was cancelled)")
 print("   -> if several DO name the file, our detector under-counts leakage")
 print("      and the true effect is LARGER than reported")
