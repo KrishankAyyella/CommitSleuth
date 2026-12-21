@@ -24,9 +24,15 @@ Success tracks whether the answer is **lexically reachable** from the report (42
 | SWE-Agent | 47.0% | **58.1%** | +11.1 [+6.0,+17.1] ✓ |
 | Agentless | 39.3% | **49.6%** | +10.3 [+5.1,+16.2] ✓ |
 | AutoCodeRover | 35.9% | **51.3%** | +15.4 [+9.4,+22.2] ✓ |
-| SWE-Agent + LinuxFL+ (SOTA) | 70.9% | **73.5%** | +2.6 [+0.0,+6.0] |
+| SWE-Agent + LinuxFL+ (SOTA) | 70.9% | **73.5%** | +2.6 [+0.0,+6.0] **borderline** |
 
-Full numbers: [`RESULTS.md`](RESULTS.md).
+✓ = 95% paired bootstrap interval excludes zero. **The gain on the strongest system is
+borderline — its interval touches zero, and we do not describe it as significant.**
+R@1 cannot fall by construction, so every gain above is pure recall.
+
+Full numbers: [`RESULTS.md`](RESULTS.md). Reproduction caveats, including a candidate-set
+discrepancy affecting the population these fusion numbers are computed on:
+[`REPRODUCTION_DELTA.md`](REPRODUCTION_DELTA.md).
 
 ---
 

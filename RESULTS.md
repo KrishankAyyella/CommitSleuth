@@ -4,6 +4,20 @@
 verified against a re-execution of the analysis scripts; see `SCIENCE_AUDIT.md`
 for the seven corrections applied on that date. Reproduce with `./REPRODUCE.sh`.*
 
+> **Open discrepancy — read before citing the Part II / fusion numbers (2026-12-21).**
+> The §2 fusion and transfer tables below are computed on **117 clean bugs of 136
+> evaluable**. That population comes from a `prior_ranks.json` generated against a
+> **~2026 kernel tree of ~63,815 files**, not the 55,054-file tree this document and the
+> paper describe. On the pinned 55,054 tree the population is **159 evaluable / 136
+> clean** and the deltas shift (e.g. LinuxFL+ `+2.6 [+0.0,+6.0]` → `+2.2 [+0.0,+5.1]`).
+> No conclusion is overturned and nothing here is overstated — a larger candidate set is
+> a *harder* task, so these figures are conservative — but **n, and therefore every
+> interval in §2, belongs to a population the paper does not describe.**
+> Part I (§1, the leakage diagnosis) is unaffected: it never reads the kernel tree and
+> reproduces exactly. Full analysis: `REPRODUCTION_DELTA.md`. Numbers on the pinned
+> tree: `REGENERATED_RESULTS.md`. Which set ships is an open editorial decision; no
+> number in this file has been changed.
+
 **Tie-breaking convention.** BM25 over 55,054 short path strings ties heavily:
 on average 80.4% of files score exactly zero for a given report, the median tie
 group at the true file is 37 files, and 82.1% of bugs are affected. Every
@@ -144,7 +158,9 @@ configuration.
 ### 2.6 Where the gain comes from — leave-one-region-out
 *`history/transfer.py`. The `(none)` rows reproduce §2.3 exactly.*
 
-$\Delta$R@10 in points, each subsystem held out in turn:
+$\Delta$R@10 in points, each subsystem held out in turn. ✓ = 95% paired bootstrap
+interval excludes zero; **the LinuxFL+ column carries none, and its gain is borderline
+throughout — not described as significant in any row.**
 
 | Held out | n kept | SWE-Agent | Agentless | AutoCodeRover | LinuxFL+ |
 |---|---|---|---|---|---|
